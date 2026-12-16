@@ -1,0 +1,10 @@
+node_modules/
+.scannerwork/
+.nightshift/
+.omega/
+.env
+.env.*
+*.token
+token.txt
+npm-debug.log*
+.DS_Store
