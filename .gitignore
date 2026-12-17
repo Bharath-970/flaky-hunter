@@ -8,3 +8,5 @@ node_modules/
 token.txt
 npm-debug.log*
 .DS_Store
+coverage/
+runs/state/*.tmp
