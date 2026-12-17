@@ -81,3 +81,10 @@
 {"ts":"2026-12-17T06:31:17.061Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":7,"branch":"flaky-fix/ids-mxr6k2ey"}
 {"ts":"2026-12-17T06:31:35.135Z","level":"info","name":"overnight","msg":"gate poll","pr":7,"status":"OK"}
 {"ts":"2026-12-17T06:31:41.852Z","level":"info","name":"overnight","msg":"MERGED","pr":7,"slug":"ids-mxr6k2ey","flake":"generated order ids are unique","sessionId":"sess_a2ffdbfd082cfe01","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-17T06:31:44.231Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 1 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-17T06:31:45.132Z","level":"info","name":"overnight","msg":"cycle","cycle":2,"pass":49,"fail":0,"flaky":6,"broken":1,"next":"search answers within the latency budget"}
+{"ts":"2026-12-17T06:31:45.132Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"latency-mxr6lq0c","branch":"flaky-fix/latency-mxr6lq0c","flake":"search answers within the latency budget"}
+{"ts":"2026-12-17T06:32:28.870Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"latency-mxr6lq0c","sessionId":"sess_fcbdaa7a75e7ba50"}
+{"ts":"2026-12-17T06:32:34.114Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":8,"branch":"flaky-fix/latency-mxr6lq0c"}
+{"ts":"2026-12-17T06:32:50.634Z","level":"info","name":"overnight","msg":"gate poll","pr":8,"status":"OK"}
+{"ts":"2026-12-17T06:32:57.399Z","level":"info","name":"overnight","msg":"MERGED","pr":8,"slug":"latency-mxr6lq0c","flake":"search answers within the latency budget","sessionId":"sess_fcbdaa7a75e7ba50","gate":"OK","reruns":"20/20"}

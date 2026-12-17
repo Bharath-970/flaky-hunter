@@ -54,3 +54,8 @@
 {"ts":"2026-12-17T06:31:11.961Z","event":"verified","slug":"ids-mxr6k2ey","verifyOk":true,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":["tests/timeout.test.mjs"],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
 {"ts":"2026-12-17T06:31:34.592Z","event":"sonar_scan","slug":"ids-mxr6k2ey","pr":7,"code":0,"timedOut":false}
 {"ts":"2026-12-17T06:31:41.852Z","event":"merged","pr":7,"slug":"ids-mxr6k2ey","flake":"generated order ids are unique","sessionId":"sess_a2ffdbfd082cfe01","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-17T06:31:45.132Z","event":"cycle","cycle":2,"pass":49,"fail":0,"flaky":6,"broken":1}
+{"ts":"2026-12-17T06:31:49.214Z","event":"request_prepared","slug":"latency-mxr6lq0c","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/latency-mxr6lq0c-request.md"}
+{"ts":"2026-12-17T06:32:28.868Z","event":"verified","slug":"latency-mxr6lq0c","verifyOk":true,"reruns":"20/20","target":"tests/latency.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
+{"ts":"2026-12-17T06:32:50.376Z","event":"sonar_scan","slug":"latency-mxr6lq0c","pr":8,"code":0,"timedOut":false}
+{"ts":"2026-12-17T06:32:57.399Z","event":"merged","pr":8,"slug":"latency-mxr6lq0c","flake":"search answers within the latency budget","sessionId":"sess_fcbdaa7a75e7ba50","gate":"OK","reruns":"20/20"}

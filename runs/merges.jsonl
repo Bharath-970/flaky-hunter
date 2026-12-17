@@ -3,3 +3,4 @@
 {"ts":"2026-12-17T05:38:50.835Z","pr":5,"slug":"retry-mxr4nra3","flake":"remote client uploads on the first attempt","sessionId":"sess_9d0848c3a422e3be","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-17T06:22:57.964Z","pr":6,"slug":"session-mxr5rgq2","flake":"a new session starts empty","sessionId":"sess_85eac498167aeafd","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-17T06:31:41.852Z","pr":7,"slug":"ids-mxr6k2ey","flake":"generated order ids are unique","sessionId":"sess_a2ffdbfd082cfe01","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-17T06:32:57.399Z","pr":8,"slug":"latency-mxr6lq0c","flake":"search answers within the latency budget","sessionId":"sess_fcbdaa7a75e7ba50","gate":"OK","reruns":"20/20"}
