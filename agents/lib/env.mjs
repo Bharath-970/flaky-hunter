@@ -8,25 +8,31 @@ const __dirname = dirname(__filename);
 const repoRoot = join(__dirname, '../..');
 
 // Load creds file if SONAR_TOKEN is missing
+export function parseCredsContent(content) {
+  const out = {};
+  for (const line of String(content || '').split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const cleanLine = trimmed.replace(/^export\s+/, '');
+    const eqIdx = cleanLine.indexOf('=');
+    if (eqIdx === -1) continue;
+    const key = cleanLine.slice(0, eqIdx).trim();
+    let val = cleanLine.slice(eqIdx + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    if (key && val) out[key] = val;
+  }
+  return out;
+}
+
 if (!process.env.SONAR_TOKEN) {
   const credsFile = join(homedir(), '.nightshift', 'creds.env');
   if (existsSync(credsFile)) {
     try {
-      const content = readFileSync(credsFile, 'utf8');
-      for (const line of content.split('\n')) {
-        const trimmed = line.trim();
-        if (!trimmed || trimmed.startsWith('#')) continue;
-        const cleanLine = trimmed.replace(/^export\s+/, '');
-        const eqIdx = cleanLine.indexOf('=');
-        if (eqIdx === -1) continue;
-        const key = cleanLine.slice(0, eqIdx).trim();
-        let val = cleanLine.slice(eqIdx + 1).trim();
-        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-          val = val.slice(1, -1);
-        }
-        if (key && val && process.env[key] === undefined) {
-          process.env[key] = val;
-        }
+      const creds = parseCredsContent(readFileSync(credsFile, 'utf8'));
+      for (const [key, val] of Object.entries(creds)) {
+        if (process.env[key] === undefined) process.env[key] = val;
       }
     } catch {}
   }
