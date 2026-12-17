@@ -1,0 +1,271 @@
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import {
+  AgentWorkflowRunner,
+  agent,
+  agentStep,
+  createOmega,
+  createProviderFromModel,
+  defineWorkflow,
+  FileOmegaDurableTaskJournalStore,
+  inputStep,
+  outputStep,
+  tool,
+  toolStep,
+  workflowEdge
+} from '@future-agi/omega-core';
+import { config } from './lib/env.mjs';
+import { appendJsonl } from './lib/logger.mjs';
+import { runTirionFix, exportTirionSession } from './lib/tirion.mjs';
+import { rerunFileTimes, runFullSuiteTimes } from './lib/vitest.mjs';
+import { runCommand } from './lib/proc.mjs';
+
+if (config.googleApiKey && !process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
+  process.env.GOOGLE_API_KEY = config.googleApiKey;
+}
+
+const readState = (stateFile) => JSON.parse(readFileSync(stateFile, 'utf8'));
+const writeState = (stateFile, state) => {
+  mkdirSync(dirname(stateFile), { recursive: true });
+  writeFileSync(stateFile, JSON.stringify(state, null, 2));
+};
+
+const readFlakeSource = tool({
+  name: 'read_flake_source',
+  description: 'Read the flaky test file (and optional source) for diagnosis.',
+  inputSchema: { stateFile: 'string' },
+  execute: async ({ stateFile }) => {
+    const state = readState(stateFile);
+    const file = state.flake?.file;
+    if (!file) return { ok: false, error: 'no flake.file in state' };
+    const abs = join(config.repoRoot, file);
+    let testSource = '';
+    try {
+      testSource = readFileSync(abs, 'utf8');
+    } catch (e) {
+      testSource = `(could not read ${file}: ${e.message})`;
+    }
+    return { ok: true, file, testSource: testSource.slice(0, 6000) };
+  }
+});
+
+const prepareFixRequest = tool({
+  name: 'prepare_fix_request',
+  description: 'Write the Tirion fix request file from the flake, diagnosis and skill rules.',
+  inputSchema: { stateFile: 'string', diagnosis: 'string' },
+  execute: async ({ stateFile, diagnosis }) => {
+    const state = readState(stateFile);
+    const f = state.flake;
+    const slug = state.slug;
+    const requestFile = join(config.paths.tirionDir, `${slug}-request.md`);
+    mkdirSync(dirname(requestFile), { recursive: true });
+    const sig = (f.signatures || []).slice(0, 3).join('\n');
+    const body = `Fix ONE flaky test in the Flaky Hunter repo.
+
+TEST: ${f.id}
+FILE: ${f.file}
+OBSERVED: ${f.passes} passes / ${f.failures} failures across reruns
+FAILURE SIGNATURES:
+${sig || '(none captured)'}
+
+DIAGNOSIS (Omega diagnoser agent):
+${diagnosis || '(no diagnosis provided)'}
+
+RULES (flaky-hunter skill):
+- Edit ONLY files under tests/. Never edit src/ unless the task explicitly says it is a real product bug.
+- Never delete a test, never add .skip/.only/.todo, never weaken assertions or remove original intent.
+- Prefer: isolate shared state in beforeEach, fake timers, inject/seed randomness, explicit ordering, justified timing budgets.
+- Smallest deterministic diff. One test file.
+- Verify: the target file 20/20 and the full suite once.
+- Do NOT commit, push, branch or merge. The orchestrator handles git.
+
+Reply with one JSON object: {"files_changed":[],"rationale":"...","reruns":{"passes":20,"failures":0},"suite":"green|red","residual_risk":"..."}.`;
+    writeFileSync(requestFile, body);
+    state.requestFile = requestFile;
+    state.diagnosis = diagnosis || '';
+    state.phase = 'request_ready';
+    writeState(stateFile, state);
+    appendJsonl(config.paths.cyclesFile.replace('cycles.jsonl', 'pipeline.jsonl'), {
+      ts: new Date().toISOString(), event: 'request_prepared', slug, requestFile
+    });
+    return { ok: true, requestFile };
+  }
+});
+
+const runTirionFixTool = tool({
+  name: 'run_tirion_fix',
+  description: 'Hand the prepared request to Tirion headlessly and capture the JSONL stream + session.',
+  inputSchema: { stateFile: 'string' },
+  execute: async ({ stateFile }) => {
+    const state = readState(stateFile);
+    const slug = state.slug;
+    const jsonlPath = join(config.paths.tirionDir, `${slug}-events.jsonl`);
+    const errPath = join(config.paths.tirionDir, `${slug}-events.err`);
+    const result = await runTirionFix({
+      requestFile: state.requestFile,
+      cwd: config.repoRoot,
+      jsonlPath,
+      errPath,
+      secrets: [config.sonar.token, config.googleApiKey]
+    });
+    if (result.sessionId) {
+      const outPath = join(config.paths.tirionDir, `${slug}-session.json`);
+      await exportTirionSession(result.sessionId, { cwd: config.repoRoot, outPath });
+    }
+    state.sessionId = result.sessionId;
+    state.tirionExit = result.exitCode;
+    state.timedOut = result.timedOut;
+    state.answerText = (result.answerText || '').slice(0, 2000);
+    state.tirionRetries = result.retries;
+    state.tirionToolCalls = result.toolCalls;
+    state.phase = result.timedOut ? 'tirion_timeout' : 'tirion_done';
+    writeState(stateFile, state);
+    return {
+      ok: result.exitCode === 0 && !result.timedOut,
+      sessionId: result.sessionId,
+      exitCode: result.exitCode,
+      timedOut: result.timedOut,
+      retries: result.retries
+    };
+  }
+});
+
+const verifyFixTool = tool({
+  name: 'verify_fix',
+  description: 'Independent diff-policy check, 20x target reruns and 5x full suite. Never trusts Tirion.',
+  inputSchema: { stateFile: 'string' },
+  execute: async ({ stateFile }) => {
+    const state = readState(stateFile);
+    const f = state.flake;
+    const diff = await runCommand('git', ['status', '--porcelain'], { cwd: config.repoRoot });
+    const changed = (diff.stdout || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const codeChanges = changed.filter((l) => !/^\?\?/.test(l)).map((l) => l.replace(/^.../, ''));
+    const onlyTests = codeChanges.every((p) => p.startsWith('tests/'));
+    const diffText = await runCommand('git', ['diff', '--', 'tests/'], { cwd: config.repoRoot });
+    const d = diffText.stdout || '';
+    const weakened = /\.skip\(|\.only\(|\.todo\(|expect\(true\)|\.skip\b/.test(d) && /^\+.*(\.skip\(|\.only\(|\.todo\(|expect\(true\))/m.test(d);
+    const deletedTest = /^-.*(test|it)\(/.test(d) && !/^\+.*(test|it)\(/.test(d);
+    const diffPolicy = {
+      ok: onlyTests && !weakened && !deletedTest,
+      onlyTests,
+      weakened,
+      deletedTest,
+      changedFiles: codeChanges,
+      detail: !onlyTests
+        ? `non-test change: ${codeChanges.filter((p) => !p.startsWith('tests/')).join(',')}`
+        : weakened
+          ? 'weakened/skipped test'
+          : deletedTest
+            ? 'deleted test'
+            : 'tests-only diff, no skips/deletions'
+    };
+    const reruns = await rerunFileTimes({ file: f.file, times: config.tirion.rerunTimes, cwd: config.repoRoot });
+    const suite = reruns.allPassed
+      ? await runFullSuiteTimes({ times: config.tirion.suiteRerunTimes, cwd: config.repoRoot })
+      : { times: config.tirion.suiteRerunTimes, passRuns: 0, failRuns: config.tirion.suiteRerunTimes, allPassed: false };
+    const verifyOk = diffPolicy.ok && reruns.allPassed && suite.allPassed;
+    state.diffPolicy = diffPolicy;
+    state.reruns = reruns;
+    state.suite = suite;
+    state.verifyOk = verifyOk;
+    state.phase = 'verified';
+    writeState(stateFile, state);
+    appendJsonl(join(config.paths.runsDir, 'pipeline.jsonl'), {
+      ts: new Date().toISOString(), event: 'verified', slug: state.slug, verifyOk,
+      reruns: `${reruns.passRuns}/${reruns.times}`, suite: `${suite.passRuns}/${suite.times}`, diffPolicy: diffPolicy.detail
+    });
+    return { ok: verifyOk, diffPolicy, reruns, suite };
+  }
+});
+
+export const crewTools = [readFlakeSource, prepareFixRequest, runTirionFixTool, verifyFixTool];
+
+export function buildCrew({ journalPath, runId, onEvent } = {}) {
+  const model = createProviderFromModel(`google:${config.tirion.baseModel}`);
+  const diagnoser = agent({
+    id: 'diagnoser',
+    name: 'Diagnoser',
+    model: model.id,
+    tools: [readFlakeSource],
+    instructions:
+      'You diagnose ONE flaky JavaScript test. You do not edit code. Classify the root cause as one of: ' +
+      'race-ordering, timing-budget, shared-state, randomness, clock-date, environment-port, upstream-flake, unknown. ' +
+      'Use read_flake_source if the signatures are not enough. Return ONLY compact JSON: ' +
+      '{"cause":"...","evidence":"...","strategy":"fake timers | injected seed | beforeEach reset | explicit sort/await | justified budget | retry upstream","constraints":["..."],"confidence":0.0,"needsEvidence":false}. ' +
+      'If confidence < 0.5 or cause unknown, set needsEvidence true. Never invent counts.'
+  });
+
+  const app = createOmega({ providers: [model], tools: crewTools, maxTurns: 6 });
+
+  const workflow = defineWorkflow({
+    id: 'flaky-fix',
+    name: 'Flaky Hunter fix workflow',
+    outputNodeId: 'final',
+    steps: [
+      inputStep(),
+      agentStep('diagnose', diagnoser, {
+        input:
+          'Diagnose flaky test {{input.flakeId}} in {{input.file}}. ' +
+          'Observed {{input.passes}} passes / {{input.failures}} failures. ' +
+          'Signatures: {{input.signaturesText}}. ' +
+          'Call read_flake_source with stateFile={{input.stateFile}} if needed, then return the JSON diagnosis.'
+      }),
+      toolStep('prepare', 'prepare_fix_request', {
+        arguments: { stateFile: '{{input.stateFile}}', diagnosis: '{{nodes.diagnose.content}}' }
+      }),
+      toolStep('tirion', 'run_tirion_fix', { arguments: { stateFile: '{{input.stateFile}}' } }),
+      toolStep('verify', 'verify_fix', { arguments: { stateFile: '{{input.stateFile}}' } }),
+      outputStep('final', { inputFrom: 'nodes.verify.content' })
+    ],
+    edges: [
+      workflowEdge('input', 'diagnose'),
+      workflowEdge('diagnose', 'prepare'),
+      workflowEdge('prepare', 'tirion'),
+      workflowEdge('tirion', 'verify'),
+      workflowEdge('verify', 'final')
+    ]
+  }).workflow;
+
+  const journal = journalPath
+    ? { store: new FileOmegaDurableTaskJournalStore(journalPath), runId: runId || 'flaky-fix' }
+    : undefined;
+  const runner = new AgentWorkflowRunner({
+    runtime: app.runtime,
+    agents: [diagnoser.spec],
+    ...(journal ? { journal } : {}),
+    ...(onEvent ? { onEvent } : {})
+  });
+
+  return { model, diagnoser, app, runner, workflow };
+}
+
+export function checkpointSaver(checkpointFile) {
+  return (event) => {
+    if (event.kind !== 'workflow.checkpointed') return;
+    const tmp = `${checkpointFile}.tmp`;
+    const payload = JSON.stringify({ workflowRunId: event.workflowRunId, checkpoint: event.checkpoint });
+    writeFileSync(tmp, payload);
+    try {
+      renameSync(tmp, checkpointFile);
+    } catch {
+      writeFileSync(checkpointFile, payload);
+    }
+    appendJsonl(join(config.paths.runsDir, 'checkpoints.jsonl'), {
+      ts: new Date().toISOString(),
+      phase: event.checkpoint?.phase,
+      superstep: event.checkpoint?.superstep,
+      next: event.checkpoint?.nextNodeIds
+    });
+  };
+}
+
+export async function runOrResumeFix({ crew, stateFile, flatInput, checkpointFile }) {
+  const { runner, workflow } = crew;
+  if (existsSync(checkpointFile)) {
+    const saved = JSON.parse(readFileSync(checkpointFile, 'utf8'));
+    const checkpoint = saved.checkpoint;
+    return runner.resume(workflow, { input: checkpoint.state?.input || flatInput }, { checkpoint });
+  }
+  return runner.run(workflow, { input: flatInput });
+}
+

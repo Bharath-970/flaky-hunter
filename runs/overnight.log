@@ -1,0 +1,5 @@
+{"ts":"2026-12-17T03:07:23.812Z","level":"info","name":"overnight","msg":"detect-only smoke: running 4 suite cycles"}
+{"ts":"2026-12-17T03:07:24.498Z","level":"info","name":"overnight","msg":"cycle","i":0,"pass":28,"fail":4,"fatal":null}
+{"ts":"2026-12-17T03:07:24.902Z","level":"info","name":"overnight","msg":"cycle","i":1,"pass":29,"fail":3,"fatal":null}
+{"ts":"2026-12-17T03:07:25.304Z","level":"info","name":"overnight","msg":"cycle","i":2,"pass":28,"fail":4,"fatal":null}
+{"ts":"2026-12-17T03:07:25.714Z","level":"info","name":"overnight","msg":"cycle","i":3,"pass":28,"fail":4,"fatal":null}
