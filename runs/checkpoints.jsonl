@@ -12,3 +12,10 @@
 {"ts":"2026-12-17T04:33:44.240Z","phase":"after_superstep","superstep":4,"next":["final"]}
 {"ts":"2026-12-17T04:33:44.240Z","phase":"after_superstep","superstep":5,"next":[]}
 {"ts":"2026-12-17T04:33:44.241Z","phase":"finished","superstep":5,"next":[]}
+{"ts":"2026-12-17T05:04:27.170Z","phase":"after_superstep","superstep":0,"next":["diagnose"]}
+{"ts":"2026-12-17T05:04:28.878Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-17T05:04:28.886Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-17T05:05:00.213Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-17T05:05:07.554Z","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-17T05:05:07.555Z","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-17T05:05:07.555Z","phase":"finished","superstep":5,"next":[]}

@@ -1,0 +1,71 @@
+{
+  "slug": "ids-mxr3hftn",
+  "branch": "flaky-fix/ids-mxr3hftn",
+  "flake": {
+    "id": "generated order ids are unique",
+    "file": "tests/ids.test.mjs",
+    "passes": 4,
+    "failures": 3,
+    "signatures": [
+      "AssertionError: expected 39 to be 40 // Object.is equality |     at /Users/bharath/flaky-hunter/tests/ids.test.mjs:6:29 |     at file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35",
+      "AssertionError: expected 38 to be 40 // Object.is equality |     at /Users/bharath/flaky-hunter/tests/ids.test.mjs:6:29 |     at file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35"
+    ],
+    "firstSeen": "2026-12-17T03:07:24.498Z",
+    "lastSeen": "2026-12-17T05:04:26.458Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_1e8eac3b1f89724d",
+  "pr": 3,
+  "verifyOk": true,
+  "attempts": 0,
+  "startedAt": "2026-12-17T05:04:27.160Z",
+  "knownFlakeFiles": [
+    "tests/ids.test.mjs",
+    "tests/latency.test.mjs",
+    "tests/race.test.mjs",
+    "tests/retry.test.mjs",
+    "tests/session.test.mjs",
+    "tests/timeout.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/ids-mxr3hftn-request.md",
+  "diagnosis": "{\"cause\":\"randomness\",\"evidence\":\"randomInt(1000) generates random integers with a small range (0 to 1000), causing occasional duplicate values when generating 40 IDs, violating the uniqueness expectation (Set size 38 or 39 instead of 40).\",\"strategy\":\"injected seed\",\"constraints\":[\"Use a wider range or a sequential/UUID generator to avoid collisions in tests.\"],\"confidence\":1.0,\"needsEvidence\":false}",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "",
+  "tirionRetries": 0,
+  "tirionToolCalls": 7,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": true,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "tests/ids.test.mjs"
+    ],
+    "detail": "tests-only diff, no skips/deletions"
+  },
+  "reruns": {
+    "file": "tests/ids.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": false,
+    "numPassed": 47,
+    "numFailed": 2,
+    "failedFiles": [
+      "tests/race.test.mjs",
+      "tests/retry.test.mjs"
+    ],
+    "siblingFailures": [
+      "tests/race.test.mjs",
+      "tests/retry.test.mjs"
+    ],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": []
+}

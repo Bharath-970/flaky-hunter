@@ -17,3 +17,14 @@
 {"ts":"2026-12-17T04:33:49.771Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":2,"branch":"flaky-fix/ids-mxr2cvrr"}
 {"ts":"2026-12-17T04:34:10.145Z","level":"info","name":"overnight","msg":"gate poll","pr":2,"status":"OK"}
 {"ts":"2026-12-17T04:34:10.507Z","level":"warn","name":"overnight","msg":"MERGE REFUSED — left PR open as evidence","pr":2,"reasons":[]}
+{"ts":"2026-12-17T04:34:14.120Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-17T04:34:14.120Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
+{"ts":"2026-12-17T04:34:14.122Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":0,"refusals":2}
+{"ts":"2026-12-17T04:34:14.122Z","level":"info","name":"overnight","msg":"overnight window complete"}
+{"ts":"2026-12-17T05:04:24.453Z","level":"info","name":"overnight","msg":"overnight start","hours":6.25,"maxFlakes":5,"intervalMs":120000,"startedAt":"2026-12-17T04:14:38.124Z"}
+{"ts":"2026-12-17T05:04:26.458Z","level":"info","name":"overnight","msg":"cycle","cycle":3,"pass":47,"fail":2,"flaky":6,"broken":1,"next":"generated order ids are unique"}
+{"ts":"2026-12-17T05:04:26.459Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"ids-mxr3hftn","branch":"flaky-fix/ids-mxr3hftn","flake":"generated order ids are unique"}
+{"ts":"2026-12-17T05:05:07.555Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"ids-mxr3hftn","sessionId":"sess_1e8eac3b1f89724d"}
+{"ts":"2026-12-17T05:05:12.940Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":3,"branch":"flaky-fix/ids-mxr3hftn"}
+{"ts":"2026-12-17T05:05:31.916Z","level":"info","name":"overnight","msg":"gate poll","pr":3,"status":"OK"}
+{"ts":"2026-12-17T05:05:40.449Z","level":"info","name":"overnight","msg":"MERGED","pr":3,"slug":"ids-mxr3hftn","flake":"generated order ids are unique","sessionId":"sess_1e8eac3b1f89724d","gate":"OK","reruns":"20/20"}
