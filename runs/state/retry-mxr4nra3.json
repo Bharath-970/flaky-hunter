@@ -1,0 +1,65 @@
+{
+  "slug": "retry-mxr4nra3",
+  "branch": "flaky-fix/retry-mxr4nra3",
+  "flake": {
+    "id": "remote client uploads on the first attempt",
+    "file": "tests/retry.test.mjs",
+    "passes": 5,
+    "failures": 5,
+    "signatures": [
+      "Error: upstream 503 |     at unreliableRemote (/Users/bharath/flaky-hunter/src/payments.mjs:29:79) |     at /Users/bharath/flaky-hunter/tests/retry.test.mjs:5:26"
+    ],
+    "firstSeen": "2026-12-17T03:07:24.498Z",
+    "lastSeen": "2026-12-17T05:37:20.858Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_9d0848c3a422e3be",
+  "pr": 5,
+  "verifyOk": true,
+  "attempts": 0,
+  "startedAt": "2026-12-17T05:37:21.693Z",
+  "knownFlakeFiles": [
+    "tests/ids.test.mjs",
+    "tests/latency.test.mjs",
+    "tests/race.test.mjs",
+    "tests/retry.test.mjs",
+    "tests/session.test.mjs",
+    "tests/timeout.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/retry-mxr4nra3-request.md",
+  "diagnosis": "{\"cause\":\"upstream-flake\",\"evidence\":\"The test calls unreliableRemote() which simulates an unreliable upstream service returning a 503 error randomly, and the test asserts success on the first attempt without configuring retry logic or mocking the upstream.\",\"strategy\":\"retry upstream\",\"constraints\":[\"Upstream service is inherently unreliable\",\"Test checks first attempt without retries\"],\"confidence\":0.95,\"needsEvidence\":false}",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "",
+  "tirionRetries": 0,
+  "tirionToolCalls": 10,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": true,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "tests/race.test.mjs",
+      "tests/retry.test.mjs"
+    ],
+    "detail": "tests-only diff, no skips/deletions"
+  },
+  "reruns": {
+    "file": "tests/retry.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": true,
+    "numPassed": 49,
+    "numFailed": 0,
+    "failedFiles": [],
+    "siblingFailures": [],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": []
+}

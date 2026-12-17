@@ -26,3 +26,15 @@
 {"ts":"2026-12-17T05:24:46.909Z","phase":"after_superstep","superstep":4,"next":["final"]}
 {"ts":"2026-12-17T05:24:46.910Z","phase":"after_superstep","superstep":5,"next":[]}
 {"ts":"2026-12-17T05:24:46.910Z","phase":"finished","superstep":5,"next":[]}
+{"ts":"2026-12-17T05:33:31.504Z","phase":"after_superstep","superstep":0,"next":["diagnose"]}
+{"ts":"2026-12-17T05:33:33.004Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-17T05:33:33.011Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-17T05:33:58.578Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-17T05:37:17.721Z","phase":"failed","superstep":4,"next":[]}
+{"ts":"2026-12-17T05:37:21.696Z","phase":"after_superstep","superstep":0,"next":["diagnose"]}
+{"ts":"2026-12-17T05:37:23.187Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-17T05:37:23.192Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-17T05:38:08.284Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-17T05:38:17.628Z","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-17T05:38:17.628Z","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-17T05:38:17.629Z","phase":"finished","superstep":5,"next":[]}

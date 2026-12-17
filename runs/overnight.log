@@ -39,3 +39,20 @@
 {"ts":"2026-12-17T05:24:51.942Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":4,"branch":"flaky-fix/latency-mxr46q8d"}
 {"ts":"2026-12-17T05:25:10.188Z","level":"info","name":"overnight","msg":"gate poll","pr":4,"status":"OK"}
 {"ts":"2026-12-17T05:25:17.268Z","level":"info","name":"overnight","msg":"MERGED","pr":4,"slug":"latency-mxr46q8d","flake":"search answers within the latency budget","sessionId":"sess_19057e08bbd532b3","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-17T05:25:19.601Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 4 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-17T05:25:19.602Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
+{"ts":"2026-12-17T05:25:19.604Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":2,"refusals":2}
+{"ts":"2026-12-17T05:25:19.604Z","level":"info","name":"overnight","msg":"overnight window complete"}
+{"ts":"2026-12-17T05:33:28.510Z","level":"info","name":"overnight","msg":"overnight start","hours":6.25,"maxFlakes":5,"intervalMs":120000,"startedAt":"2026-12-17T04:14:38.124Z"}
+{"ts":"2026-12-17T05:33:30.744Z","level":"info","name":"overnight","msg":"cycle","cycle":5,"pass":48,"fail":1,"flaky":6,"broken":1,"next":"payment queue keeps submission order"}
+{"ts":"2026-12-17T05:33:30.744Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"race-mxr4itq0","branch":"flaky-fix/race-mxr4itq0","flake":"payment queue keeps submission order"}
+{"ts":"2026-12-17T05:37:17.695Z","level":"info","name":"overnight","msg":"overnight start","hours":6.25,"maxFlakes":5,"intervalMs":120000,"startedAt":"2026-12-17T04:14:38.124Z"}
+{"ts":"2026-12-17T05:37:17.707Z","level":"info","name":"overnight","msg":"resuming interrupted flake","flake":"payment queue keeps submission order","slug":"race-mxr4itq0"}
+{"ts":"2026-12-17T05:37:17.707Z","level":"info","name":"overnight","msg":"resuming flake from journal/checkpoint","slug":"race-mxr4itq0","branch":"flaky-fix/race-mxr4itq0","phase":"fixing"}
+{"ts":"2026-12-17T05:37:17.721Z","level":"warn","name":"overnight","msg":"fix blocked before PR","slug":"race-mxr4itq0","reason":"verify failed: reruns not green"}
+{"ts":"2026-12-17T05:37:20.858Z","level":"info","name":"overnight","msg":"cycle","cycle":6,"pass":47,"fail":2,"flaky":6,"broken":1,"next":"remote client uploads on the first attempt"}
+{"ts":"2026-12-17T05:37:20.859Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"retry-mxr4nra3","branch":"flaky-fix/retry-mxr4nra3","flake":"remote client uploads on the first attempt"}
+{"ts":"2026-12-17T05:38:17.629Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"retry-mxr4nra3","sessionId":"sess_9d0848c3a422e3be"}
+{"ts":"2026-12-17T05:38:23.003Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":5,"branch":"flaky-fix/retry-mxr4nra3"}
+{"ts":"2026-12-17T05:38:43.819Z","level":"info","name":"overnight","msg":"gate poll","pr":5,"status":"OK"}
+{"ts":"2026-12-17T05:38:50.835Z","level":"info","name":"overnight","msg":"MERGED","pr":5,"slug":"retry-mxr4nra3","flake":"remote client uploads on the first attempt","sessionId":"sess_9d0848c3a422e3be","gate":"OK","reruns":"20/20"}

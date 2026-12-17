@@ -26,3 +26,14 @@
 {"ts":"2026-12-17T05:24:46.908Z","event":"verified","slug":"latency-mxr46q8d","verifyOk":true,"reruns":"20/20","target":"tests/latency.test.mjs","siblingFailures":["tests/race.test.mjs","tests/retry.test.mjs","tests/session.test.mjs","tests/timeout.test.mjs"],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
 {"ts":"2026-12-17T05:25:09.397Z","event":"sonar_scan","slug":"latency-mxr46q8d","pr":4,"code":0,"timedOut":false}
 {"ts":"2026-12-17T05:25:17.268Z","event":"merged","pr":4,"slug":"latency-mxr46q8d","flake":"search answers within the latency budget","sessionId":"sess_19057e08bbd532b3","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-17T05:25:19.602Z","event":"once_done","flake":"search answers within the latency budget"}
+{"ts":"2026-12-17T05:25:19.602Z","event":"overnight_done","cycles":4,"merged":2,"blocked":0}
+{"ts":"2026-12-17T05:33:28.510Z","event":"overnight_start","hours":6.25,"maxFlakes":5,"intervalMs":120000}
+{"ts":"2026-12-17T05:33:30.744Z","event":"cycle","cycle":5,"pass":48,"fail":1,"flaky":6,"broken":1}
+{"ts":"2026-12-17T05:33:33.009Z","event":"request_prepared","slug":"race-mxr4itq0","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/race-mxr4itq0-request.md"}
+{"ts":"2026-12-17T05:37:17.695Z","event":"overnight_start","hours":6.25,"maxFlakes":5,"intervalMs":120000}
+{"ts":"2026-12-17T05:37:20.859Z","event":"cycle","cycle":6,"pass":47,"fail":2,"flaky":6,"broken":1}
+{"ts":"2026-12-17T05:37:23.191Z","event":"request_prepared","slug":"retry-mxr4nra3","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/retry-mxr4nra3-request.md"}
+{"ts":"2026-12-17T05:38:17.625Z","event":"verified","slug":"retry-mxr4nra3","verifyOk":true,"reruns":"20/20","target":"tests/retry.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
+{"ts":"2026-12-17T05:38:43.521Z","event":"sonar_scan","slug":"retry-mxr4nra3","pr":5,"code":0,"timedOut":false}
+{"ts":"2026-12-17T05:38:50.835Z","event":"merged","pr":5,"slug":"retry-mxr4nra3","flake":"remote client uploads on the first attempt","sessionId":"sess_9d0848c3a422e3be","gate":"OK","reruns":"20/20"}

@@ -1,0 +1,40 @@
+{
+  "slug": "race-mxr4itq0",
+  "branch": "flaky-fix/race-mxr4itq0",
+  "flake": {
+    "id": "payment queue keeps submission order",
+    "file": "tests/race.test.mjs",
+    "passes": 2,
+    "failures": 7,
+    "signatures": [
+      "AssertionError: expected [ 1, 3, 2 ] to deeply equal [ 1, 2, 3 ] |     at /Users/bharath/flaky-hunter/tests/race.test.mjs:6:36 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "AssertionError: expected [ 3, 1, 2 ] to deeply equal [ 1, 2, 3 ] |     at /Users/bharath/flaky-hunter/tests/race.test.mjs:6:36 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "AssertionError: expected [ 2, 3, 1 ] to deeply equal [ 1, 2, 3 ] |     at /Users/bharath/flaky-hunter/tests/race.test.mjs:6:36 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "AssertionError: expected [ 2, 1, 3 ] to deeply equal [ 1, 2, 3 ] |     at /Users/bharath/flaky-hunter/tests/race.test.mjs:6:36 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    ],
+    "firstSeen": "2026-12-17T03:07:24.498Z",
+    "lastSeen": "2026-12-17T05:33:30.743Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "tirion_done",
+  "sessionId": "sess_31f32d6dd473d3da",
+  "pr": null,
+  "verifyOk": false,
+  "attempts": 0,
+  "startedAt": "2026-12-17T05:33:31.494Z",
+  "knownFlakeFiles": [
+    "tests/ids.test.mjs",
+    "tests/latency.test.mjs",
+    "tests/race.test.mjs",
+    "tests/retry.test.mjs",
+    "tests/session.test.mjs",
+    "tests/timeout.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/race-mxr4itq0-request.md",
+  "diagnosis": "{\"cause\":\"race-ordering\",\"evidence\":\"The test expects asynchronous payment processing to naturally finish in submission order [1, 2, 3], but observed outcomes like [1, 3, 2], [3, 1, 2], [2, 3, 1], and [2, 1, 3] indicate concurrent or randomized completion without proper queue ordering or awaiting/sorting.\",\"strategy\":\"explicit sort/await\",\"constraints\":[\"Ensure payment processing preserves order or explicitly awaits/sorts results before assertion\"],\"confidence\":1.0,\"needsEvidence\":false}",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "",
+  "tirionRetries": 0,
+  "tirionToolCalls": 7
+}
