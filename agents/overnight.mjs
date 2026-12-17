@@ -1,5 +1,5 @@
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join, basename, resolve } from 'node:path';
+import { join, basename, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from './lib/env.mjs';
 import { createLogger, appendJsonl, readJsonl, writeJson, readJson } from './lib/logger.mjs';
@@ -62,7 +62,8 @@ async function commitRunsEvidence(message) {
   }
 }
 
-async function processFlake(flake, { state, ledger, resuming = false }) {
+async function processFlake(flake, { state, ledger, resuming = false, knownFlakeFiles = [] }) {
+  flake = { ...flake, file: relative(config.repoRoot, flake.file || '') };
   const slug = state.currentSlug || slugFor(flake);
   const branch = state.branch || `flaky-fix/${slug}`;
   const flakeStateFile = join(stateDir, `${slug}.json`);
@@ -75,7 +76,8 @@ async function processFlake(flake, { state, ledger, resuming = false }) {
     await checkoutNewBranch(branch, config.repoRoot);
     const fresh = {
       slug, branch, flake, repoRoot: config.repoRoot, phase: 'started',
-      sessionId: null, pr: null, verifyOk: false, attempts: 0, startedAt: new Date().toISOString()
+      sessionId: null, pr: null, verifyOk: false, attempts: 0, startedAt: new Date().toISOString(),
+      knownFlakeFiles
     };
     writeJson(flakeStateFile, fresh);
     state.currentFlake = flake.id;
@@ -249,6 +251,7 @@ async function main() {
   const args = process.argv.slice(2);
   const get = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split('=').slice(1).join('=') : d; };
   const detectOnly = args.includes('--detect-only');
+  const once = args.includes('--once');
   const hours = Number(get('hours', config.tirion.runWindowHours));
   const maxFlakes = Number(get('max-flakes', config.tirion.maxFlakesPerNight));
   const intervalMs = Number(get('interval-ms', 120000));
@@ -288,7 +291,7 @@ async function main() {
   const window = readJsonl(config.paths.cyclesFile).slice(-12).map((c) => ({ ts: c.ts, tests: c.tests || [] }));
   let cycleIndex = state.cycles || 0;
 
-  while (Date.now() < deadline) {
+  while (Date.now() < deadline && (!once || cycleIndex < 15)) {
     if (!state.currentFlake) {
       const r = await runSuite({ cwd: config.repoRoot });
       cycleIndex += 1;
@@ -313,7 +316,8 @@ async function main() {
         state.phase = 'detected';
         saveState(state);
         try {
-          await processFlake(next, { state, ledger, resuming: false });
+          const allFlakeFiles = cls.flaky.map((x) => relative(config.repoRoot, x.file));
+          await processFlake(next, { state, ledger, resuming: false, knownFlakeFiles: allFlakeFiles });
         } catch (e) {
           log.error('processFlake threw', { error: String(e?.message || e).slice(0, 300), flake: next.id });
           ev('process_error', { flake: next.id, error: String(e?.message || e).slice(0, 300) });
@@ -322,6 +326,11 @@ async function main() {
           await checkoutMainAndPull(config.repoRoot).catch(() => {});
         }
         await commitRunsEvidence(`chore(runs): overnight evidence cycle ${cycleIndex}`);
+        if (once) {
+          log.info('--once: one flake processed; rehearsal complete, stopping');
+          ev('once_done', { flake: next.id });
+          break;
+        }
       } else {
         await sleep(intervalMs);
       }

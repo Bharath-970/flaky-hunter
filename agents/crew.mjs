@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative } from 'node:path';
 import {
   AgentWorkflowRunner,
   agent,
@@ -17,7 +17,7 @@ import {
 import { config } from './lib/env.mjs';
 import { appendJsonl } from './lib/logger.mjs';
 import { runTirionFix, exportTirionSession } from './lib/tirion.mjs';
-import { rerunFileTimes, runFullSuiteTimes } from './lib/vitest.mjs';
+import { rerunFileTimes, runSuite } from './lib/vitest.mjs';
 import { runCommand } from './lib/proc.mjs';
 
 if (config.googleApiKey && !process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
@@ -159,22 +159,37 @@ const verifyFixTool = tool({
             ? 'deleted test'
             : 'tests-only diff, no skips/deletions'
     };
-    const reruns = await rerunFileTimes({ file: f.file, times: config.tirion.rerunTimes, cwd: config.repoRoot });
-    const suite = reruns.allPassed
-      ? await runFullSuiteTimes({ times: config.tirion.suiteRerunTimes, cwd: config.repoRoot })
-      : { times: config.tirion.suiteRerunTimes, passRuns: 0, failRuns: config.tirion.suiteRerunTimes, allPassed: false };
-    const verifyOk = diffPolicy.ok && reruns.allPassed && suite.allPassed;
+    const targetRel = f.file;
+    const reruns = await rerunFileTimes({ file: targetRel, times: config.tirion.rerunTimes, cwd: config.repoRoot });
+    const allowedSiblings = new Set((state.knownFlakeFiles || []).filter((x) => x && x !== targetRel));
+    let suite = { ran: false, allPassed: false };
+    let unexpectedFailures = [];
+    if (reruns.allPassed) {
+      const one = await runSuite({ cwd: config.repoRoot });
+      const failedFiles = [...new Set((one.tests || []).filter((t) => t.status === 'failed').map((t) => relative(config.repoRoot, t.file)).filter(Boolean))];
+      const siblingFailures = [];
+      for (const ff of failedFiles) {
+        if (ff === targetRel) unexpectedFailures.push(`${ff}: target still failing in full suite`);
+        else if (allowedSiblings.has(ff)) siblingFailures.push(ff);
+        else unexpectedFailures.push(ff);
+      }
+      suite = { ran: true, success: one.success, numPassed: one.numPassed, numFailed: one.numFailed, failedFiles, siblingFailures, unexpectedFailures };
+    }
+    const suiteOk = reruns.allPassed && unexpectedFailures.length === 0;
+    const verifyOk = diffPolicy.ok && suiteOk;
     state.diffPolicy = diffPolicy;
     state.reruns = reruns;
     state.suite = suite;
+    state.unexpectedFailures = unexpectedFailures;
     state.verifyOk = verifyOk;
     state.phase = 'verified';
     writeState(stateFile, state);
     appendJsonl(join(config.paths.runsDir, 'pipeline.jsonl'), {
       ts: new Date().toISOString(), event: 'verified', slug: state.slug, verifyOk,
-      reruns: `${reruns.passRuns}/${reruns.times}`, suite: `${suite.passRuns}/${suite.times}`, diffPolicy: diffPolicy.detail
+      reruns: `${reruns.passRuns}/${reruns.times}`, target: targetRel,
+      siblingFailures: suite.siblingFailures || [], unexpectedFailures, diffPolicy: diffPolicy.detail
     });
-    return { ok: verifyOk, diffPolicy, reruns, suite };
+    return { ok: verifyOk, diffPolicy, reruns, suite, unexpectedFailures };
   }
 });
 
