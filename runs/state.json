@@ -1,26 +1,17 @@
 {
-  "startedAt": "2026-12-17T04:14:38.124Z",
-  "phase": "done",
+  "startedAt": "2026-12-17T06:30:25.057455Z",
+  "phase": "idle",
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-session-mxr5rgq2",
+  "runId": "fix-ids-mxr6k2ey",
   "processed": [
-    "generated order ids are unique",
-    "search answers within the latency budget",
-    "payment queue keeps submission order",
-    "remote client uploads on the first attempt",
-    "a new session starts empty"
+    "generated order ids are unique"
   ],
   "merged": [
-    "generated order ids are unique",
-    "search answers within the latency budget",
-    "remote client uploads on the first attempt",
-    "a new session starts empty"
+    "generated order ids are unique"
   ],
-  "blocked": [
-    "payment queue keeps submission order"
-  ],
-  "cycles": 7,
-  "lastCycleAt": "2026-12-17T06:08:13.417Z"
+  "blocked": [],
+  "cycles": 1,
+  "lastCycleAt": "2026-12-17T06:30:27.897Z"
 }

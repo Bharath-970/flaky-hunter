@@ -1,0 +1,7 @@
+[2026-12-17T06:30:25.926Z] INFO overnight: overnight start {"hours":6.25,"maxFlakes":5,"intervalMs":120000,"startedAt":"2026-12-17T06:30:25.057455Z"}
+[2026-12-17T06:30:27.898Z] INFO overnight: cycle {"cycle":1,"pass":49,"fail":0,"flaky":6,"broken":1,"next":"generated order ids are unique"}
+[2026-12-17T06:30:27.898Z] INFO overnight: setting up fix branch {"slug":"ids-mxr6k2ey","branch":"flaky-fix/ids-mxr6k2ey","flake":"generated order ids are unique"}
+[2026-12-17T06:31:11.963Z] INFO overnight: verify green; committing fix and opening PR {"slug":"ids-mxr6k2ey","sessionId":"sess_a2ffdbfd082cfe01"}
+[2026-12-17T06:31:17.061Z] INFO overnight: running Sonar PR scan + gate {"pr":7,"branch":"flaky-fix/ids-mxr6k2ey"}
+[2026-12-17T06:31:35.135Z] INFO overnight: gate poll {"pr":7,"status":"OK"}
+[2026-12-17T06:31:41.852Z] INFO overnight: MERGED {"ts":"2026-12-17T06:31:41.852Z","pr":7,"slug":"ids-mxr6k2ey","flake":"generated order ids are unique","sessionId":"sess_a2ffdbfd082cfe01","gate":"OK","reruns":"20/20"}
