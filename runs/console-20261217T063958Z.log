@@ -1,0 +1,9 @@
+[2026-12-17T06:39:58.729Z] INFO overnight: overnight start {"hours":6.25,"maxFlakes":5,"intervalMs":120000,"startedAt":"2026-12-17T06:39:58.191691Z"}
+[2026-12-17T06:40:00.441Z] INFO overnight: cycle {"cycle":1,"pass":48,"fail":1,"flaky":0,"broken":0,"next":null}
+[2026-12-17T06:42:01.369Z] INFO overnight: cycle {"cycle":2,"pass":48,"fail":1,"flaky":0,"broken":0,"next":null}
+[2026-12-17T06:44:02.286Z] INFO overnight: cycle {"cycle":3,"pass":49,"fail":0,"flaky":1,"broken":0,"next":"remote search finishes inside the deadline"}
+[2026-12-17T06:44:02.287Z] INFO overnight: setting up fix branch {"slug":"timeout-mxr71isv","branch":"flaky-fix/timeout-mxr71isv","flake":"remote search finishes inside the deadline"}
+[2026-12-17T06:45:01.237Z] INFO overnight: verify green; committing fix and opening PR {"slug":"timeout-mxr71isv","sessionId":"sess_4ee0216785847538"}
+[2026-12-17T06:45:06.466Z] INFO overnight: running Sonar PR scan + gate {"pr":10,"branch":"flaky-fix/timeout-mxr71isv"}
+[2026-12-17T06:45:23.234Z] INFO overnight: gate poll {"pr":10,"status":"OK"}
+[2026-12-17T06:45:29.741Z] INFO overnight: MERGED {"ts":"2026-12-17T06:45:29.741Z","pr":10,"slug":"timeout-mxr71isv","flake":"remote search finishes inside the deadline","sessionId":"sess_4ee0216785847538","gate":"OK","reruns":"20/20"}

@@ -92,3 +92,17 @@
 {"ts":"2026-12-17T06:33:01.123Z","level":"info","name":"overnight","msg":"cycle","cycle":3,"pass":49,"fail":0,"flaky":6,"broken":1,"next":"payment queue keeps submission order"}
 {"ts":"2026-12-17T06:33:01.123Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"race-mxr6ncn7","branch":"flaky-fix/race-mxr6ncn7","flake":"payment queue keeps submission order"}
 {"ts":"2026-12-17T06:35:28.238Z","level":"warn","name":"overnight","msg":"fix blocked before PR","slug":"race-mxr6ncn7","reason":"verify failed: non-test change: src/payments.mjs"}
+{"ts":"2026-12-17T06:35:33.192Z","level":"info","name":"overnight","msg":"cycle","cycle":4,"pass":49,"fail":0,"flaky":4,"broken":1,"next":"remote client uploads on the first attempt"}
+{"ts":"2026-12-17T06:35:33.192Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"retry-mxr6qlzc","branch":"flaky-fix/retry-mxr6qlzc","flake":"remote client uploads on the first attempt"}
+{"ts":"2026-12-17T06:36:22.023Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"retry-mxr6qlzc","sessionId":"sess_737c581aa0e7b166"}
+{"ts":"2026-12-17T06:36:26.827Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":9,"branch":"flaky-fix/retry-mxr6qlzc"}
+{"ts":"2026-12-17T06:36:42.994Z","level":"info","name":"overnight","msg":"gate poll","pr":9,"status":"OK"}
+{"ts":"2026-12-17T06:39:58.729Z","level":"info","name":"overnight","msg":"overnight start","hours":6.25,"maxFlakes":5,"intervalMs":120000,"startedAt":"2026-12-17T06:39:58.191691Z"}
+{"ts":"2026-12-17T06:40:00.441Z","level":"info","name":"overnight","msg":"cycle","cycle":1,"pass":48,"fail":1,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-17T06:42:01.369Z","level":"info","name":"overnight","msg":"cycle","cycle":2,"pass":48,"fail":1,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-17T06:44:02.286Z","level":"info","name":"overnight","msg":"cycle","cycle":3,"pass":49,"fail":0,"flaky":1,"broken":0,"next":"remote search finishes inside the deadline"}
+{"ts":"2026-12-17T06:44:02.287Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"timeout-mxr71isv","branch":"flaky-fix/timeout-mxr71isv","flake":"remote search finishes inside the deadline"}
+{"ts":"2026-12-17T06:45:01.237Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"timeout-mxr71isv","sessionId":"sess_4ee0216785847538"}
+{"ts":"2026-12-17T06:45:06.466Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":10,"branch":"flaky-fix/timeout-mxr71isv"}
+{"ts":"2026-12-17T06:45:23.234Z","level":"info","name":"overnight","msg":"gate poll","pr":10,"status":"OK"}
+{"ts":"2026-12-17T06:45:29.741Z","level":"info","name":"overnight","msg":"MERGED","pr":10,"slug":"timeout-mxr71isv","flake":"remote search finishes inside the deadline","sessionId":"sess_4ee0216785847538","gate":"OK","reruns":"20/20"}

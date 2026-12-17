@@ -16,3 +16,8 @@
 [2026-12-17T06:33:01.123Z] INFO overnight: cycle {"cycle":3,"pass":49,"fail":0,"flaky":6,"broken":1,"next":"payment queue keeps submission order"}
 [2026-12-17T06:33:01.123Z] INFO overnight: setting up fix branch {"slug":"race-mxr6ncn7","branch":"flaky-fix/race-mxr6ncn7","flake":"payment queue keeps submission order"}
 [2026-12-17T06:35:28.238Z] WARN overnight: fix blocked before PR {"slug":"race-mxr6ncn7","reason":"verify failed: non-test change: src/payments.mjs"}
+[2026-12-17T06:35:33.192Z] INFO overnight: cycle {"cycle":4,"pass":49,"fail":0,"flaky":4,"broken":1,"next":"remote client uploads on the first attempt"}
+[2026-12-17T06:35:33.192Z] INFO overnight: setting up fix branch {"slug":"retry-mxr6qlzc","branch":"flaky-fix/retry-mxr6qlzc","flake":"remote client uploads on the first attempt"}
+[2026-12-17T06:36:22.023Z] INFO overnight: verify green; committing fix and opening PR {"slug":"retry-mxr6qlzc","sessionId":"sess_737c581aa0e7b166"}
+[2026-12-17T06:36:26.827Z] INFO overnight: running Sonar PR scan + gate {"pr":9,"branch":"flaky-fix/retry-mxr6qlzc"}
+[2026-12-17T06:36:42.994Z] INFO overnight: gate poll {"pr":9,"status":"OK"}

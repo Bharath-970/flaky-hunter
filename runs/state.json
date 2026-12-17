@@ -1,22 +1,17 @@
 {
-  "startedAt": "2026-12-17T06:30:25.057455Z",
+  "startedAt": "2026-12-17T06:39:58.191691Z",
   "phase": "idle",
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-race-mxr6ncn7",
+  "runId": "fix-timeout-mxr71isv",
   "processed": [
-    "generated order ids are unique",
-    "search answers within the latency budget",
-    "payment queue keeps submission order"
+    "remote search finishes inside the deadline"
   ],
   "merged": [
-    "generated order ids are unique",
-    "search answers within the latency budget"
+    "remote search finishes inside the deadline"
   ],
-  "blocked": [
-    "payment queue keeps submission order"
-  ],
+  "blocked": [],
   "cycles": 3,
-  "lastCycleAt": "2026-12-17T06:33:01.123Z"
+  "lastCycleAt": "2026-12-17T06:44:02.286Z"
 }

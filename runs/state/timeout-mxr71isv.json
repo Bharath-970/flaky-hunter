@@ -1,0 +1,59 @@
+{
+  "slug": "timeout-mxr71isv",
+  "branch": "flaky-fix/timeout-mxr71isv",
+  "flake": {
+    "id": "remote search finishes inside the deadline",
+    "file": "tests/timeout.test.mjs",
+    "passes": 1,
+    "failures": 2,
+    "signatures": [
+      "Error: timed out after 6ms |     at /Users/bharath/flaky-hunter/src/payments.mjs:23:13 |     at async /Users/bharath/flaky-hunter/tests/timeout.test.mjs:6:18"
+    ],
+    "firstSeen": "2026-12-17T06:40:00.440Z",
+    "lastSeen": "2026-12-17T06:44:02.286Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_4ee0216785847538",
+  "pr": 10,
+  "verifyOk": true,
+  "attempts": 0,
+  "startedAt": "2026-12-17T06:44:03.126Z",
+  "knownFlakeFiles": [
+    "tests/timeout.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/timeout-mxr71isv-request.md",
+  "diagnosis": "{\"cause\":\"timing-budget\",\"evidence\":\"The test sets a strict timeout deadline of 6ms for an asynchronous operation (`searchItems` wrapped in `withTimeout`), which can easily be exceeded depending on CPU load, making it vulnerable to environment-induced timing variations.\",\"strategy\":\"justified budget\",\"constraints\":[\"Increase the timeout threshold to a safer, more robust value (e.g., 50ms-100ms) or use fake timers.\"],\"confidence\":0.95,\"needsEvidence\":false}",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "",
+  "tirionRetries": 0,
+  "tirionToolCalls": 13,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": true,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "tests/timeout.test.mjs"
+    ],
+    "detail": "tests-only diff, no skips/deletions"
+  },
+  "reruns": {
+    "file": "tests/timeout.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": true,
+    "numPassed": 49,
+    "numFailed": 0,
+    "failedFiles": [],
+    "siblingFailures": [],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": []
+}

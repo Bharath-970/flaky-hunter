@@ -62,3 +62,15 @@
 {"ts":"2026-12-17T06:33:01.123Z","event":"cycle","cycle":3,"pass":49,"fail":0,"flaky":6,"broken":1}
 {"ts":"2026-12-17T06:33:04.678Z","event":"request_prepared","slug":"race-mxr6ncn7","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/race-mxr6ncn7-request.md"}
 {"ts":"2026-12-17T06:35:28.236Z","event":"verified","slug":"race-mxr6ncn7","verifyOk":false,"reruns":"20/20","target":"tests/race.test.mjs","siblingFailures":["tests/timeout.test.mjs"],"unexpectedFailures":[],"diffPolicy":"non-test change: src/payments.mjs"}
+{"ts":"2026-12-17T06:35:33.192Z","event":"cycle","cycle":4,"pass":49,"fail":0,"flaky":4,"broken":1}
+{"ts":"2026-12-17T06:35:35.536Z","event":"request_prepared","slug":"retry-mxr6qlzc","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/retry-mxr6qlzc-request.md"}
+{"ts":"2026-12-17T06:36:22.021Z","event":"verified","slug":"retry-mxr6qlzc","verifyOk":true,"reruns":"20/20","target":"tests/retry.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
+{"ts":"2026-12-17T06:36:42.413Z","event":"sonar_scan","slug":"retry-mxr6qlzc","pr":9,"code":0,"timedOut":false}
+{"ts":"2026-12-17T06:39:58.729Z","event":"overnight_start","hours":6.25,"maxFlakes":5,"intervalMs":120000}
+{"ts":"2026-12-17T06:40:00.441Z","event":"cycle","cycle":1,"pass":48,"fail":1,"flaky":0,"broken":0}
+{"ts":"2026-12-17T06:42:01.369Z","event":"cycle","cycle":2,"pass":48,"fail":1,"flaky":0,"broken":0}
+{"ts":"2026-12-17T06:44:02.286Z","event":"cycle","cycle":3,"pass":49,"fail":0,"flaky":1,"broken":0}
+{"ts":"2026-12-17T06:44:08.437Z","event":"request_prepared","slug":"timeout-mxr71isv","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/timeout-mxr71isv-request.md"}
+{"ts":"2026-12-17T06:45:01.234Z","event":"verified","slug":"timeout-mxr71isv","verifyOk":true,"reruns":"20/20","target":"tests/timeout.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
+{"ts":"2026-12-17T06:45:22.499Z","event":"sonar_scan","slug":"timeout-mxr71isv","pr":10,"code":0,"timedOut":false}
+{"ts":"2026-12-17T06:45:29.741Z","event":"merged","pr":10,"slug":"timeout-mxr71isv","flake":"remote search finishes inside the deadline","sessionId":"sess_4ee0216785847538","gate":"OK","reruns":"20/20"}
