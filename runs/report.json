@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T05:38:52.987Z",
+  "generatedAt": "2026-12-17T06:23:00.553Z",
   "window": {
     "first": "2026-12-17T03:07:24.498Z",
-    "last": "2026-12-17T05:37:20.858Z"
+    "last": "2026-12-17T06:08:13.417Z"
   },
-  "cycles": 6,
+  "cycles": 7,
   "uniqueFlakes": 0,
   "merges": [
     {
@@ -31,6 +31,15 @@
       "slug": "retry-mxr4nra3",
       "flake": "remote client uploads on the first attempt",
       "sessionId": "sess_9d0848c3a422e3be",
+      "gate": "OK",
+      "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-17T06:22:57.964Z",
+      "pr": 6,
+      "slug": "session-mxr5rgq2",
+      "flake": "a new session starts empty",
+      "sessionId": "sess_85eac498167aeafd",
       "gate": "OK",
       "reruns": "20/20"
     }
@@ -63,5 +72,5 @@
       "sessionId": "sess_31f32d6dd473d3da"
     }
   ],
-  "ledgerEntries": 6
+  "ledgerEntries": 7
 }

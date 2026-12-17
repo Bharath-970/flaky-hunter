@@ -222,7 +222,7 @@ function generateReport(state, cycles, ledger) {
   const merges = readJsonl(mergesLog);
   const refusals = readJsonl(refusalsLog);
   const entries = listLedger(ledger);
-  const first = cycles[0]?.ts || state.startedAt;
+  const first = state.startedAt || cycles[0]?.ts;
   const last = cycles[cycles.length - 1]?.ts || new Date().toISOString();
   const flakeIds = new Set();
   cycles.forEach((c) => (c.flakes || []).forEach((f) => flakeIds.add(f.id)));
