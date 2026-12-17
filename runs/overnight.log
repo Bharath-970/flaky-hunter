@@ -7,3 +7,13 @@
 {"ts":"2026-12-17T04:14:39.958Z","level":"info","name":"overnight","msg":"cycle","cycle":1,"pass":46,"fail":3,"flaky":6,"broken":1,"next":"generated order ids are unique"}
 {"ts":"2026-12-17T04:14:39.959Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"ids-mxr1pffb","branch":"flaky-fix/ids-mxr1pffb","flake":"generated order ids are unique"}
 {"ts":"2026-12-17T04:15:38.666Z","level":"warn","name":"overnight","msg":"fix blocked before PR","slug":"ids-mxr1pffb","reason":"verify failed: non-test change: uns/cycles.jsonl,uns/overnight.log,ests/ids.test.mjs"}
+{"ts":"2026-12-17T04:15:42.036Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
+{"ts":"2026-12-17T04:15:42.040Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":0,"refusals":1}
+{"ts":"2026-12-17T04:15:42.040Z","level":"info","name":"overnight","msg":"overnight window complete"}
+{"ts":"2026-12-17T04:32:52.375Z","level":"info","name":"overnight","msg":"overnight start","hours":6.25,"maxFlakes":5,"intervalMs":120000,"startedAt":"2026-12-17T04:14:38.124Z"}
+{"ts":"2026-12-17T04:32:54.230Z","level":"info","name":"overnight","msg":"cycle","cycle":2,"pass":47,"fail":2,"flaky":6,"broken":1,"next":"generated order ids are unique"}
+{"ts":"2026-12-17T04:32:54.231Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"ids-mxr2cvrr","branch":"flaky-fix/ids-mxr2cvrr","flake":"generated order ids are unique"}
+{"ts":"2026-12-17T04:33:44.241Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"ids-mxr2cvrr","sessionId":"sess_9401fc75c4a2a051"}
+{"ts":"2026-12-17T04:33:49.771Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":2,"branch":"flaky-fix/ids-mxr2cvrr"}
+{"ts":"2026-12-17T04:34:10.145Z","level":"info","name":"overnight","msg":"gate poll","pr":2,"status":"OK"}
+{"ts":"2026-12-17T04:34:10.507Z","level":"warn","name":"overnight","msg":"MERGE REFUSED — left PR open as evidence","pr":2,"reasons":[]}

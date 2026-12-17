@@ -2,3 +2,11 @@
 {"ts":"2026-12-17T04:14:39.958Z","event":"cycle","cycle":1,"pass":46,"fail":3,"flaky":6,"broken":1}
 {"ts":"2026-12-17T04:14:43.290Z","event":"request_prepared","slug":"ids-mxr1pffb","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/ids-mxr1pffb-request.md"}
 {"ts":"2026-12-17T04:15:38.664Z","event":"verified","slug":"ids-mxr1pffb","verifyOk":false,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":["tests/latency.test.mjs","tests/retry.test.mjs"],"unexpectedFailures":[],"diffPolicy":"non-test change: uns/cycles.jsonl,uns/overnight.log,ests/ids.test.mjs"}
+{"ts":"2026-12-17T04:15:42.037Z","event":"once_done","flake":"generated order ids are unique"}
+{"ts":"2026-12-17T04:15:42.037Z","event":"overnight_done","cycles":1,"merged":0,"blocked":1}
+{"ts":"2026-12-17T04:32:52.375Z","event":"overnight_start","hours":6.25,"maxFlakes":5,"intervalMs":120000}
+{"ts":"2026-12-17T04:32:54.230Z","event":"cycle","cycle":2,"pass":47,"fail":2,"flaky":6,"broken":1}
+{"ts":"2026-12-17T04:32:56.864Z","event":"request_prepared","slug":"ids-mxr2cvrr","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/ids-mxr2cvrr-request.md"}
+{"ts":"2026-12-17T04:33:44.238Z","event":"verified","slug":"ids-mxr2cvrr","verifyOk":true,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":["tests/latency.test.mjs","tests/race.test.mjs","tests/retry.test.mjs","tests/session.test.mjs"],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
+{"ts":"2026-12-17T04:34:09.824Z","event":"sonar_scan","slug":"ids-mxr2cvrr","pr":2,"code":0,"timedOut":false}
+{"ts":"2026-12-17T04:34:10.507Z","event":"gate_refused","slug":"ids-mxr2cvrr","pr":2,"gate":"OK","reasons":[]}
