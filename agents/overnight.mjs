@@ -97,13 +97,14 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     onEvent: checkpointSaver(checkpointFile)
   });
 
+  const fx = fstate.flake || flake;
   const flatInput = {
     stateFile: flakeStateFile,
-    flakeId: flake.id,
-    file: flake.file,
-    signaturesText: (flake.signatures || []).join(' | ').slice(0, 1200),
-    passes: flake.passes,
-    failures: flake.failures
+    flakeId: fx.id,
+    file: fx.file,
+    signaturesText: (fx.signatures || []).join(' | ').slice(0, 1200),
+    passes: fx.passes,
+    failures: fx.failures
   };
 
   let runError = null;
