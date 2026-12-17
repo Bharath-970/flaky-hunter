@@ -1,0 +1,7 @@
+{"ts":"2026-12-17T04:14:40.688Z","phase":"after_superstep","superstep":0,"next":["diagnose"]}
+{"ts":"2026-12-17T04:14:43.287Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-17T04:14:43.292Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-17T04:15:31.711Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-17T04:15:38.665Z","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-17T04:15:38.666Z","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-17T04:15:38.666Z","phase":"finished","superstep":5,"next":[]}
