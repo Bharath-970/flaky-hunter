@@ -12,3 +12,7 @@
 [2026-12-17T06:32:34.114Z] INFO overnight: running Sonar PR scan + gate {"pr":8,"branch":"flaky-fix/latency-mxr6lq0c"}
 [2026-12-17T06:32:50.634Z] INFO overnight: gate poll {"pr":8,"status":"OK"}
 [2026-12-17T06:32:57.399Z] INFO overnight: MERGED {"ts":"2026-12-17T06:32:57.399Z","pr":8,"slug":"latency-mxr6lq0c","flake":"search answers within the latency budget","sessionId":"sess_fcbdaa7a75e7ba50","gate":"OK","reruns":"20/20"}
+[2026-12-17T06:33:00.226Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+[2026-12-17T06:33:01.123Z] INFO overnight: cycle {"cycle":3,"pass":49,"fail":0,"flaky":6,"broken":1,"next":"payment queue keeps submission order"}
+[2026-12-17T06:33:01.123Z] INFO overnight: setting up fix branch {"slug":"race-mxr6ncn7","branch":"flaky-fix/race-mxr6ncn7","flake":"payment queue keeps submission order"}
+[2026-12-17T06:35:28.238Z] WARN overnight: fix blocked before PR {"slug":"race-mxr6ncn7","reason":"verify failed: non-test change: src/payments.mjs"}

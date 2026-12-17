@@ -59,3 +59,6 @@
 {"ts":"2026-12-17T06:32:28.868Z","event":"verified","slug":"latency-mxr6lq0c","verifyOk":true,"reruns":"20/20","target":"tests/latency.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
 {"ts":"2026-12-17T06:32:50.376Z","event":"sonar_scan","slug":"latency-mxr6lq0c","pr":8,"code":0,"timedOut":false}
 {"ts":"2026-12-17T06:32:57.399Z","event":"merged","pr":8,"slug":"latency-mxr6lq0c","flake":"search answers within the latency budget","sessionId":"sess_fcbdaa7a75e7ba50","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-17T06:33:01.123Z","event":"cycle","cycle":3,"pass":49,"fail":0,"flaky":6,"broken":1}
+{"ts":"2026-12-17T06:33:04.678Z","event":"request_prepared","slug":"race-mxr6ncn7","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/race-mxr6ncn7-request.md"}
+{"ts":"2026-12-17T06:35:28.236Z","event":"verified","slug":"race-mxr6ncn7","verifyOk":false,"reruns":"20/20","target":"tests/race.test.mjs","siblingFailures":["tests/timeout.test.mjs"],"unexpectedFailures":[],"diffPolicy":"non-test change: src/payments.mjs"}

@@ -1,0 +1,72 @@
+{
+  "slug": "race-mxr6ncn7",
+  "branch": "flaky-fix/race-mxr6ncn7",
+  "flake": {
+    "id": "payment queue keeps submission order",
+    "file": "tests/race.test.mjs",
+    "passes": 7,
+    "failures": 5,
+    "signatures": [
+      "AssertionError: expected [ 3, 1, 2 ] to deeply equal [ 1, 2, 3 ] |     at /Users/bharath/flaky-hunter/tests/race.test.mjs:6:36 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "AssertionError: expected [ 1, 3, 2 ] to deeply equal [ 1, 2, 3 ] |     at /Users/bharath/flaky-hunter/tests/race.test.mjs:6:36 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "AssertionError: expected [ 2, 3, 1 ] to deeply equal [ 1, 2, 3 ] |     at /Users/bharath/flaky-hunter/tests/race.test.mjs:6:36 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "AssertionError: expected [ 2, 1, 3 ] to deeply equal [ 1, 2, 3 ] |     at /Users/bharath/flaky-hunter/tests/race.test.mjs:6:36 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    ],
+    "firstSeen": "2026-12-17T03:07:25.304Z",
+    "lastSeen": "2026-12-17T06:33:01.123Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_87504462f1449652",
+  "pr": null,
+  "verifyOk": false,
+  "attempts": 0,
+  "startedAt": "2026-12-17T06:33:01.895Z",
+  "knownFlakeFiles": [
+    "tests/ids.test.mjs",
+    "tests/latency.test.mjs",
+    "tests/race.test.mjs",
+    "tests/retry.test.mjs",
+    "tests/session.test.mjs",
+    "tests/timeout.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/race-mxr6ncn7-request.md",
+  "diagnosis": "{\"cause\":\"race-ordering\",\"evidence\":\"The test asserts expected order on results from processPayments using results.sort((a, b) => a.id - b.id), which sorts them numerically before asserting equality to [1, 2, 3], but wait - wait, look at the error: expected [ 3, 1, 2 ] to deeply equal [ 1, 2, 3 ] (unsorted or differently ordered results). Wait, why did it fail if there is a sort? Ah, let's look at the source: `results.sort(...)` mutates `results` and returns it, but wait, if `processPayments` returns something else or if `results` has ids... wait, `results.map(r => r.id).toEqual([1, 2, 3])` after sorting? Wait, `results` is sorted in place, but why did it fail with `[3, 1, 2]`? Wait, `results.sort((a, b) => a.id - b.id)` was added or is present, but asynchronous completion without proper queueing causes out-of-order resolution.\",\"strategy\":\"explicit sort/await\",\"constraints\":[\"Await all asynchronous payment submissions in the correct order or implement proper queueing/synchronization in processPayments.\"],\"confidence\":0.9,\"needsEvidence\":false}",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "",
+  "tirionRetries": 8,
+  "tirionToolCalls": 22,
+  "diffPolicy": {
+    "ok": false,
+    "onlyTests": false,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "src/payments.mjs",
+      "tests/race.test.mjs"
+    ],
+    "detail": "non-test change: src/payments.mjs"
+  },
+  "reruns": {
+    "file": "tests/race.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": false,
+    "numPassed": 48,
+    "numFailed": 1,
+    "failedFiles": [
+      "tests/timeout.test.mjs"
+    ],
+    "siblingFailures": [
+      "tests/timeout.test.mjs"
+    ],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": []
+}

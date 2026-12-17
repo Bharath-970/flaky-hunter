@@ -1,3 +1,4 @@
 {"ts":"2026-12-17T04:15:38.672Z","slug":"ids-mxr1pffb","flake":"generated order ids are unique","stage":"verify","reason":"verify failed: non-test change: uns/cycles.jsonl,uns/overnight.log,ests/ids.test.mjs","sessionId":"sess_4fcaf507d9fa3069"}
 {"ts":"2026-12-17T04:34:10.507Z","slug":"ids-mxr2cvrr","pr":2,"flake":"generated order ids are unique","stage":"gate","reason":"gate refused: OK","issues":"No open SonarQube issues.","sessionId":"sess_9401fc75c4a2a051"}
 {"ts":"2026-12-17T05:37:17.726Z","slug":"race-mxr4itq0","flake":"payment queue keeps submission order","stage":"verify","reason":"verify failed: reruns not green","sessionId":"sess_31f32d6dd473d3da"}
+{"ts":"2026-12-17T06:35:28.244Z","slug":"race-mxr6ncn7","flake":"payment queue keeps submission order","stage":"verify","reason":"verify failed: non-test change: src/payments.mjs","sessionId":"sess_87504462f1449652"}
