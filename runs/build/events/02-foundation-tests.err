@@ -1,0 +1,5 @@
+tirion: session sess_43d46b14a6a3b808
+
+warning: terminated; stopping after the current step, and retained background work gets one bounded grace to stop its own child processes; send the signal again to exit now, keeping only the last committed session state
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_43d46b14a6a3b808`
