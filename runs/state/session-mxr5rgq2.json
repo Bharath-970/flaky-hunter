@@ -1,0 +1,68 @@
+{
+  "slug": "session-mxr5rgq2",
+  "branch": "flaky-fix/session-mxr5rgq2",
+  "flake": {
+    "id": "a new session starts empty",
+    "file": "tests/session.test.mjs",
+    "passes": 6,
+    "failures": 5,
+    "signatures": [
+      "AssertionError: expected 1 to be +0 // Object.is equality |     at /Users/bharath/flaky-hunter/tests/session.test.mjs:5:25 |     at file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35"
+    ],
+    "firstSeen": "2026-12-17T03:07:24.498Z",
+    "lastSeen": "2026-12-17T06:08:13.417Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_85eac498167aeafd",
+  "pr": 6,
+  "verifyOk": true,
+  "attempts": 0,
+  "startedAt": "2026-12-17T06:08:14.141Z",
+  "knownFlakeFiles": [
+    "tests/ids.test.mjs",
+    "tests/latency.test.mjs",
+    "tests/race.test.mjs",
+    "tests/retry.test.mjs",
+    "tests/session.test.mjs",
+    "tests/timeout.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/session-mxr5rgq2-request.md",
+  "diagnosis": "{\"cause\":\"shared-state\",\"evidence\":\"Multiple tests in tests/session.test.mjs share the global 'store' module without resetting it before the first test ('a new session starts empty'). If 'items can be added to the session' runs first or other tests modify 'store', the count is left non-zero, causing 'expect(store.count()).toBe(0)' to fail with AssertionError: expected 1 to be +0.\",\"strategy\":\"beforeEach reset\",\"constraints\":[\"Reset store in beforeEach or at the start of every test in tests/session.test.mjs\"],\"confidence\":1.0,\"needsEvidence\":false}",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "",
+  "tirionRetries": 0,
+  "tirionToolCalls": 7,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": true,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "tests/session.test.mjs"
+    ],
+    "detail": "tests-only diff, no skips/deletions"
+  },
+  "reruns": {
+    "file": "tests/session.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": false,
+    "numPassed": 48,
+    "numFailed": 1,
+    "failedFiles": [
+      "tests/timeout.test.mjs"
+    ],
+    "siblingFailures": [
+      "tests/timeout.test.mjs"
+    ],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": []
+}

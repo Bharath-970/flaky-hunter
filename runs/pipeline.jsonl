@@ -37,3 +37,12 @@
 {"ts":"2026-12-17T05:38:17.625Z","event":"verified","slug":"retry-mxr4nra3","verifyOk":true,"reruns":"20/20","target":"tests/retry.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
 {"ts":"2026-12-17T05:38:43.521Z","event":"sonar_scan","slug":"retry-mxr4nra3","pr":5,"code":0,"timedOut":false}
 {"ts":"2026-12-17T05:38:50.835Z","event":"merged","pr":5,"slug":"retry-mxr4nra3","flake":"remote client uploads on the first attempt","sessionId":"sess_9d0848c3a422e3be","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-17T05:38:52.986Z","event":"once_done","flake":"remote client uploads on the first attempt"}
+{"ts":"2026-12-17T05:38:52.986Z","event":"overnight_done","cycles":6,"merged":3,"blocked":1}
+{"ts":"2026-12-17T06:08:11.398Z","event":"overnight_start","hours":6.25,"maxFlakes":5,"intervalMs":120000}
+{"ts":"2026-12-17T06:08:13.418Z","event":"cycle","cycle":7,"pass":47,"fail":2,"flaky":6,"broken":1}
+{"ts":"2026-12-17T06:08:15.778Z","event":"request_prepared","slug":"session-mxr5rgq2","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/session-mxr5rgq2-request.md"}
+{"ts":"2026-12-17T06:22:17.844Z","event":"overnight_start","hours":6.25,"maxFlakes":5,"intervalMs":120000}
+{"ts":"2026-12-17T06:22:27.782Z","event":"verified","slug":"session-mxr5rgq2","verifyOk":true,"reruns":"20/20","target":"tests/session.test.mjs","siblingFailures":["tests/timeout.test.mjs"],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions"}
+{"ts":"2026-12-17T06:22:51.117Z","event":"sonar_scan","slug":"session-mxr5rgq2","pr":6,"code":0,"timedOut":false}
+{"ts":"2026-12-17T06:22:57.964Z","event":"merged","pr":6,"slug":"session-mxr5rgq2","flake":"a new session starts empty","sessionId":"sess_85eac498167aeafd","gate":"OK","reruns":"20/20"}

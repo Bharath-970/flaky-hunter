@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T05:25:19.604Z",
+  "generatedAt": "2026-12-17T05:38:52.987Z",
   "window": {
     "first": "2026-12-17T03:07:24.498Z",
-    "last": "2026-12-17T05:24:06.348Z"
+    "last": "2026-12-17T05:37:20.858Z"
   },
-  "cycles": 4,
+  "cycles": 6,
   "uniqueFlakes": 0,
   "merges": [
     {
@@ -22,6 +22,15 @@
       "slug": "latency-mxr46q8d",
       "flake": "search answers within the latency budget",
       "sessionId": "sess_19057e08bbd532b3",
+      "gate": "OK",
+      "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-17T05:38:50.835Z",
+      "pr": 5,
+      "slug": "retry-mxr4nra3",
+      "flake": "remote client uploads on the first attempt",
+      "sessionId": "sess_9d0848c3a422e3be",
       "gate": "OK",
       "reruns": "20/20"
     }
@@ -44,7 +53,15 @@
       "reason": "gate refused: OK",
       "issues": "No open SonarQube issues.",
       "sessionId": "sess_9401fc75c4a2a051"
+    },
+    {
+      "ts": "2026-12-17T05:37:17.726Z",
+      "slug": "race-mxr4itq0",
+      "flake": "payment queue keeps submission order",
+      "stage": "verify",
+      "reason": "verify failed: reruns not green",
+      "sessionId": "sess_31f32d6dd473d3da"
     }
   ],
-  "ledgerEntries": 4
+  "ledgerEntries": 6
 }

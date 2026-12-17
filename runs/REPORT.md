@@ -1,20 +1,22 @@
 # Flaky Hunter — overnight report
 
-Window: 2026-12-17T03:07:24.498Z → 2026-12-17T05:24:06.348Z
-Suite cycles logged: 4; tests observed per full run.
-Flakes detected (unique): 0; merged fixes: 2; blocked/refused: 2.
+Window: 2026-12-17T03:07:24.498Z → 2026-12-17T05:37:20.858Z
+Suite cycles logged: 6; tests observed per full run.
+Flakes detected (unique): 0; merged fixes: 3; blocked/refused: 3.
 
 ## Merged (Tirion fix → Sonar gate OK → squash merge)
 - generated order ids are unique — PR #3, gate OK, Tirion session sess_1e8eac3b1f89724d, reruns 20/20 @ 2026-12-17T05:05:40.449Z
 - search answers within the latency budget — PR #4, gate OK, Tirion session sess_19057e08bbd532b3, reruns 20/20 @ 2026-12-17T05:25:17.268Z
+- remote client uploads on the first attempt — PR #5, gate OK, Tirion session sess_9d0848c3a422e3be, reruns 20/20 @ 2026-12-17T05:38:50.835Z
 
 ## Refusals / blocked (fail-closed — NOT merged)
 - generated order ids are unique @ 2026-12-17T04:15:38.672Z: verify failed: non-test change: uns/cycles.jsonl,uns/overnight.log,ests/ids.test.mjs
 - generated order ids are unique PR #2 @ 2026-12-17T04:34:10.507Z: gate refused: OK
+- payment queue keeps submission order @ 2026-12-17T05:37:17.726Z: verify failed: reruns not green
 
 ## Reliability / what broke (honest)
-- Provider retries/timeouts/errors logged: 5. Free-tier Gemini throttling caused long Tirion runs; backoff + journal resume used.
-- Ledger entries: 4 (hash-chained); merged=2, blocked=2.
+- Provider retries/timeouts/errors logged: 9. Free-tier Gemini throttling caused long Tirion runs; backoff + journal resume used.
+- Ledger entries: 6 (hash-chained); merged=3, blocked=3.
 - Crash resume: journal /Users/bharath/flaky-hunter/runs/state/journal.jsonl + checkpoints under runs/state/; completed Tirion/verify steps are not re-run after restart.
 
 ## Evidence index
