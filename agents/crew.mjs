@@ -138,21 +138,32 @@ const verifyFixTool = tool({
     const state = readState(stateFile);
     const f = state.flake;
     const diff = await runCommand('git', ['status', '--porcelain'], { cwd: config.repoRoot });
-    const changed = (diff.stdout || '').split('\n').map((l) => l.trim()).filter(Boolean);
-    const codeChanges = changed.filter((l) => !/^\?\?/.test(l)).map((l) => l.replace(/^.../, ''));
-    const onlyTests = codeChanges.every((p) => p.startsWith('tests/'));
+    const trackedPaths = [];
+    for (const line of (diff.stdout || '').split('\n')) {
+      if (!line.trim()) continue;
+      const status = line.slice(0, 2);
+      if (status === '??') continue;
+      let p = line.slice(3).trim();
+      if (status.includes('R')) p = (p.split(' -> ').pop() || '').trim();
+      trackedPaths.push(p);
+    }
+    const isNoise = (p) => p.startsWith('runs/') || p.startsWith('coverage/') || p.startsWith('.scannerwork/');
+    const productChanges = trackedPaths.filter((p) => !isNoise(p));
+    const onlyTests = productChanges.length > 0 && productChanges.every((p) => p.startsWith('tests/'));
     const diffText = await runCommand('git', ['diff', '--', 'tests/'], { cwd: config.repoRoot });
     const d = diffText.stdout || '';
-    const weakened = /\.skip\(|\.only\(|\.todo\(|expect\(true\)|\.skip\b/.test(d) && /^\+.*(\.skip\(|\.only\(|\.todo\(|expect\(true\))/m.test(d);
+    const weakened = /^\+.*(\.skip\(|\.only\(|\.todo\(|expect\(true\))/m.test(d);
     const deletedTest = /^-.*(test|it)\(/.test(d) && !/^\+.*(test|it)\(/.test(d);
     const diffPolicy = {
       ok: onlyTests && !weakened && !deletedTest,
       onlyTests,
       weakened,
       deletedTest,
-      changedFiles: codeChanges,
+      changedFiles: productChanges,
       detail: !onlyTests
-        ? `non-test change: ${codeChanges.filter((p) => !p.startsWith('tests/')).join(',')}`
+        ? productChanges.length === 0
+          ? 'no product change (only orchestration files under runs/ were modified)'
+          : `non-test change: ${productChanges.filter((p) => !p.startsWith('tests/')).join(',')}`
         : weakened
           ? 'weakened/skipped test'
           : deletedTest
