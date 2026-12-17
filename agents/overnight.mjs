@@ -301,7 +301,10 @@ async function main() {
     await checkoutMainAndPull(config.repoRoot).catch(() => {});
   }
 
-  const window = readJsonl(config.paths.cyclesFile).slice(-12).map((c) => ({ ts: c.ts, tests: c.tests || [] }));
+  const window = readJsonl(config.paths.cyclesFile)
+    .filter((c) => !state.startedAt || c.ts >= state.startedAt)
+    .slice(-12)
+    .map((c) => ({ ts: c.ts, tests: c.tests || [] }));
   let cycleIndex = state.cycles || 0;
 
   while (Date.now() < deadline && (!once || cycleIndex < 15)) {
