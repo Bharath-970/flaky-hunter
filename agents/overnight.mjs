@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { config } from './lib/env.mjs';
 import { createLogger, appendJsonl, readJsonl, writeJson, readJson } from './lib/logger.mjs';
 import { runSuite, classifyCycles } from './lib/vitest.mjs';
-import { sleep } from './lib/proc.mjs';
+import { sleep, runCommand } from './lib/proc.mjs';
 import {
   currentBranch,
   checkoutMainAndPull,
@@ -17,7 +17,7 @@ import {
 } from './lib/gitgh.mjs';
 import { runPrScan, pollGate, searchIssues, gateDecision, formatIssues } from './lib/sonar.mjs';
 import { createMergeReceipt, openLedger, recordDecision, listLedger } from './lib/proof.mjs';
-import { buildCrew, runOrResumeFix, checkpointSaver } from './crew.mjs';
+import { buildCrew, runOrResumeFix, checkpointSaver, runVerify } from './crew.mjs';
 
 const runs = config.paths.runsDir;
 const stateFile = config.paths.stateFile;
@@ -52,6 +52,10 @@ const loadState = () =>
 
 const saveState = (s) => writeJson(stateFile, s);
 
+async function discardProductChanges() {
+  try { await runCommand('git', ['checkout', '--', 'tests', 'src'], { cwd: config.repoRoot }); } catch {}
+}
+
 async function commitRunsEvidence(message) {
   try {
     await addPaths(['runs'], config.repoRoot);
@@ -72,6 +76,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
 
   if (!resuming) {
     log.info('setting up fix branch', { slug, branch, flake: flake.id });
+    await discardProductChanges();
     await checkoutMainAndPull(config.repoRoot);
     await checkoutNewBranch(branch, config.repoRoot);
     const fresh = {
@@ -107,9 +112,15 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     failures: fx.failures
   };
 
+  const alreadyFixed = Boolean(fstate.sessionId) && !fstate.verifyOk;
   let runError = null;
   try {
-    await runOrResumeFix({ crew, stateFile: flakeStateFile, flatInput, checkpointFile });
+    if (resuming && alreadyFixed) {
+      log.info('resuming at verify stage; tirion already complete, skipping finished steps', { slug, sessionId: fstate.sessionId });
+      await runVerify(flakeStateFile);
+    } else {
+      await runOrResumeFix({ crew, stateFile: flakeStateFile, flatInput, checkpointFile });
+    }
   } catch (e) {
     runError = String(e?.message || e).slice(0, 300);
     log.error('fix workflow error', { slug, error: runError });
@@ -134,6 +145,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     state.processed = [...new Set([...(state.processed || []), flake.id])];
     state.currentFlake = null; state.currentSlug = null; state.branch = null; state.phase = 'idle';
     saveState(state);
+    await discardProductChanges();
     try { await checkoutMainAndPull(config.repoRoot); } catch {}
     return { outcome: 'blocked', reason };
   }
@@ -194,6 +206,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     appendJsonl(refusalsLog, { ts: new Date().toISOString(), slug, pr, flake: flake.id, stage: 'gate', reason, issues: formatIssues(issues).slice(0, 800), sessionId });
     ev('gate_refused', { slug, pr, gate: gate.status, reasons: decision.reasons });
     log.warn('MERGE REFUSED — left PR open as evidence', { pr, reasons: decision.reasons });
+    await discardProductChanges();
     try { await checkoutMainAndPull(config.repoRoot); } catch {}
     state.blocked = [...new Set([...(state.blocked || []), flake.id])];
   }
@@ -342,6 +355,7 @@ async function main() {
       } catch (e) {
         log.error('resume failed', { error: String(e?.message || e).slice(0, 300) });
       }
+      if (once) { log.info('--once: resumed flake handled; stopping'); ev('once_done', { resumed: true }); break; }
       state.currentFlake = null; state.currentSlug = null; state.branch = null; state.phase = 'idle';
       saveState(state);
       await checkoutMainAndPull(config.repoRoot).catch(() => {});

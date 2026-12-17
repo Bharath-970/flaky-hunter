@@ -130,12 +130,8 @@ const runTirionFixTool = tool({
   }
 });
 
-const verifyFixTool = tool({
-  name: 'verify_fix',
-  description: 'Independent diff-policy check, 20x target reruns and 5x full suite. Never trusts Tirion.',
-  inputSchema: { stateFile: 'string' },
-  execute: async ({ stateFile }) => {
-    const state = readState(stateFile);
+export async function runVerify(stateFile) {
+  const state = readState(stateFile);
     const f = state.flake;
     const diff = await runCommand('git', ['status', '--porcelain'], { cwd: config.repoRoot });
     const trackedPaths = [];
@@ -201,7 +197,13 @@ const verifyFixTool = tool({
       siblingFailures: suite.siblingFailures || [], unexpectedFailures, diffPolicy: diffPolicy.detail
     });
     return { ok: verifyOk, diffPolicy, reruns, suite, unexpectedFailures };
-  }
+}
+
+const verifyFixTool = tool({
+  name: 'verify_fix',
+  description: 'Independent diff-policy check, 20x target reruns and 5x full suite. Never trusts Tirion.',
+  inputSchema: { stateFile: 'string' },
+  execute: async ({ stateFile }) => runVerify(stateFile)
 });
 
 export const crewTools = [readFlakeSource, prepareFixRequest, runTirionFixTool, verifyFixTool];
