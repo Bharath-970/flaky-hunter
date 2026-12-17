@@ -1,0 +1,74 @@
+{
+  "slug": "latency-mxr46q8d",
+  "branch": "flaky-fix/latency-mxr46q8d",
+  "flake": {
+    "id": "search answers within the latency budget",
+    "file": "tests/latency.test.mjs",
+    "passes": 7,
+    "failures": 1,
+    "signatures": [
+      "AssertionError: expected 10.393332999999998 to be less than or equal to 8 |     at /Users/bharath/flaky-hunter/tests/latency.test.mjs:7:39 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    ],
+    "firstSeen": "2026-12-17T03:07:24.498Z",
+    "lastSeen": "2026-12-17T05:24:06.348Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_19057e08bbd532b3",
+  "pr": 4,
+  "verifyOk": true,
+  "attempts": 0,
+  "startedAt": "2026-12-17T05:24:07.113Z",
+  "knownFlakeFiles": [
+    "tests/ids.test.mjs",
+    "tests/latency.test.mjs",
+    "tests/race.test.mjs",
+    "tests/retry.test.mjs",
+    "tests/session.test.mjs",
+    "tests/timeout.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/latency-mxr46q8d-request.md",
+  "diagnosis": "```json\n{\n  \"cause\": \"timing-budget\",\n  \"evidence\": \"The test measures execution time of `searchItems` using `performance.now()`, asserting it is <= 8ms. On slower CPU loads or scheduling jitter, the operation takes 10.39ms, violating the strict latency budget.\",\n  \"strategy\": \"justified budget\",\n  \"constraints\": [\n    \"Increase the latency budget threshold to accommodate environment variance\",\n    \"Or mock/stub the timing/delay if exact performance is not the core requirement\"\n  ],\n  \"confidence\": 0.95,\n  \"needsEvidence\": false\n}\n```",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "",
+  "tirionRetries": 0,
+  "tirionToolCalls": 10,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": true,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "tests/latency.test.mjs"
+    ],
+    "detail": "tests-only diff, no skips/deletions"
+  },
+  "reruns": {
+    "file": "tests/latency.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": false,
+    "numPassed": 45,
+    "numFailed": 4,
+    "failedFiles": [
+      "tests/race.test.mjs",
+      "tests/retry.test.mjs",
+      "tests/session.test.mjs",
+      "tests/timeout.test.mjs"
+    ],
+    "siblingFailures": [
+      "tests/race.test.mjs",
+      "tests/retry.test.mjs",
+      "tests/session.test.mjs",
+      "tests/timeout.test.mjs"
+    ],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": []
+}

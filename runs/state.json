@@ -4,14 +4,16 @@
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-ids-mxr3hftn",
+  "runId": "fix-latency-mxr46q8d",
   "processed": [
-    "generated order ids are unique"
+    "generated order ids are unique",
+    "search answers within the latency budget"
   ],
   "merged": [
-    "generated order ids are unique"
+    "generated order ids are unique",
+    "search answers within the latency budget"
   ],
   "blocked": [],
-  "cycles": 3,
-  "lastCycleAt": "2026-12-17T05:04:26.458Z"
+  "cycles": 4,
+  "lastCycleAt": "2026-12-17T05:24:06.348Z"
 }
