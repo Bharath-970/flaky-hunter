@@ -7,3 +7,19 @@
 [2026-12-17T06:45:06.466Z] INFO overnight: running Sonar PR scan + gate {"pr":10,"branch":"flaky-fix/timeout-mxr71isv"}
 [2026-12-17T06:45:23.234Z] INFO overnight: gate poll {"pr":10,"status":"OK"}
 [2026-12-17T06:45:29.741Z] INFO overnight: MERGED {"ts":"2026-12-17T06:45:29.741Z","pr":10,"slug":"timeout-mxr71isv","flake":"remote search finishes inside the deadline","sessionId":"sess_4ee0216785847538","gate":"OK","reruns":"20/20"}
+[2026-12-17T06:45:32.094Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 3 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+[2026-12-17T06:45:32.992Z] INFO overnight: cycle {"cycle":4,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T06:47:33.908Z] INFO overnight: cycle {"cycle":5,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T06:49:34.865Z] INFO overnight: cycle {"cycle":6,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T06:51:35.820Z] INFO overnight: cycle {"cycle":7,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T06:53:37.258Z] INFO overnight: cycle {"cycle":8,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T06:55:38.218Z] INFO overnight: cycle {"cycle":9,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T06:57:39.137Z] INFO overnight: cycle {"cycle":10,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T06:59:40.051Z] INFO overnight: cycle {"cycle":11,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T07:01:40.998Z] INFO overnight: cycle {"cycle":12,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T07:03:41.910Z] INFO overnight: cycle {"cycle":13,"pass":49,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-17T07:05:42.822Z] INFO overnight: cycle {"cycle":14,"pass":49,"fail":0,"flaky":0,"broken":0,"next":null}
+[2026-12-17T07:07:43.722Z] INFO overnight: cycle {"cycle":15,"pass":49,"fail":0,"flaky":0,"broken":0,"next":null}
+[2026-12-17T07:09:44.620Z] INFO overnight: cycle {"cycle":16,"pass":49,"fail":0,"flaky":0,"broken":0,"next":null}
+[2026-12-17T07:11:45.515Z] INFO overnight: cycle {"cycle":17,"pass":49,"fail":0,"flaky":0,"broken":0,"next":null}
+[2026-12-17T07:13:46.454Z] INFO overnight: cycle {"cycle":18,"pass":49,"fail":0,"flaky":0,"broken":0,"next":null}
