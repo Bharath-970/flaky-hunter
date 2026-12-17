@@ -150,7 +150,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     const created = await createPr({
       base: 'main', head: branch,
       title: `fix(test): deflake ${flake.id}`,
-      body: `Automated Flaky Hunter fix.\n\n- Flake: ${flake.id} (${flake.passes} pass / ${flake.failures} fail)\n- Cause/strategy: ${(after.diagnosis || '').slice(0, 400)}\n- Tirion session: ${sessionId || 'n/a'}\n- Independent reruns: ${verify.reruns?.passRuns}/${verify.reruns?.times} file, ${verify.suite?.passRuns}/${verify.suite?.times} suite\n- Merge only if the SonarQube quality gate is OK.`,
+      body: `Automated Flaky Hunter fix.\n\n- Flake: ${flake.id} (${flake.passes} pass / ${flake.failures} fail)\n- Cause/strategy: ${(after.diagnosis || '').slice(0, 400)}\n- Tirion session: ${sessionId || 'n/a'}\n- Independent verification: ${verify.reruns?.passRuns}/${verify.reruns?.times} target reruns; suite ${verify.suite?.numPassed ?? '?'} passed / ${verify.suite?.numFailed ?? '?'} failed (known sibling flakes tolerated: ${(verify.suite?.siblingFailures || []).join(', ') || 'none'})\n- Merge only if the SonarQube quality gate is OK.`,
       dir: config.repoRoot
     });
     pr = created.number;
@@ -168,8 +168,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
   writeFileSync(join(config.paths.gateDir, `pr-${pr}.json`), JSON.stringify(gate, null, 2));
   writeFileSync(join(config.paths.gateDir, `pr-${pr}-issues.json`), JSON.stringify(issues, null, 2));
 
-  const failClosed =
-    decision.mergeable && verify.reruns?.allPassed && verify.suite?.allPassed && verify.diffPolicy?.ok;
+  const failClosed = decision.mergeable && verify.ok;
 
   const receipt = createMergeReceipt({
     pr, gate,

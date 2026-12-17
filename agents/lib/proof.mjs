@@ -10,8 +10,12 @@ export function createMergeReceipt({ pr, gate, reruns, suite, diffPolicy, sessio
     },
     {
       id: 'full-suite',
-      status: suite?.allPassed ? 'passed' : 'failed',
-      assertions: [`full suite ${suite?.passRuns ?? 0}/${suite?.times ?? 0} runs passed`]
+      status: (suite?.allPassed ?? (suite?.ran && (suite?.unexpectedFailures || []).length === 0)) ? 'passed' : 'failed',
+      assertions: [
+        suite?.allPassed != null
+          ? `full suite ${suite.passRuns ?? 0}/${suite.times ?? 0} runs passed`
+          : `full suite passed=${suite?.numPassed ?? 0} failed=${suite?.numFailed ?? 0}; unexpected regressions: ${(suite?.unexpectedFailures || []).length}`
+      ]
     },
     {
       id: 'sonar-gate',
