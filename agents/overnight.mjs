@@ -222,18 +222,32 @@ function generateReport(state, cycles, ledger) {
   const merges = readJsonl(mergesLog);
   const refusals = readJsonl(refusalsLog);
   const entries = listLedger(ledger);
-  const first = state.startedAt || cycles[0]?.ts;
-  const last = cycles[cycles.length - 1]?.ts || new Date().toISOString();
-  const flakeIds = new Set();
-  cycles.forEach((c) => (c.flakes || []).forEach((f) => flakeIds.add(f.id)));
+  const runCycles = cycles.filter((c) => !state.startedAt || c.ts >= state.startedAt);
+  const first = state.startedAt || runCycles[0]?.ts || cycles[0]?.ts;
+  const last = runCycles[runCycles.length - 1]?.ts || new Date().toISOString();
+  const hrs = ((Date.parse(last) - Date.parse(first)) / 36e5).toFixed(1);
+  const mergedIds = new Set(merges.map((m) => m.flake));
+  const refusedIds = new Set(refusals.map((r) => r.flake));
+  const lastWindow = runCycles.slice(-12).map((c) => ({ ts: c.ts, tests: c.tests || [] }));
+  const cls = classifyCycles(lastWindow);
+  const stillFlaky = (cls.flaky || []).filter((f) => !mergedIds.has(f.id) && !refusedIds.has(f.id));
   const lines = [];
   lines.push('# Flaky Hunter — overnight report');
   lines.push('');
-  lines.push(`Window: ${first} → ${last}`);
-  lines.push(`Suite cycles logged: ${state.cycles}; tests observed per full run.`);
-  lines.push(`Flakes detected (unique): ${flakeIds.size}; merged fixes: ${merges.length}; blocked/refused: ${refusals.length}.`);
+  lines.push(`Window: ${first} → ${last} (${hrs}h)`);
+  lines.push(`Suite cycles logged: ${state.cycles}. Merged fixes: ${merges.length}; blocked/refused: ${refusals.length}.`);
   lines.push('');
-  lines.push('## Merged (Tirion fix → Sonar gate OK → squash merge)');
+  lines.push('## Flakes handled');
+  if (!merges.length && !refusals.length) lines.push('- none');
+  merges.forEach((m) => lines.push(`- ${m.flake} → MERGED (PR #${m.pr}, gate ${m.gate})`));
+  refusals.forEach((r) => { if (!mergedIds.has(r.flake)) lines.push(`- ${r.flake} → blocked: ${r.reason}`); });
+  if (stillFlaky.length) {
+    lines.push('');
+    lines.push('Still flaky in the last cycle window (not yet fixed):');
+    stillFlaky.forEach((f) => lines.push(`- ${f.id} (${f.file}) — ${f.passes} pass / ${f.failures} fail`));
+  }
+  lines.push('');
+  lines.push('## Merged (Tirion fix → 20× rerun → Sonar gate OK → squash merge)');
   if (!merges.length) lines.push('- none');
   merges.forEach((m) => lines.push(`- ${m.flake} — PR #${m.pr}, gate ${m.gate}, Tirion session ${m.sessionId || 'n/a'}, reruns ${m.reruns} @ ${m.ts}`));
   lines.push('');
@@ -241,22 +255,29 @@ function generateReport(state, cycles, ledger) {
   if (!refusals.length) lines.push('- none');
   refusals.forEach((r) => lines.push(`- ${r.flake}${r.pr ? ` PR #${r.pr}` : ''} @ ${r.ts}: ${r.reason}`));
   lines.push('');
+  lines.push('## Cost');
+  lines.push('- SonarQube Cloud: free plan ($0). Tirion: free Google tier. Omega orchestration: local.');
+  lines.push('');
   lines.push('## Reliability / what broke (honest)');
   const retries = readJsonl(pipelineLog).filter((e) => /retry|timeout|error|refus/i.test(JSON.stringify(e))).length;
   lines.push(`- Provider retries/timeouts/errors logged: ${retries}. Free-tier Gemini throttling caused long Tirion runs; backoff + journal resume used.`);
   lines.push(`- Ledger entries: ${entries.length} (hash-chained); merged=${entries.filter((e) => e.decision?.metadata?.decision === 'merged').length}, blocked=${entries.filter((e) => e.decision?.metadata?.decision === 'blocked').length}.`);
-  lines.push(`- Crash resume: journal ${config.paths.journalFile} + checkpoints under runs/state/; completed Tirion/verify steps are not re-run after restart.`);
+  lines.push(`- Crash resume: see runs/crash-test.md; journal ${config.paths.journalFile} + checkpoints under runs/state/.`);
+  let mainGate = 'n/a';
+  try { mainGate = JSON.parse(readFileSync(join(config.paths.gateDir, 'gate-main.json'), 'utf8'))?.projectStatus?.status || 'n/a'; } catch {}
+  lines.push(`- main quality gate: ${mainGate} (runs/gate-main.json).`);
   lines.push('');
   lines.push('## Evidence index');
   lines.push('- runs/cycles.jsonl — timestamped suite cycles');
   lines.push('- runs/pipeline.jsonl — detect/fix/verify/gate/merge events');
   lines.push('- runs/tirion/ — Tirion JSONL streams + session exports (redacted)');
-  lines.push('- runs/gate/ — SonarQube gate + issues JSON per PR');
+  lines.push('- runs/gate/ — SonarQube gate + issues JSON per PR; runs/gate-main.json');
   lines.push('- runs/proofs/ — Omega proof receipts; runs/ledger.json — promotion ledger; runs/merges.jsonl, runs/refusals.jsonl');
+  lines.push('- runs/crash-test.md — pull-the-plug proof');
   lines.push('');
   const md = lines.join('\n');
   writeFileSync(config.paths.reportFile, md);
-  writeJson(join(runs, 'report.json'), { generatedAt: new Date().toISOString(), window: { first, last }, cycles: state.cycles, uniqueFlakes: flakeIds.size, merges, refusals, ledgerEntries: entries.length });
+  writeJson(join(runs, 'report.json'), { generatedAt: new Date().toISOString(), window: { first, last, hours: Number(hrs) }, cycles: state.cycles, flakesHandled: merges.length + refusals.length, merges, refusals, ledgerEntries: entries.length, mainGate });
   log.info('report written', { path: config.paths.reportFile, merges: merges.length, refusals: refusals.length });
 }
 
