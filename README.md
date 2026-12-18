@@ -61,7 +61,7 @@ runs/           timestamped evidence: cycles, Tirion streams, gates, ledger, rec
 ### Results so far
 
 - Autonomous deflake PRs merged to `main` (each: Tirion fix → 20× rerun → Sonar gate OK → squash merge):
-  `ids`, `latency`, `retry`, `session`, `timeout`.
+  `ids`, `latency`, `race`, `retry`, `session`, `timeout`.
 - Fail-closed refusals recorded in `runs/refusals.jsonl` (e.g. a weak fix the 20× rerun caught).
 - `main` quality gate: **OK** (`runs/gate-main.json`).
 
