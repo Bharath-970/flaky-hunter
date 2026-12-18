@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.flakyhunter.overnight</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/bharath/flaky-hunter/scripts/run-overnight.sh</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><false/>
+  <key>AbandonProcessGroup</key><true/>
+  <key>StandardOutPath</key><string>/Users/bharath/flaky-hunter/runs/launchd.out.log</string>
+  <key>StandardErrorPath</key><string>/Users/bharath/flaky-hunter/runs/launchd.err.log</string>
+</dict>
+</plist>
