@@ -1,0 +1,2 @@
+[2026-12-18T07:48:09.688Z] INFO overnight: overnight start {"hours":6.25,"maxFlakes":5,"intervalMs":120000,"startedAt":"2026-12-18T07:48:08.194291Z"}
+[2026-12-18T07:48:10.532Z] INFO overnight: cycle {"cycle":1,"pass":0,"fail":0,"flaky":0,"broken":0,"next":null}

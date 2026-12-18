@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-17T06:23:00.553Z",
+  "generatedAt": "2026-12-18T14:05:08.942Z",
   "window": {
-    "first": "2026-12-17T03:07:24.498Z",
-    "last": "2026-12-17T06:08:13.417Z"
+    "first": "2026-12-18T07:49:32.083964Z",
+    "last": "2026-12-18T14:03:08.903Z",
+    "hours": 6.2
   },
-  "cycles": 7,
-  "uniqueFlakes": 0,
+  "cycles": 185,
+  "flakesHandled": 11,
   "merges": [
     {
       "ts": "2026-12-17T05:05:40.449Z",
@@ -42,6 +43,33 @@
       "sessionId": "sess_85eac498167aeafd",
       "gate": "OK",
       "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-17T06:31:41.852Z",
+      "pr": 7,
+      "slug": "ids-mxr6k2ey",
+      "flake": "generated order ids are unique",
+      "sessionId": "sess_a2ffdbfd082cfe01",
+      "gate": "OK",
+      "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-17T06:32:57.399Z",
+      "pr": 8,
+      "slug": "latency-mxr6lq0c",
+      "flake": "search answers within the latency budget",
+      "sessionId": "sess_fcbdaa7a75e7ba50",
+      "gate": "OK",
+      "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-17T06:45:29.741Z",
+      "pr": 10,
+      "slug": "timeout-mxr71isv",
+      "flake": "remote search finishes inside the deadline",
+      "sessionId": "sess_4ee0216785847538",
+      "gate": "OK",
+      "reruns": "20/20"
     }
   ],
   "refusals": [
@@ -70,7 +98,16 @@
       "stage": "verify",
       "reason": "verify failed: reruns not green",
       "sessionId": "sess_31f32d6dd473d3da"
+    },
+    {
+      "ts": "2026-12-17T06:35:28.244Z",
+      "slug": "race-mxr6ncn7",
+      "flake": "payment queue keeps submission order",
+      "stage": "verify",
+      "reason": "verify failed: non-test change: src/payments.mjs",
+      "sessionId": "sess_87504462f1449652"
     }
   ],
-  "ledgerEntries": 7
+  "ledgerEntries": 12,
+  "mainGate": "OK"
 }

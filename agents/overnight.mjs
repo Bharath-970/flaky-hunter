@@ -264,7 +264,7 @@ function generateReport(state, cycles, ledger) {
   lines.push(`- Ledger entries: ${entries.length} (hash-chained); merged=${entries.filter((e) => e.decision?.metadata?.decision === 'merged').length}, blocked=${entries.filter((e) => e.decision?.metadata?.decision === 'blocked').length}.`);
   lines.push(`- Crash resume: see runs/crash-test.md; journal ${config.paths.journalFile} + checkpoints under runs/state/.`);
   let mainGate = 'n/a';
-  try { mainGate = JSON.parse(readFileSync(join(config.paths.gateDir, 'gate-main.json'), 'utf8'))?.projectStatus?.status || 'n/a'; } catch {}
+  try { mainGate = JSON.parse(readFileSync(join(config.paths.runsDir, 'gate-main.json'), 'utf8'))?.projectStatus?.status || 'n/a'; } catch {}
   lines.push(`- main quality gate: ${mainGate} (runs/gate-main.json).`);
   lines.push('');
   lines.push('## Evidence index');
