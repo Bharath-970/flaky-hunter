@@ -19,6 +19,7 @@ import { appendJsonl } from './lib/logger.mjs';
 import { runTirionFix, exportTirionSession } from './lib/tirion.mjs';
 import { rerunFileTimes, runSuite } from './lib/vitest.mjs';
 import { attemptName } from './lib/attempts.mjs';
+import { failingWithoutFix } from './lib/baseline.mjs';
 import { checkStillCatchesBugs } from './lib/mutation.mjs';
 import { runCommand } from './lib/proc.mjs';
 
@@ -220,6 +221,13 @@ export async function runVerify(stateFile) {
         if (ff === targetRel) unexpectedFailures.push(`${ff}: target still failing in full suite`);
         else if (allowedSiblings.has(ff)) siblingFailures.push(ff);
         else unexpectedFailures.push(ff);
+      }
+      // Early in a run few flakes are known yet. A file that also fails without the fix is not a regression.
+      if (diffPolicy.ok) {
+        const suspects = unexpectedFailures.filter((x) => failedFiles.includes(x));
+        const alreadyFlaky = await failingWithoutFix({ repoRoot: config.repoRoot, files: suspects });
+        siblingFailures.push(...alreadyFlaky);
+        unexpectedFailures = unexpectedFailures.filter((x) => !alreadyFlaky.includes(x));
       }
       suite = { ran: true, success: one.success, numPassed: one.numPassed, numFailed: one.numFailed, failedFiles, siblingFailures, unexpectedFailures };
     }

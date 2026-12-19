@@ -380,6 +380,7 @@ async function main() {
   saveState(state);
   ev('overnight_done', { cycles: state.cycles, merged: state.merged?.length, blocked: state.blocked?.length });
   generateReport(state, readJsonl(config.paths.cyclesFile), ledger);
+  await commitRunsEvidence('chore(runs): morning report');
   log.info('overnight window complete');
 }
 
