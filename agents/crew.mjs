@@ -18,6 +18,8 @@ import { config } from './lib/env.mjs';
 import { appendJsonl } from './lib/logger.mjs';
 import { runTirionFix, exportTirionSession } from './lib/tirion.mjs';
 import { rerunFileTimes, runSuite } from './lib/vitest.mjs';
+import { attemptName } from './lib/attempts.mjs';
+import { checkStillCatchesBugs } from './lib/mutation.mjs';
 import { runCommand } from './lib/proc.mjs';
 
 if (config.googleApiKey && !process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
@@ -56,9 +58,16 @@ const prepareFixRequest = tool({
   execute: async ({ stateFile, diagnosis }) => {
     const state = readState(stateFile);
     const f = state.flake;
-    const slug = state.slug;
+    const slug = attemptName(state.slug, state.attempts);
     const requestFile = join(config.paths.tirionDir, `${slug}-request.md`);
     mkdirSync(dirname(requestFile), { recursive: true });
+    const rejection = state.rejection
+      ? `YOUR PREVIOUS FIX WAS REJECTED: ${state.rejection.reason}
+It was undone. Do not repeat it. This was the rejected diff:
+${state.rejection.patch}
+
+`
+      : '';
     const sig = (f.signatures || []).slice(0, 3).join('\n');
     const body = `Fix ONE flaky test in the Flaky Hunter repo.
 
@@ -77,9 +86,10 @@ RULES (flaky-hunter skill):
 - Prefer: isolate shared state in beforeEach, fake timers, inject/seed randomness, explicit ordering, justified timing budgets.
 - Smallest deterministic diff. One test file.
 - Verify: the target file 20/20 and the full suite once.
+- The gatekeeper breaks src/ on purpose and reruns your test. Every breakage the original test caught must still make your test fail. So keep calling the same code, keep the original assertion and its limits, and control the randomness or time instead (for example vi.spyOn(Math, "random") with fixed values, restored afterwards).
 - Do NOT commit, push, branch or merge. The orchestrator handles git.
 
-Reply with one JSON object: {"files_changed":[],"rationale":"...","reruns":{"passes":20,"failures":0},"suite":"green|red","residual_risk":"..."}.`;
+${rejection}Reply with one JSON object: {"files_changed":[],"rationale":"...","reruns":{"passes":20,"failures":0},"suite":"green|red","residual_risk":"..."}.`;
     writeFileSync(requestFile, body);
     state.requestFile = requestFile;
     state.diagnosis = diagnosis || '';
@@ -98,7 +108,7 @@ const runTirionFixTool = tool({
   inputSchema: { stateFile: 'string' },
   execute: async ({ stateFile }) => {
     const state = readState(stateFile);
-    const slug = state.slug;
+    const slug = attemptName(state.slug, state.attempts);
     const jsonlPath = join(config.paths.tirionDir, `${slug}-events.jsonl`);
     const errPath = join(config.paths.tirionDir, `${slug}-events.err`);
     const result = await runTirionFix({
@@ -119,6 +129,11 @@ const runTirionFixTool = tool({
     state.tirionRetries = result.retries;
     state.tirionToolCalls = result.toolCalls;
     state.phase = result.timedOut ? 'tirion_timeout' : 'tirion_done';
+    state.rateLimit = result.rateLimit || null;
+    if (state.rateLimit) {
+      state.phase = 'rate_limited';
+      state.sessionId = null;
+    }
     writeState(stateFile, state);
     return {
       ok: result.exitCode === 0 && !result.timedOut,
@@ -132,39 +147,65 @@ const runTirionFixTool = tool({
 
 export async function runVerify(stateFile) {
   const state = readState(stateFile);
+    // Tirion never finished, so there is no fix to judge.
+    if (state.rateLimit) return { ok: false, rateLimited: true };
     const f = state.flake;
     const diff = await runCommand('git', ['status', '--porcelain'], { cwd: config.repoRoot });
     const trackedPaths = [];
+    const untrackedPaths = [];
     for (const line of (diff.stdout || '').split('\n')) {
       if (!line.trim()) continue;
       const status = line.slice(0, 2);
-      if (status === '??') continue;
-      let p = line.slice(3).trim();
-      if (status.includes('R')) p = (p.split(' -> ').pop() || '').trim();
-      trackedPaths.push(p);
+      const p = line.slice(3).trim().replace(/^"|"$/g, '');
+      let cleanPath = p;
+      if (status.includes('R')) cleanPath = (cleanPath.split(' -> ').pop() || '').trim();
+      if (status === '??') {
+        untrackedPaths.push(cleanPath);
+      } else {
+        trackedPaths.push(cleanPath);
+      }
     }
     const isNoise = (p) => p.startsWith('runs/') || p.startsWith('coverage/') || p.startsWith('.scannerwork/');
-    const productChanges = trackedPaths.filter((p) => !isNoise(p));
+    const productChanges = [...trackedPaths, ...untrackedPaths].filter((p) => !isNoise(p));
     const onlyTests = productChanges.length > 0 && productChanges.every((p) => p.startsWith('tests/'));
+    const nonTestChanges = productChanges.filter((p) => !p.startsWith('tests/'));
     const diffText = await runCommand('git', ['diff', '--', 'tests/'], { cwd: config.repoRoot });
     const d = diffText.stdout || '';
     const weakened = /^\+.*(\.skip\(|\.only\(|\.todo\(|expect\(true\))/m.test(d);
     const deletedTest = /^-.*(test|it)\(/.test(d) && !/^\+.*(test|it)\(/.test(d);
+
+    const nonTestDetail = nonTestChanges.length > 0 ? `non-test change: ${nonTestChanges.join(',')}` : null;
+    const unrelatedDetail = productChanges.some((p) => p !== f.file) ? `unrelated change: ${productChanges.filter((p) => p !== f.file).join(',')}` : null;
+
+    let detail = 'tests-only diff, no skips/deletions';
+    let ok = onlyTests && !weakened && !deletedTest;
+
+    if (nonTestDetail) {
+      detail = nonTestDetail;
+      ok = false;
+    } else if (unrelatedDetail) {
+      detail = unrelatedDetail;
+      ok = false;
+    } else if (!onlyTests) {
+      detail = productChanges.length === 0
+        ? 'no product change (only orchestration files under runs/ were modified)'
+        : `non-test change: ${nonTestChanges.join(',')}`;
+      ok = false;
+    } else if (weakened) {
+      detail = 'weakened/skipped test';
+      ok = false;
+    } else if (deletedTest) {
+      detail = 'deleted test';
+      ok = false;
+    }
+
     const diffPolicy = {
-      ok: onlyTests && !weakened && !deletedTest,
+      ok,
       onlyTests,
       weakened,
       deletedTest,
       changedFiles: productChanges,
-      detail: !onlyTests
-        ? productChanges.length === 0
-          ? 'no product change (only orchestration files under runs/ were modified)'
-          : `non-test change: ${productChanges.filter((p) => !p.startsWith('tests/')).join(',')}`
-        : weakened
-          ? 'weakened/skipped test'
-          : deletedTest
-            ? 'deleted test'
-            : 'tests-only diff, no skips/deletions'
+      detail
     };
     const targetRel = f.file;
     const reruns = await rerunFileTimes({ file: targetRel, times: config.tirion.rerunTimes, cwd: config.repoRoot });
@@ -183,25 +224,40 @@ export async function runVerify(stateFile) {
       suite = { ran: true, success: one.success, numPassed: one.numPassed, numFailed: one.numFailed, failedFiles, siblingFailures, unexpectedFailures };
     }
     const suiteOk = reruns.allPassed && unexpectedFailures.length === 0;
-    const verifyOk = diffPolicy.ok && suiteOk;
+
+    let bugCheck = null;
+    if (diffPolicy.ok && suiteOk) {
+      const originalTest = await runCommand('git', ['show', `HEAD:${targetRel}`], { cwd: config.repoRoot });
+      const fixedTestText = readFileSync(join(config.repoRoot, targetRel), 'utf8');
+      bugCheck = await checkStillCatchesBugs({
+        repoRoot: config.repoRoot,
+        file: targetRel,
+        originalTest: originalTest.stdout || '',
+        fixedTest: fixedTestText
+      });
+    }
+
+    const verifyOk = diffPolicy.ok && suiteOk && (bugCheck ? bugCheck.ok : false);
     state.diffPolicy = diffPolicy;
     state.reruns = reruns;
     state.suite = suite;
     state.unexpectedFailures = unexpectedFailures;
+    state.bugCheck = bugCheck;
     state.verifyOk = verifyOk;
     state.phase = 'verified';
     writeState(stateFile, state);
     appendJsonl(join(config.paths.runsDir, 'pipeline.jsonl'), {
       ts: new Date().toISOString(), event: 'verified', slug: state.slug, verifyOk,
       reruns: `${reruns.passRuns}/${reruns.times}`, target: targetRel,
-      siblingFailures: suite.siblingFailures || [], unexpectedFailures, diffPolicy: diffPolicy.detail
+      siblingFailures: suite.siblingFailures || [], unexpectedFailures, diffPolicy: diffPolicy.detail,
+      bugCheck
     });
-    return { ok: verifyOk, diffPolicy, reruns, suite, unexpectedFailures };
+    return { ok: verifyOk, diffPolicy, reruns, suite, unexpectedFailures, bugCheck };
 }
 
 const verifyFixTool = tool({
   name: 'verify_fix',
-  description: 'Independent diff-policy check, 20x target reruns and 5x full suite. Never trusts Tirion.',
+  description: 'Checks diff policy, reruns target test 20x, runs full suite, and runs mutation check (checkStillCatchesBugs) to ensure the test still catches bugs in src/.',
   inputSchema: { stateFile: 'string' },
   execute: async ({ stateFile }) => runVerify(stateFile)
 });

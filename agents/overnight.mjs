@@ -17,6 +17,9 @@ import {
 } from './lib/gitgh.mjs';
 import { runPrScan, pollGate, searchIssues, gateDecision, formatIssues } from './lib/sonar.mjs';
 import { createMergeReceipt, openLedger, recordDecision, listLedger } from './lib/proof.mjs';
+import { attemptName, nextAttemptState, setAsideEdits, shouldRetry } from './lib/attempts.mjs';
+import { parseRateLimit } from './lib/tirion.mjs';
+import { buildReport, verifyFailureReason, initialOrResumedState } from './lib/report.mjs';
 import { buildCrew, runOrResumeFix, checkpointSaver, runVerify } from './crew.mjs';
 
 const runs = config.paths.runsDir;
@@ -26,6 +29,7 @@ mkdirSync(stateDir, { recursive: true });
 const pipelineLog = join(runs, 'pipeline.jsonl');
 const mergesLog = join(runs, 'merges.jsonl');
 const refusalsLog = join(runs, 'refusals.jsonl');
+const rejectedDir = join(runs, 'rejected');
 
 const log = createLogger({ name: 'overnight', file: join(runs, 'overnight.log'), echo: true });
 const ev = (event, meta = {}) => appendJsonl(pipelineLog, { ts: new Date().toISOString(), event, ...meta });
@@ -36,24 +40,18 @@ const slugFor = (flake) => {
 };
 
 const loadState = () =>
-  readJson(stateFile, {
-    startedAt: new Date().toISOString(),
-    phase: 'init',
-    currentFlake: null,
-    currentSlug: null,
-    branch: null,
-    runId: null,
-    processed: [],
-    merged: [],
-    blocked: [],
-    cycles: 0,
-    lastCycleAt: null
-  });
+  initialOrResumedState(readJson(stateFile, null), new Date().toISOString());
 
 const saveState = (s) => writeJson(stateFile, s);
 
 async function discardProductChanges() {
   try { await runCommand('git', ['checkout', '--', 'tests', 'src'], { cwd: config.repoRoot }); } catch {}
+}
+
+function recordRefusal({ slug, flake, reason, after, ledger }) {
+  const { sessionId, attempts: attempt = 1 } = after;
+  recordDecision(ledger, { merged: false, pr: 0, reason, sessionId, gateStatus: 'NONE', metadata: { slug, flake: flake.id, attempt } });
+  appendJsonl(refusalsLog, { ts: new Date().toISOString(), slug, flake: flake.id, stage: 'verify', attempt, reason, sessionId });
 }
 
 async function commitRunsEvidence(message) {
@@ -71,7 +69,6 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
   const slug = state.currentSlug || slugFor(flake);
   const branch = state.branch || `flaky-fix/${slug}`;
   const flakeStateFile = join(stateDir, `${slug}.json`);
-  const checkpointFile = join(stateDir, `${slug}.checkpoint.json`);
   const journalPath = config.paths.journalFile;
 
   if (!resuming) {
@@ -81,7 +78,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     await checkoutNewBranch(branch, config.repoRoot);
     const fresh = {
       slug, branch, flake, repoRoot: config.repoRoot, phase: 'started',
-      sessionId: null, pr: null, verifyOk: false, attempts: 0, startedAt: new Date().toISOString(),
+      sessionId: null, pr: null, verifyOk: false, attempts: 1, startedAt: new Date().toISOString(),
       knownFlakeFiles
     };
     writeJson(flakeStateFile, fresh);
@@ -95,39 +92,66 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     log.info('resuming flake from journal/checkpoint', { slug, branch, phase: state.phase });
   }
 
-  const fstate = readJson(flakeStateFile, {});
-  const crew = buildCrew({
-    journalPath,
-    runId: `fix-${slug}`,
-    onEvent: checkpointSaver(checkpointFile)
-  });
+  let after;
+  let runError;
+  let resumingAttempt = resuming;
+  for (;;) {
+    const fstate = readJson(flakeStateFile, {});
+    const name = attemptName(slug, fstate.attempts);
+    const checkpointFile = join(stateDir, `${name}.checkpoint.json`);
+    const crew = buildCrew({ journalPath, runId: `fix-${name}`, onEvent: checkpointSaver(checkpointFile) });
+    const fx = fstate.flake || flake;
+    const flatInput = {
+      stateFile: flakeStateFile,
+      flakeId: fx.id,
+      file: fx.file,
+      signaturesText: (fx.signatures || []).join(' | ').slice(0, 1200),
+      passes: fx.passes,
+      failures: fx.failures
+    };
 
-  const fx = fstate.flake || flake;
-  const flatInput = {
-    stateFile: flakeStateFile,
-    flakeId: fx.id,
-    file: fx.file,
-    signaturesText: (fx.signatures || []).join(' | ').slice(0, 1200),
-    passes: fx.passes,
-    failures: fx.failures
-  };
-
-  const alreadyFixed = Boolean(fstate.sessionId) && !fstate.verifyOk;
-  let runError = null;
-  try {
-    if (resuming && alreadyFixed) {
-      log.info('resuming at verify stage; tirion already complete, skipping finished steps', { slug, sessionId: fstate.sessionId });
-      await runVerify(flakeStateFile);
-    } else {
-      await runOrResumeFix({ crew, stateFile: flakeStateFile, flatInput, checkpointFile });
+    const alreadyFixed = Boolean(fstate.sessionId) && !fstate.verifyOk;
+    runError = null;
+    let limitFromError = null;
+    try {
+      if (resumingAttempt && alreadyFixed) {
+        log.info('resuming at verify stage; tirion already complete, skipping finished steps', { slug, sessionId: fstate.sessionId });
+        await runVerify(flakeStateFile);
+      } else {
+        await runOrResumeFix({ crew, stateFile: flakeStateFile, flatInput, checkpointFile });
+      }
+    } catch (e) {
+      const message = String(e?.message || e);
+      limitFromError = parseRateLimit(message);
+      runError = message.slice(0, 300);
+      log.error('fix workflow error', { slug, error: runError });
+      ev('workflow_error', { slug, error: runError });
     }
-  } catch (e) {
-    runError = String(e?.message || e).slice(0, 300);
-    log.error('fix workflow error', { slug, error: runError });
-    ev('workflow_error', { slug, error: runError });
+    resumingAttempt = false;
+    after = readJson(flakeStateFile, fstate);
+
+    // A model limit says nothing about the fix: pause, and leave the flake open for later.
+    const limit = after.rateLimit || limitFromError;
+    if (limit) {
+      await setAsideEdits({ repoRoot: config.repoRoot, outDir: rejectedDir, name: `${name}-unfinished` });
+      state.pausedUntil = new Date(Date.now() + limit.waitMs + 60000).toISOString();
+      log.warn('model limit reached; fix deferred', { slug, daily: limit.daily, until: state.pausedUntil });
+      ev('fix_deferred', { slug, flake: flake.id, daily: limit.daily, until: state.pausedUntil });
+      state.currentFlake = null; state.currentSlug = null; state.branch = null; state.phase = 'idle';
+      saveState(state);
+      try { await checkoutMainAndPull(config.repoRoot); } catch {}
+      return { outcome: 'deferred', until: state.pausedUntil };
+    }
+
+    if (!shouldRetry(after, config.tirion.maxFixAttempts)) break;
+    const reason = `verify failed: ${verifyFailureReason(after)}`;
+    log.warn('fix rejected; giving Tirion another try', { slug, attempt: after.attempts, reason });
+    recordRefusal({ slug, flake, reason, after, ledger });
+    ev('fix_retry', { slug, flake: flake.id, reason });
+    const patch = await setAsideEdits({ repoRoot: config.repoRoot, outDir: rejectedDir, name });
+    writeJson(flakeStateFile, nextAttemptState(after, reason, patch));
   }
 
-  const after = readJson(flakeStateFile, fstate);
   const verify = {
     ok: after.verifyOk,
     diffPolicy: after.diffPolicy,
@@ -137,15 +161,14 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
   const sessionId = after.sessionId;
 
   if (!verify.ok) {
-    const reason = runError || `verify failed: ${verify.diffPolicy?.detail || 'reruns not green'}`;
+    const reason = runError || `verify failed: ${verifyFailureReason(after)}`;
     log.warn('fix blocked before PR', { slug, reason });
-    recordDecision(ledger, { merged: false, pr: 0, reason, sessionId, gateStatus: 'NONE', metadata: { slug, flake: flake.id } });
-    appendJsonl(refusalsLog, { ts: new Date().toISOString(), slug, flake: flake.id, stage: 'verify', reason, sessionId });
+    recordRefusal({ slug, flake, reason, after, ledger });
     state.blocked = [...new Set([...(state.blocked || []), flake.id])];
     state.processed = [...new Set([...(state.processed || []), flake.id])];
     state.currentFlake = null; state.currentSlug = null; state.branch = null; state.phase = 'idle';
     saveState(state);
-    await discardProductChanges();
+    await setAsideEdits({ repoRoot: config.repoRoot, outDir: rejectedDir, name: attemptName(slug, after.attempts) });
     try { await checkoutMainAndPull(config.repoRoot); } catch {}
     return { outcome: 'blocked', reason };
   }
@@ -153,7 +176,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
   log.info('verify green; committing fix and opening PR', { slug, sessionId });
   await addPaths(['tests'], config.repoRoot);
   await commitMessage(
-    `fix(test): deflake ${flake.id}\n\nTirion session: ${sessionId || 'n/a'}\nEvidence: runs/tirion/${slug}-events.jsonl`,
+    `fix(test): deflake ${flake.id}\n\nTirion session: ${sessionId || 'n/a'}\nEvidence: runs/tirion/${attemptName(slug, after.attempts)}-events.jsonl`,
     config.repoRoot
   );
   await pushBranch(branch, config.repoRoot);
@@ -163,7 +186,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     const created = await createPr({
       base: 'main', head: branch,
       title: `fix(test): deflake ${flake.id}`,
-      body: `Automated Flaky Hunter fix.\n\n- Flake: ${flake.id} (${flake.passes} pass / ${flake.failures} fail)\n- Cause/strategy: ${(after.diagnosis || '').slice(0, 400)}\n- Tirion session: ${sessionId || 'n/a'}\n- Independent verification: ${verify.reruns?.passRuns}/${verify.reruns?.times} target reruns; suite ${verify.suite?.numPassed ?? '?'} passed / ${verify.suite?.numFailed ?? '?'} failed (known sibling flakes tolerated: ${(verify.suite?.siblingFailures || []).join(', ') || 'none'})\n- Merge only if the SonarQube quality gate is OK.`,
+      body: `Automated Flaky Hunter fix.\n\n- Flake: ${flake.id} (${flake.passes} pass / ${flake.failures} fail)\n- Cause/strategy: ${(after.diagnosis || '').slice(0, 400)}\n- Tirion session: ${sessionId || 'n/a'}\n- Independent verification: ${verify.reruns?.passRuns}/${verify.reruns?.times} target reruns; suite ${verify.suite?.numPassed ?? '?'} passed / ${verify.suite?.numFailed ?? '?'} failed (known sibling flakes tolerated: ${(verify.suite?.siblingFailures || []).join(', ') || 'none'})\n- Bug check: caught ${(after.bugCheck?.required?.length ?? 0) - (after.bugCheck?.missed?.length ?? 0)}/${after.bugCheck?.required?.length ?? 0} deliberate breakages the original test caught\n- Merge only if the SonarQube quality gate is OK.`,
       dir: config.repoRoot
     });
     pr = created.number;
@@ -185,8 +208,8 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
 
   const receipt = createMergeReceipt({
     pr, gate,
-    reruns: verify.reruns, suite: verify.suite, diffPolicy: verify.diffPolicy, sessionId,
-    evidenceRefs: { gate: [`runs/gate/pr-${pr}.json`], tirion: [`runs/tirion/${slug}-events.jsonl`] }
+    reruns: verify.reruns, suite: verify.suite, diffPolicy: verify.diffPolicy, bugCheck: after.bugCheck, sessionId,
+    evidenceRefs: { gate: [`runs/gate/pr-${pr}.json`], tirion: [`runs/tirion/${attemptName(slug, after.attempts)}-events.jsonl`] }
   });
   mkdirSync(config.paths.proofsDir, { recursive: true });
   writeFileSync(join(config.paths.proofsDir, `pr-${pr}.json`), JSON.stringify(receipt, null, 2));
@@ -222,62 +245,27 @@ function generateReport(state, cycles, ledger) {
   const merges = readJsonl(mergesLog);
   const refusals = readJsonl(refusalsLog);
   const entries = listLedger(ledger);
-  const runCycles = cycles.filter((c) => !state.startedAt || c.ts >= state.startedAt);
-  const first = state.startedAt || runCycles[0]?.ts || cycles[0]?.ts;
-  const last = runCycles[runCycles.length - 1]?.ts || new Date().toISOString();
-  const hrs = ((Date.parse(last) - Date.parse(first)) / 36e5).toFixed(1);
-  const mergedIds = new Set(merges.map((m) => m.flake));
-  const refusedIds = new Set(refusals.map((r) => r.flake));
-  const lastWindow = runCycles.slice(-12).map((c) => ({ ts: c.ts, tests: c.tests || [] }));
-  const cls = classifyCycles(lastWindow);
-  const stillFlaky = (cls.flaky || []).filter((f) => !mergedIds.has(f.id) && !refusedIds.has(f.id));
-  const lines = [];
-  lines.push('# Flaky Hunter — overnight report');
-  lines.push('');
-  lines.push(`Window: ${first} → ${last} (${hrs}h)`);
-  lines.push(`Suite cycles logged: ${state.cycles}. Merged fixes: ${merges.length}; blocked/refused: ${refusals.length}.`);
-  lines.push('');
-  lines.push('## Flakes handled');
-  if (!merges.length && !refusals.length) lines.push('- none');
-  merges.forEach((m) => lines.push(`- ${m.flake} → MERGED (PR #${m.pr}, gate ${m.gate})`));
-  refusals.forEach((r) => { if (!mergedIds.has(r.flake)) lines.push(`- ${r.flake} → blocked: ${r.reason}`); });
-  if (stillFlaky.length) {
-    lines.push('');
-    lines.push('Still flaky in the last cycle window (not yet fixed):');
-    stillFlaky.forEach((f) => lines.push(`- ${f.id} (${f.file}) — ${f.passes} pass / ${f.failures} fail`));
-  }
-  lines.push('');
-  lines.push('## Merged (Tirion fix → 20× rerun → Sonar gate OK → squash merge)');
-  if (!merges.length) lines.push('- none');
-  merges.forEach((m) => lines.push(`- ${m.flake} — PR #${m.pr}, gate ${m.gate}, Tirion session ${m.sessionId || 'n/a'}, reruns ${m.reruns} @ ${m.ts}`));
-  lines.push('');
-  lines.push('## Refusals / blocked (fail-closed — NOT merged)');
-  if (!refusals.length) lines.push('- none');
-  refusals.forEach((r) => lines.push(`- ${r.flake}${r.pr ? ` PR #${r.pr}` : ''} @ ${r.ts}: ${r.reason}`));
-  lines.push('');
-  lines.push('## Cost');
-  lines.push('- SonarQube Cloud: free plan ($0). Tirion: free Google tier. Omega orchestration: local.');
-  lines.push('');
-  lines.push('## Reliability / what broke (honest)');
-  const retries = readJsonl(pipelineLog).filter((e) => /retry|timeout|error|refus/i.test(JSON.stringify(e))).length;
-  lines.push(`- Provider retries/timeouts/errors logged: ${retries}. Free-tier Gemini throttling caused long Tirion runs; backoff + journal resume used.`);
-  lines.push(`- Ledger entries: ${entries.length} (hash-chained); merged=${entries.filter((e) => e.decision?.metadata?.decision === 'merged').length}, blocked=${entries.filter((e) => e.decision?.metadata?.decision === 'blocked').length}.`);
-  lines.push(`- Crash resume: see runs/crash-test.md; journal ${config.paths.journalFile} + checkpoints under runs/state/.`);
-  let mainGate = 'n/a';
-  try { mainGate = JSON.parse(readFileSync(join(config.paths.runsDir, 'gate-main.json'), 'utf8'))?.projectStatus?.status || 'n/a'; } catch {}
-  lines.push(`- main quality gate: ${mainGate} (runs/gate-main.json).`);
-  lines.push('');
-  lines.push('## Evidence index');
-  lines.push('- runs/cycles.jsonl — timestamped suite cycles');
-  lines.push('- runs/pipeline.jsonl — detect/fix/verify/gate/merge events');
-  lines.push('- runs/tirion/ — Tirion JSONL streams + session exports (redacted)');
-  lines.push('- runs/gate/ — SonarQube gate + issues JSON per PR; runs/gate-main.json');
-  lines.push('- runs/proofs/ — Omega proof receipts; runs/ledger.json — promotion ledger; runs/merges.jsonl, runs/refusals.jsonl');
-  lines.push('- runs/crash-test.md — pull-the-plug proof');
-  lines.push('');
-  const md = lines.join('\n');
-  writeFileSync(config.paths.reportFile, md);
-  writeJson(join(runs, 'report.json'), { generatedAt: new Date().toISOString(), window: { first, last, hours: Number(hrs) }, cycles: state.cycles, flakesHandled: merges.length + refusals.length, merges, refusals, ledgerEntries: entries.length, mainGate });
+  const events = readJsonl(pipelineLog);
+  const mainGate = (() => {
+    try {
+      return JSON.parse(readFileSync(join(config.paths.runsDir, 'gate-main.json'), 'utf8'))?.projectStatus?.status || 'n/a';
+    } catch {
+      return 'n/a';
+    }
+  })();
+  const now = new Date().toISOString();
+  const { markdown, json } = buildReport({
+    state,
+    cycles,
+    merges,
+    refusals,
+    events,
+    ledgerEntries: entries,
+    mainGate,
+    now
+  });
+  writeFileSync(config.paths.reportFile, markdown);
+  writeJson(join(runs, 'report.json'), json);
   log.info('report written', { path: config.paths.reportFile, merges: merges.length, refusals: refusals.length });
 }
 
@@ -348,7 +336,9 @@ async function main() {
       log.info('cycle', { cycle: cycleIndex, pass: r.numPassed, fail: r.numFailed, flaky: cls.flaky.length, broken: cls.broken.length, next: next?.id || null });
       ev('cycle', { cycle: cycleIndex, pass: r.numPassed, fail: r.numFailed, flaky: cls.flaky.length, broken: cls.broken.length });
 
-      if (next && processedCount < maxFlakes) {
+      const paused = state.pausedUntil && Date.now() < Date.parse(state.pausedUntil);
+
+      if (next && !paused && processedCount < maxFlakes) {
         state.currentFlake = next.id;
         state.phase = 'detected';
         saveState(state);
