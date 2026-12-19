@@ -347,3 +347,6 @@
 {"ts":"2026-12-19T12:58:52.254Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"ids-mxufb9i6","branch":"flaky-fix/ids-mxufb9i6","flake":"generated order ids are unique"}
 {"ts":"2026-12-19T12:59:29.433Z","level":"warn","name":"overnight","msg":"fix rejected; giving Tirion another try","slug":"ids-mxufb9i6","attempt":1,"reason":"verify failed: unexpected suite failures: tests/latency.test.mjs, tests/race.test.mjs"}
 {"ts":"2026-12-19T13:00:43.442Z","level":"warn","name":"overnight","msg":"fix blocked before PR","slug":"ids-mxufb9i6","reason":"verify failed: unexpected suite failures: tests/latency.test.mjs, tests/race.test.mjs, tests/session.test.mjs"}
+{"ts":"2026-12-19T13:00:46.815Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
+{"ts":"2026-12-19T13:00:46.831Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":7,"refusals":6}
+{"ts":"2026-12-19T13:00:46.831Z","level":"info","name":"overnight","msg":"overnight window complete"}
