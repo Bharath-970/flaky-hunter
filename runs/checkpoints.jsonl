@@ -77,3 +77,17 @@
 {"ts":"2026-12-17T06:45:01.236Z","phase":"after_superstep","superstep":4,"next":["final"]}
 {"ts":"2026-12-17T06:45:01.236Z","phase":"after_superstep","superstep":5,"next":[]}
 {"ts":"2026-12-17T06:45:01.236Z","phase":"finished","superstep":5,"next":[]}
+{"ts":"2026-12-19T12:58:53.108Z","phase":"after_superstep","superstep":0,"next":["diagnose"]}
+{"ts":"2026-12-19T12:58:55.020Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-19T12:58:55.026Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-19T12:59:19.833Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-19T12:59:29.432Z","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-19T12:59:29.433Z","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-19T12:59:29.433Z","phase":"finished","superstep":5,"next":[]}
+{"ts":"2026-12-19T12:59:29.470Z","phase":"after_superstep","superstep":0,"next":["diagnose"]}
+{"ts":"2026-12-19T12:59:31.226Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-19T12:59:31.230Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-19T13:00:33.872Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-19T13:00:43.441Z","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-19T13:00:43.442Z","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-19T13:00:43.442Z","phase":"finished","superstep":5,"next":[]}

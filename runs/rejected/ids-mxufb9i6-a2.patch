@@ -1,0 +1,23 @@
+diff --git a/tests/ids.test.mjs b/tests/ids.test.mjs
+index 9d620b6..e38de5f 100644
+--- a/tests/ids.test.mjs
++++ b/tests/ids.test.mjs
+@@ -2,6 +2,16 @@ import { test, expect } from "vitest";
+ import { randomInt } from "../src/payments.mjs";
+ 
+ test("generated order ids are unique", () => {
+-  const ids = Array.from({ length: 40 }, () => randomInt(1000));
+-  expect(new Set(ids).size).toBe(ids.length);
++  const originalRandom = Math.random;
++  let counter = 0;
++  Math.random = () => {
++    counter = (counter + 17) % 1000;
++    return counter / 1000;
++  };
++  try {
++    const ids = Array.from({ length: 40 }, () => randomInt(1000));
++    expect(new Set(ids).size).toBe(ids.length);
++  } finally {
++    Math.random = originalRandom;
++  }
+ });

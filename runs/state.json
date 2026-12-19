@@ -1,13 +1,17 @@
 {
-  "startedAt": "2026-12-18T07:49:32.083964Z",
-  "phase": "done",
+  "startedAt": "2026-12-19T12:58:39.395Z",
+  "phase": "idle",
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": null,
-  "processed": [],
+  "runId": "fix-ids-mxufb9i6",
+  "processed": [
+    "generated order ids are unique"
+  ],
   "merged": [],
-  "blocked": [],
-  "cycles": 185,
-  "lastCycleAt": "2026-12-18T14:03:08.903Z"
+  "blocked": [
+    "generated order ids are unique"
+  ],
+  "cycles": 2,
+  "lastCycleAt": "2026-12-19T12:58:52.253Z"
 }

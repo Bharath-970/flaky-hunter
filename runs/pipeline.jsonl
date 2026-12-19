@@ -307,3 +307,11 @@
 {"ts":"2026-12-18T14:01:07.275Z","event":"cycle","cycle":184,"pass":49,"fail":0,"flaky":0,"broken":0}
 {"ts":"2026-12-18T14:03:08.904Z","event":"cycle","cycle":185,"pass":49,"fail":0,"flaky":0,"broken":0}
 {"ts":"2026-12-18T14:05:08.907Z","event":"overnight_done","cycles":185,"merged":0,"blocked":0}
+{"ts":"2026-12-19T12:58:39.396Z","event":"overnight_start","hours":6.25,"maxFlakes":6,"intervalMs":5000}
+{"ts":"2026-12-19T12:58:43.840Z","event":"cycle","cycle":1,"pass":73,"fail":4,"flaky":0,"broken":0}
+{"ts":"2026-12-19T12:58:52.253Z","event":"cycle","cycle":2,"pass":74,"fail":3,"flaky":3,"broken":0}
+{"ts":"2026-12-19T12:58:55.024Z","event":"request_prepared","slug":"ids-mxufb9i6","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/ids-mxufb9i6-request.md"}
+{"ts":"2026-12-19T12:59:29.431Z","event":"verified","slug":"ids-mxufb9i6","verifyOk":false,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":["tests/retry.test.mjs","tests/timeout.test.mjs"],"unexpectedFailures":["tests/latency.test.mjs","tests/race.test.mjs"],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":null}
+{"ts":"2026-12-19T12:59:29.445Z","event":"fix_retry","slug":"ids-mxufb9i6","flake":"generated order ids are unique","reason":"verify failed: unexpected suite failures: tests/latency.test.mjs, tests/race.test.mjs"}
+{"ts":"2026-12-19T12:59:31.228Z","event":"request_prepared","slug":"ids-mxufb9i6-a2","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/ids-mxufb9i6-a2-request.md"}
+{"ts":"2026-12-19T13:00:43.440Z","event":"verified","slug":"ids-mxufb9i6","verifyOk":false,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":["tests/retry.test.mjs","tests/timeout.test.mjs"],"unexpectedFailures":["tests/latency.test.mjs","tests/race.test.mjs","tests/session.test.mjs"],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":null}
