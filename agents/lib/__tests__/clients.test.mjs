@@ -76,6 +76,14 @@ describe('tirion worker pure helpers', () => {
     expect(out).toContain('[REDACTED');
   });
 
+  it('redacts AQ.-format Google keys, including truncated ones', () => {
+    const full = 'AQ.' + 'Zz9_fakeFAKEfake-0123456789abcdefghijklmnopqrstuvw';
+    const truncated = full.slice(0, 37);
+    const out = redactSecrets(`full=${full} expected '${truncated}…' to be 'x'`, [full]);
+    expect(out).not.toContain(truncated);
+    expect(out).toContain("expected '[REDACTED_GOOGLE]…' to be 'x'");
+  });
+
   it('builds headless tirion args with jsonl + unattended flags', () => {
     const args = buildTirionArgs({ requestFile: '/tmp/r.md', cwd: '/repo' });
     expect(args).toContain('@/tmp/r.md');
@@ -97,6 +105,14 @@ describe('tirion worker pure helpers', () => {
     expect(p.answerText).toBe('DONE');
     expect(p.retries).toBe(1);
     expect(p.toolCalls).toBe(1);
+  });
+
+  it('accepts string data deltas, including split over two events', () => {
+    const p = parseStream([
+      '{"type":"text_delta","data":"KEY_"}',
+      '{"type":"text_delta","data":"OK"}'
+    ].join('\n'));
+    expect(p.answerText).toBe('KEY_OK');
   });
 });
 
@@ -185,11 +201,12 @@ describe('omega proof + ledger (real, temp store)', () => {
       reruns: { allPassed: true, passRuns: 20, times: 20 },
       suite: { allPassed: true, passRuns: 5, times: 5 },
       diffPolicy: { ok: true, detail: 'tests-only' },
-      sessionId: 'sess_test'
+      sessionId: 'sess_test',
+      bugCheck: { ok: true, reason: 'caught 3/3 deliberate breakages' }
     });
     expect(rcpt.protocol).toBe('omega-evidence-proof/v0');
     expect(rcpt.status).toBe('passed');
-    expect(rcpt.checks).toHaveLength(4);
+    expect(rcpt.checks).toHaveLength(5);
 
     const file = join(mkdtempSync(join(tmpdir(), 'fh-ledger-')), 'ledger.jsonl');
     const ledger = openLedger(file);

@@ -79,7 +79,7 @@ const tirion = Object.freeze({
   maxFixAttempts: 2,
   rerunTimes: 20,
   suiteRerunTimes: 5,
-  maxFlakesPerNight: 5,
+  maxFlakesPerNight: 6,
   runWindowHours: 6.25
 });
 

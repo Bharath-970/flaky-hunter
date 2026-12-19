@@ -1,7 +1,7 @@
 import { createOmegaEvidenceProofReceipt, createPromotionLedger } from '@future-agi/omega-core';
 import { config } from './env.mjs';
 
-export function createMergeReceipt({ pr, gate, reruns, suite, diffPolicy, sessionId, evidenceRefs }) {
+export function createMergeReceipt({ pr, gate, reruns, suite, diffPolicy, sessionId, evidenceRefs, bugCheck }) {
   const checks = [
     {
       id: 'independent-reruns',
@@ -26,6 +26,11 @@ export function createMergeReceipt({ pr, gate, reruns, suite, diffPolicy, sessio
       id: 'diff-policy',
       status: diffPolicy?.ok ? 'passed' : 'failed',
       assertions: [diffPolicy?.detail || 'tests-only diff, no skips/deletions']
+    },
+    {
+      id: 'still-catches-bugs',
+      status: bugCheck?.ok ? 'passed' : 'failed',
+      assertions: [bugCheck?.reason || 'bug check did not run']
     }
   ];
   return createOmegaEvidenceProofReceipt({
