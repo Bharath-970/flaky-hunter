@@ -1,23 +1,21 @@
 # Flaky Hunter: morning report
 
-Window: 2026-12-19T12:58:39.395Z → 2026-12-19T12:58:52.253Z (0h)
+Window: 2026-12-19T13:41:18.020Z → 2026-12-19T13:41:31.832Z (0h)
 Suite cycles: 2 (2 with failures). Restarts: 0. Longest gap between cycles: 0.1min.
 
 ## Flakes handled in this run
-- generated order ids are unique: REFUSED at verify (attempt 1): verify failed: unexpected suite failures: tests/latency.test.mjs, tests/race.test.mjs
-- generated order ids are unique: REFUSED at verify (attempt 2): verify failed: unexpected suite failures: tests/latency.test.mjs, tests/race.test.mjs, tests/session.test.mjs
+- search answers within the latency budget: MERGED in PR #13 (reruns 20/20, gate OK, Tirion session sess_b7ea2c26e8b95aed)
 
 ## Before this run
-Earlier merges: 7, earlier refusals: 4. These are not results of this run.
+Earlier merges: 7, earlier refusals: 6. These are not results of this run.
 
 ## Still flaky
-- generated order ids are unique (/Users/bharath/flaky-hunter/tests/ids.test.mjs) — 1 pass / 1 fail
-- remote client uploads on the first attempt (/Users/bharath/flaky-hunter/tests/retry.test.mjs) — 1 pass / 1 fail
+- a new session starts empty (/Users/bharath/flaky-hunter/tests/session.test.mjs) — 1 pass / 1 fail
 - remote search finishes inside the deadline (/Users/bharath/flaky-hunter/tests/timeout.test.mjs) — 1 pass / 1 fail
 
 ## Reliability
-- Ledger entries: 2. Workflow/process errors: 0. Main gate: OK.
-- Fixes paused by the model's usage limit: 0. Second tries: 1.
+- Ledger entries: 1. Workflow/process errors: 0. Main gate: OK.
+- Fixes paused by the model's usage limit: 0. Second tries: 0.
 
 ## Cost
 - SonarQube Cloud: free plan ($0). Tirion: free Google tier. Omega orchestration: local.

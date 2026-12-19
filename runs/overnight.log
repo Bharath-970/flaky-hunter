@@ -358,3 +358,6 @@
 {"ts":"2026-12-19T13:42:29.010Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":13,"branch":"flaky-fix/latency-mxugu4hl"}
 {"ts":"2026-12-19T13:42:50.394Z","level":"info","name":"overnight","msg":"gate poll","pr":13,"status":"OK"}
 {"ts":"2026-12-19T13:42:57.362Z","level":"info","name":"overnight","msg":"MERGED","pr":13,"slug":"latency-mxugu4hl","flake":"search answers within the latency budget","sessionId":"sess_b7ea2c26e8b95aed","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-19T13:42:59.932Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-19T13:42:59.932Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
+{"ts":"2026-12-19T13:42:59.940Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":8,"refusals":6}

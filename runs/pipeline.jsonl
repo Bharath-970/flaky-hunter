@@ -324,3 +324,5 @@
 {"ts":"2026-12-19T13:42:23.657Z","event":"verified","slug":"latency-mxugu4hl","verifyOk":true,"reruns":"20/20","target":"tests/latency.test.mjs","siblingFailures":["tests/ids.test.mjs","tests/race.test.mjs"],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 2/2 deliberate breakages","calmSeeds":[1,6,7],"checked":6,"required":["searchItems:throw","searchItems:slow"],"missed":[]}}
 {"ts":"2026-12-19T13:42:49.887Z","event":"sonar_scan","slug":"latency-mxugu4hl","pr":13,"code":0,"timedOut":false}
 {"ts":"2026-12-19T13:42:57.362Z","event":"merged","pr":13,"slug":"latency-mxugu4hl","flake":"search answers within the latency budget","sessionId":"sess_b7ea2c26e8b95aed","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-19T13:42:59.932Z","event":"once_done","flake":"search answers within the latency budget"}
+{"ts":"2026-12-19T13:42:59.933Z","event":"overnight_done","cycles":2,"merged":1,"blocked":0}

@@ -6,3 +6,6 @@
 [2026-12-19T13:42:29.010Z] INFO overnight: running Sonar PR scan + gate {"pr":13,"branch":"flaky-fix/latency-mxugu4hl"}
 [2026-12-19T13:42:50.394Z] INFO overnight: gate poll {"pr":13,"status":"OK"}
 [2026-12-19T13:42:57.362Z] INFO overnight: MERGED {"ts":"2026-12-19T13:42:57.362Z","pr":13,"slug":"latency-mxugu4hl","flake":"search answers within the latency budget","sessionId":"sess_b7ea2c26e8b95aed","gate":"OK","reruns":"20/20"}
+[2026-12-19T13:42:59.932Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+[2026-12-19T13:42:59.932Z] INFO overnight: --once: one flake processed; rehearsal complete, stopping
+[2026-12-19T13:42:59.940Z] INFO overnight: report written {"path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":8,"refusals":6}
