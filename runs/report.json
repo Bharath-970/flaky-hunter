@@ -1,113 +1,42 @@
 {
-  "generatedAt": "2026-12-18T14:05:08.942Z",
+  "generatedAt": "2026-12-19T13:00:46.830Z",
   "window": {
-    "first": "2026-12-18T07:49:32.083964Z",
-    "last": "2026-12-18T14:03:08.903Z",
-    "hours": 6.2
+    "first": "2026-12-19T12:58:39.395Z",
+    "last": "2026-12-19T12:58:52.253Z",
+    "hours": 0
   },
-  "cycles": 185,
-  "flakesHandled": 11,
-  "merges": [
-    {
-      "ts": "2026-12-17T05:05:40.449Z",
-      "pr": 3,
-      "slug": "ids-mxr3hftn",
-      "flake": "generated order ids are unique",
-      "sessionId": "sess_1e8eac3b1f89724d",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-17T05:25:17.268Z",
-      "pr": 4,
-      "slug": "latency-mxr46q8d",
-      "flake": "search answers within the latency budget",
-      "sessionId": "sess_19057e08bbd532b3",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-17T05:38:50.835Z",
-      "pr": 5,
-      "slug": "retry-mxr4nra3",
-      "flake": "remote client uploads on the first attempt",
-      "sessionId": "sess_9d0848c3a422e3be",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-17T06:22:57.964Z",
-      "pr": 6,
-      "slug": "session-mxr5rgq2",
-      "flake": "a new session starts empty",
-      "sessionId": "sess_85eac498167aeafd",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-17T06:31:41.852Z",
-      "pr": 7,
-      "slug": "ids-mxr6k2ey",
-      "flake": "generated order ids are unique",
-      "sessionId": "sess_a2ffdbfd082cfe01",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-17T06:32:57.399Z",
-      "pr": 8,
-      "slug": "latency-mxr6lq0c",
-      "flake": "search answers within the latency budget",
-      "sessionId": "sess_fcbdaa7a75e7ba50",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-17T06:45:29.741Z",
-      "pr": 10,
-      "slug": "timeout-mxr71isv",
-      "flake": "remote search finishes inside the deadline",
-      "sessionId": "sess_4ee0216785847538",
-      "gate": "OK",
-      "reruns": "20/20"
-    }
-  ],
+  "cycles": 2,
+  "cyclesWithFailures": 2,
+  "restarts": 0,
+  "longestGapMinutes": 0.1,
+  "deferred": 0,
+  "retries": 1,
+  "flakesHandled": 1,
+  "merges": [],
   "refusals": [
     {
-      "ts": "2026-12-17T04:15:38.672Z",
-      "slug": "ids-mxr1pffb",
+      "ts": "2026-12-19T12:59:29.445Z",
+      "slug": "ids-mxufb9i6",
       "flake": "generated order ids are unique",
       "stage": "verify",
-      "reason": "verify failed: non-test change: uns/cycles.jsonl,uns/overnight.log,ests/ids.test.mjs",
-      "sessionId": "sess_4fcaf507d9fa3069"
+      "attempt": 1,
+      "reason": "verify failed: unexpected suite failures: tests/latency.test.mjs, tests/race.test.mjs",
+      "sessionId": "sess_bf5e596b252c3d60"
     },
     {
-      "ts": "2026-12-17T04:34:10.507Z",
-      "slug": "ids-mxr2cvrr",
-      "pr": 2,
+      "ts": "2026-12-19T13:00:43.449Z",
+      "slug": "ids-mxufb9i6",
       "flake": "generated order ids are unique",
-      "stage": "gate",
-      "reason": "gate refused: OK",
-      "issues": "No open SonarQube issues.",
-      "sessionId": "sess_9401fc75c4a2a051"
-    },
-    {
-      "ts": "2026-12-17T05:37:17.726Z",
-      "slug": "race-mxr4itq0",
-      "flake": "payment queue keeps submission order",
       "stage": "verify",
-      "reason": "verify failed: reruns not green",
-      "sessionId": "sess_31f32d6dd473d3da"
-    },
-    {
-      "ts": "2026-12-17T06:35:28.244Z",
-      "slug": "race-mxr6ncn7",
-      "flake": "payment queue keeps submission order",
-      "stage": "verify",
-      "reason": "verify failed: non-test change: src/payments.mjs",
-      "sessionId": "sess_87504462f1449652"
+      "attempt": 2,
+      "reason": "verify failed: unexpected suite failures: tests/latency.test.mjs, tests/race.test.mjs, tests/session.test.mjs",
+      "sessionId": "sess_194cd23bf8993b8d"
     }
   ],
-  "ledgerEntries": 12,
+  "earlier": {
+    "merges": 7,
+    "refusals": 4
+  },
+  "ledgerEntries": 2,
   "mainGate": "OK"
 }

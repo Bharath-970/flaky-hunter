@@ -315,3 +315,5 @@
 {"ts":"2026-12-19T12:59:29.445Z","event":"fix_retry","slug":"ids-mxufb9i6","flake":"generated order ids are unique","reason":"verify failed: unexpected suite failures: tests/latency.test.mjs, tests/race.test.mjs"}
 {"ts":"2026-12-19T12:59:31.228Z","event":"request_prepared","slug":"ids-mxufb9i6-a2","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/ids-mxufb9i6-a2-request.md"}
 {"ts":"2026-12-19T13:00:43.440Z","event":"verified","slug":"ids-mxufb9i6","verifyOk":false,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":["tests/retry.test.mjs","tests/timeout.test.mjs"],"unexpectedFailures":["tests/latency.test.mjs","tests/race.test.mjs","tests/session.test.mjs"],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":null}
+{"ts":"2026-12-19T13:00:46.815Z","event":"once_done","flake":"generated order ids are unique"}
+{"ts":"2026-12-19T13:00:46.816Z","event":"overnight_done","cycles":2,"merged":0,"blocked":1}
