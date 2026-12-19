@@ -5,7 +5,7 @@ and merges only when the [SonarQube](https://www.sonarsource.com/products/sonarq
 
 Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
 
-> Six flaky tests. One night. Nobody watching. Every merge earned.
+> Reruns your suite, finds the tests that lie, and logs a reason for every merge and refusal.
 
 ## What it does
 
@@ -13,14 +13,17 @@ Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
    pass *and* fail. Only tests with both a pass and a fail across a window are flakes.
 2. **Diagnoser** — an Omega agent classifies each flake (ordering, timing, randomness, shared state,
    external dependency) from the failing and passing executions.
-3. **Fixer** — hands the diagnosis to a **headless Tirion** session that edits the repo. Every code change
+3. **Fixer** — hands the diagnosis to a **headless Tirion** session that edits the repo. Every flake fix
    is authored by Tirion and recorded as a machine-readable `--format jsonl` stream plus an exported,
    redacted session bundle. A repo skill (`tirion/skill`) encodes the fix rules.
 4. **Gatekeeper** — pushes the branch, opens a PR, runs the SonarQube Cloud scanner on the PR, polls the
    quality gate, and reads Sonar issues through the API. It independently re-runs the target test 20× and
-   the full suite, and checks the diff touches only tests. **Merge only on a passing gate.**
-5. **Reporter** — writes the morning report from evidence only: flakes, fixes, gate responses, costs,
-   crash/resume events, and a replayable log.
+   the full suite, and checks the diff touches only that test file. It then breaks `src/` on purpose and
+   requires the fixed test to catch everything the original caught (`agents/lib/mutation.mjs`).
+   **Merge only on a passing gate.** A rejected fix is undone and kept in `runs/rejected/`, and Tirion gets
+   one more try with the reason. If the model's usage limit is hit, fixing pauses and the flake stays open.
+5. **Reporter** — generates a morning report from the logs of that run only: flakes, fixes and refusals.
+   The current `runs/REPORT.md` was written by hand from the same evidence.
 
 All orchestration is an **Omega** agent workflow (`AgentWorkflowRunner`) with a durable tool journal and
 atomic checkpoints, so a `kill -9` mid-run resumes where it stopped without repeating finished work.
@@ -60,9 +63,12 @@ runs/           timestamped evidence: cycles, Tirion streams, gates, ledger, rec
 
 ### Results so far
 
-- Autonomous deflake PRs merged to `main` (each: Tirion fix → 20× rerun → Sonar gate OK → squash merge):
-  `ids`, `latency`, `race`, `retry`, `session`, `timeout`.
-- Fail-closed refusals recorded in `runs/refusals.jsonl` (e.g. a weak fix the 20× rerun caught).
+- **Fix sessions (Dec 17):** 8 deflake PRs merged (#3 to #10), each with a Tirion fix, a 20/20 rerun and
+  a green Sonar gate. They cover all six planted flakes; #7, #8 and #9 were redundant re-fixes.
+- **6.2h unattended run (Dec 18):** 185 cycles, all green. It found no flakes and made no fixes, because
+  the fixes were already merged.
+- **Refusals:** 4, in `runs/refusals.jsonl`. One was a real policy block (Tirion edited `src/`); three came
+  from bugs in our own pipeline.
 - `main` quality gate: **OK** (`runs/gate-main.json`).
 
 ## Pull the plug
@@ -81,13 +87,22 @@ node agents/overnight.mjs --once     # resumes; finished work is not repeated
 
 ```sh
 npm install
-npx vitest run                 # passes sometimes and fails sometimes — by design
+npx vitest run                 # green on main; the original flakes are in commit 8262271
 export SONAR_TOKEN=... GOOGLE_API_KEY=...   # + gh auth + Tirion auth
 node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overnight)
 ```
 
 ## Limits
 
+- **Four of the six merged fixes are weak.** `ids`, `race`, `latency` and `timeout` no longer catch
+  breakages their original tests caught. They were merged before the gatekeeper had its bug check, which
+  now rejects all four. Details in `runs/REPORT.md`.
+- **One refused edit reached `main`:** a rejected `race` change leaked into PR #5. The leak is fixed.
+- `latency` still depends on wall-clock time and can fail on a heavily loaded machine.
 - SonarQube Cloud **free plan**: automatic analysis off; analysis is scanner-driven; Sonar way gate.
 - The sample service is intentionally small; the flaky tests are planted and calibrated.
 - Tirion runs on the free Google tier, so the loop backs off and retries through rate limits.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
