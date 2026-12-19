@@ -5,3 +5,4 @@
 {"ts":"2026-12-17T06:31:41.852Z","pr":7,"slug":"ids-mxr6k2ey","flake":"generated order ids are unique","sessionId":"sess_a2ffdbfd082cfe01","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-17T06:32:57.399Z","pr":8,"slug":"latency-mxr6lq0c","flake":"search answers within the latency budget","sessionId":"sess_fcbdaa7a75e7ba50","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-17T06:45:29.741Z","pr":10,"slug":"timeout-mxr71isv","flake":"remote search finishes inside the deadline","sessionId":"sess_4ee0216785847538","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-19T13:42:57.362Z","pr":13,"slug":"latency-mxugu4hl","flake":"search answers within the latency budget","sessionId":"sess_b7ea2c26e8b95aed","gate":"OK","reruns":"20/20"}

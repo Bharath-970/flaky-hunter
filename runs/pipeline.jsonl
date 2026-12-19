@@ -317,3 +317,10 @@
 {"ts":"2026-12-19T13:00:43.440Z","event":"verified","slug":"ids-mxufb9i6","verifyOk":false,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":["tests/retry.test.mjs","tests/timeout.test.mjs"],"unexpectedFailures":["tests/latency.test.mjs","tests/race.test.mjs","tests/session.test.mjs"],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":null}
 {"ts":"2026-12-19T13:00:46.815Z","event":"once_done","flake":"generated order ids are unique"}
 {"ts":"2026-12-19T13:00:46.816Z","event":"overnight_done","cycles":2,"merged":0,"blocked":1}
+{"ts":"2026-12-19T13:41:18.021Z","event":"overnight_start","hours":6.25,"maxFlakes":6,"intervalMs":5000}
+{"ts":"2026-12-19T13:41:23.012Z","event":"cycle","cycle":1,"pass":76,"fail":3,"flaky":0,"broken":0}
+{"ts":"2026-12-19T13:41:31.833Z","event":"cycle","cycle":2,"pass":77,"fail":2,"flaky":3,"broken":0}
+{"ts":"2026-12-19T13:41:34.273Z","event":"request_prepared","slug":"latency-mxugu4hl","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/latency-mxugu4hl-request.md"}
+{"ts":"2026-12-19T13:42:23.657Z","event":"verified","slug":"latency-mxugu4hl","verifyOk":true,"reruns":"20/20","target":"tests/latency.test.mjs","siblingFailures":["tests/ids.test.mjs","tests/race.test.mjs"],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 2/2 deliberate breakages","calmSeeds":[1,6,7],"checked":6,"required":["searchItems:throw","searchItems:slow"],"missed":[]}}
+{"ts":"2026-12-19T13:42:49.887Z","event":"sonar_scan","slug":"latency-mxugu4hl","pr":13,"code":0,"timedOut":false}
+{"ts":"2026-12-19T13:42:57.362Z","event":"merged","pr":13,"slug":"latency-mxugu4hl","flake":"search answers within the latency budget","sessionId":"sess_b7ea2c26e8b95aed","gate":"OK","reruns":"20/20"}

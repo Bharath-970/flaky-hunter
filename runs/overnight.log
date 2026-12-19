@@ -350,3 +350,11 @@
 {"ts":"2026-12-19T13:00:46.815Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
 {"ts":"2026-12-19T13:00:46.831Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":7,"refusals":6}
 {"ts":"2026-12-19T13:00:46.831Z","level":"info","name":"overnight","msg":"overnight window complete"}
+{"ts":"2026-12-19T13:41:18.021Z","level":"info","name":"overnight","msg":"overnight start","hours":6.25,"maxFlakes":6,"intervalMs":5000,"startedAt":"2026-12-19T13:41:18.020Z"}
+{"ts":"2026-12-19T13:41:23.012Z","level":"info","name":"overnight","msg":"cycle","cycle":1,"pass":76,"fail":3,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-19T13:41:31.833Z","level":"info","name":"overnight","msg":"cycle","cycle":2,"pass":77,"fail":2,"flaky":3,"broken":0,"next":"search answers within the latency budget"}
+{"ts":"2026-12-19T13:41:31.833Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"latency-mxugu4hl","branch":"flaky-fix/latency-mxugu4hl","flake":"search answers within the latency budget"}
+{"ts":"2026-12-19T13:42:23.659Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"latency-mxugu4hl","sessionId":"sess_b7ea2c26e8b95aed"}
+{"ts":"2026-12-19T13:42:29.010Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":13,"branch":"flaky-fix/latency-mxugu4hl"}
+{"ts":"2026-12-19T13:42:50.394Z","level":"info","name":"overnight","msg":"gate poll","pr":13,"status":"OK"}
+{"ts":"2026-12-19T13:42:57.362Z","level":"info","name":"overnight","msg":"MERGED","pr":13,"slug":"latency-mxugu4hl","flake":"search answers within the latency budget","sessionId":"sess_b7ea2c26e8b95aed","gate":"OK","reruns":"20/20"}

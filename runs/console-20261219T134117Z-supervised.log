@@ -1,0 +1,8 @@
+[2026-12-19T13:41:18.021Z] INFO overnight: overnight start {"hours":6.25,"maxFlakes":6,"intervalMs":5000,"startedAt":"2026-12-19T13:41:18.020Z"}
+[2026-12-19T13:41:23.012Z] INFO overnight: cycle {"cycle":1,"pass":76,"fail":3,"flaky":0,"broken":0,"next":null}
+[2026-12-19T13:41:31.833Z] INFO overnight: cycle {"cycle":2,"pass":77,"fail":2,"flaky":3,"broken":0,"next":"search answers within the latency budget"}
+[2026-12-19T13:41:31.833Z] INFO overnight: setting up fix branch {"slug":"latency-mxugu4hl","branch":"flaky-fix/latency-mxugu4hl","flake":"search answers within the latency budget"}
+[2026-12-19T13:42:23.659Z] INFO overnight: verify green; committing fix and opening PR {"slug":"latency-mxugu4hl","sessionId":"sess_b7ea2c26e8b95aed"}
+[2026-12-19T13:42:29.010Z] INFO overnight: running Sonar PR scan + gate {"pr":13,"branch":"flaky-fix/latency-mxugu4hl"}
+[2026-12-19T13:42:50.394Z] INFO overnight: gate poll {"pr":13,"status":"OK"}
+[2026-12-19T13:42:57.362Z] INFO overnight: MERGED {"ts":"2026-12-19T13:42:57.362Z","pr":13,"slug":"latency-mxugu4hl","flake":"search answers within the latency budget","sessionId":"sess_b7ea2c26e8b95aed","gate":"OK","reruns":"20/20"}
