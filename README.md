@@ -23,7 +23,7 @@ Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
    **Merge only on a passing gate.** A rejected fix is undone and kept in `runs/rejected/`, and Tirion gets
    one more try with the reason. If the model's usage limit is hit, fixing pauses and the flake stays open.
 5. **Reporter** — generates a morning report from the logs of that run only: flakes, fixes and refusals.
-   The current `runs/REPORT.md` was written by hand from the same evidence.
+   `runs/REPORT-2026-12-18.md` was written by hand from the same evidence.
 
 All orchestration is an **Omega** agent workflow (`AgentWorkflowRunner`) with a durable tool journal and
 atomic checkpoints, so a `kill -9` mid-run resumes where it stopped without repeating finished work.
@@ -87,7 +87,7 @@ node agents/overnight.mjs --once     # resumes; finished work is not repeated
 
 ```sh
 npm install
-npx vitest run                 # green on main; the original flakes are in commit 8262271
+npx vitest run                 # fails at random until the crew has fixed the planted flakes
 export SONAR_TOKEN=... GOOGLE_API_KEY=...   # + gh auth + Tirion auth
 node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overnight)
 ```
@@ -96,7 +96,8 @@ node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overn
 
 - **Four of the six merged fixes are weak.** `ids`, `race`, `latency` and `timeout` no longer catch
   breakages their original tests caught. They were merged before the gatekeeper had its bug check, which
-  now rejects all four. Details in `runs/REPORT.md`.
+  now rejects all four. Details in `runs/REPORT-2026-12-18.md`. On Dec 19 all six original flaky tests were
+  restored so the crew can fix them again under the stricter checks.
 - **One refused edit reached `main`:** a rejected `race` change leaked into PR #5. The leak is fixed.
 - `latency` still depends on wall-clock time and can fail on a heavily loaded machine.
 - SonarQube Cloud **free plan**: automatic analysis off; analysis is scanner-driven; Sonar way gate.
