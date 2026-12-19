@@ -2,6 +2,7 @@
   "name": "flaky-hunter",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Overnight agent crew that hunts flaky tests, hands every fix to Tirion, and merges only when the SonarQube quality gate says OK",
   "scripts": {
