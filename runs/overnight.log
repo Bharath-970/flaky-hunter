@@ -441,3 +441,142 @@
 {"ts":"2026-12-20T07:35:38.566Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":19,"branch":"flaky-fix/latency-mxvj3u0b"}
 {"ts":"2026-12-20T07:36:06.422Z","level":"info","name":"overnight","msg":"gate poll","pr":19,"status":"OK"}
 {"ts":"2026-12-20T07:36:13.393Z","level":"info","name":"overnight","msg":"MERGED","pr":19,"slug":"latency-mxvj3u0b","flake":"search answers within the latency budget","sessionId":"sess_b729c8b75e7aaf79","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-20T07:36:17.415Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 42 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree"}
+{"ts":"2026-12-20T07:36:26.290Z","level":"info","name":"overnight","msg":"cycle","cycle":43,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:38:30.749Z","level":"info","name":"overnight","msg":"cycle","cycle":44,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:40:35.247Z","level":"info","name":"overnight","msg":"cycle","cycle":45,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:42:39.143Z","level":"info","name":"overnight","msg":"cycle","cycle":46,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:44:43.024Z","level":"info","name":"overnight","msg":"cycle","cycle":47,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:46:47.219Z","level":"info","name":"overnight","msg":"cycle","cycle":48,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:48:51.383Z","level":"info","name":"overnight","msg":"cycle","cycle":49,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:50:55.506Z","level":"info","name":"overnight","msg":"cycle","cycle":50,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:53:16.919Z","level":"info","name":"overnight","msg":"cycle","cycle":51,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:55:30.144Z","level":"info","name":"overnight","msg":"cycle","cycle":52,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T07:57:41.637Z","level":"info","name":"overnight","msg":"cycle","cycle":53,"pass":79,"fail":0,"flaky":2,"broken":0,"next":"mutation checkStillCatchesBugs runs real checks against fixture repo"}
+{"ts":"2026-12-20T08:01:03.197Z","level":"info","name":"overnight","msg":"cycle","cycle":54,"pass":76,"fail":3,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:03:07.495Z","level":"info","name":"overnight","msg":"cycle","cycle":55,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:05:11.451Z","level":"info","name":"overnight","msg":"cycle","cycle":56,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:07:14.973Z","level":"info","name":"overnight","msg":"cycle","cycle":57,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:09:18.410Z","level":"info","name":"overnight","msg":"cycle","cycle":58,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:11:21.924Z","level":"info","name":"overnight","msg":"cycle","cycle":59,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:13:25.732Z","level":"info","name":"overnight","msg":"cycle","cycle":60,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:15:33.222Z","level":"info","name":"overnight","msg":"cycle","cycle":61,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:17:55.211Z","level":"info","name":"overnight","msg":"cycle","cycle":62,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:20:18.736Z","level":"info","name":"overnight","msg":"cycle","cycle":63,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:22:23.182Z","level":"info","name":"overnight","msg":"cycle","cycle":64,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:24:27.452Z","level":"info","name":"overnight","msg":"cycle","cycle":65,"pass":79,"fail":0,"flaky":3,"broken":0,"next":"attempts sets edits aside in the given repo and loses nothing"}
+{"ts":"2026-12-20T08:26:31.742Z","level":"info","name":"overnight","msg":"cycle","cycle":66,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:28:35.858Z","level":"info","name":"overnight","msg":"cycle","cycle":67,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:30:39.280Z","level":"info","name":"overnight","msg":"cycle","cycle":68,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:32:42.724Z","level":"info","name":"overnight","msg":"cycle","cycle":69,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:34:46.185Z","level":"info","name":"overnight","msg":"cycle","cycle":70,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:36:49.684Z","level":"info","name":"overnight","msg":"cycle","cycle":71,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:38:53.134Z","level":"info","name":"overnight","msg":"cycle","cycle":72,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:40:56.572Z","level":"info","name":"overnight","msg":"cycle","cycle":73,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:43:00.135Z","level":"info","name":"overnight","msg":"cycle","cycle":74,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:45:03.617Z","level":"info","name":"overnight","msg":"cycle","cycle":75,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:47:07.068Z","level":"info","name":"overnight","msg":"cycle","cycle":76,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:49:10.463Z","level":"info","name":"overnight","msg":"cycle","cycle":77,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:51:14.274Z","level":"info","name":"overnight","msg":"cycle","cycle":78,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:53:18.128Z","level":"info","name":"overnight","msg":"cycle","cycle":79,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:55:21.521Z","level":"info","name":"overnight","msg":"cycle","cycle":80,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:57:24.947Z","level":"info","name":"overnight","msg":"cycle","cycle":81,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T08:59:28.387Z","level":"info","name":"overnight","msg":"cycle","cycle":82,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:01:31.840Z","level":"info","name":"overnight","msg":"cycle","cycle":83,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:03:35.275Z","level":"info","name":"overnight","msg":"cycle","cycle":84,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:05:38.797Z","level":"info","name":"overnight","msg":"cycle","cycle":85,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:07:42.320Z","level":"info","name":"overnight","msg":"cycle","cycle":86,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:09:45.816Z","level":"info","name":"overnight","msg":"cycle","cycle":87,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:11:49.831Z","level":"info","name":"overnight","msg":"cycle","cycle":88,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:13:53.252Z","level":"info","name":"overnight","msg":"cycle","cycle":89,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:15:56.686Z","level":"info","name":"overnight","msg":"cycle","cycle":90,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:18:00.120Z","level":"info","name":"overnight","msg":"cycle","cycle":91,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:20:03.613Z","level":"info","name":"overnight","msg":"cycle","cycle":92,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:22:07.118Z","level":"info","name":"overnight","msg":"cycle","cycle":93,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:24:10.501Z","level":"info","name":"overnight","msg":"cycle","cycle":94,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:26:13.940Z","level":"info","name":"overnight","msg":"cycle","cycle":95,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:28:17.360Z","level":"info","name":"overnight","msg":"cycle","cycle":96,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:30:20.800Z","level":"info","name":"overnight","msg":"cycle","cycle":97,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:32:24.191Z","level":"info","name":"overnight","msg":"cycle","cycle":98,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:34:27.572Z","level":"info","name":"overnight","msg":"cycle","cycle":99,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:36:30.975Z","level":"info","name":"overnight","msg":"cycle","cycle":100,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:38:34.414Z","level":"info","name":"overnight","msg":"cycle","cycle":101,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:40:37.860Z","level":"info","name":"overnight","msg":"cycle","cycle":102,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:42:41.304Z","level":"info","name":"overnight","msg":"cycle","cycle":103,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:44:44.724Z","level":"info","name":"overnight","msg":"cycle","cycle":104,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:46:48.108Z","level":"info","name":"overnight","msg":"cycle","cycle":105,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:48:51.616Z","level":"info","name":"overnight","msg":"cycle","cycle":106,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:50:55.099Z","level":"info","name":"overnight","msg":"cycle","cycle":107,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:52:58.563Z","level":"info","name":"overnight","msg":"cycle","cycle":108,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:55:01.973Z","level":"info","name":"overnight","msg":"cycle","cycle":109,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:57:05.377Z","level":"info","name":"overnight","msg":"cycle","cycle":110,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T09:59:09.304Z","level":"info","name":"overnight","msg":"cycle","cycle":111,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:01:12.679Z","level":"info","name":"overnight","msg":"cycle","cycle":112,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:03:16.049Z","level":"info","name":"overnight","msg":"cycle","cycle":113,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:05:19.463Z","level":"info","name":"overnight","msg":"cycle","cycle":114,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:07:22.823Z","level":"info","name":"overnight","msg":"cycle","cycle":115,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:09:26.182Z","level":"info","name":"overnight","msg":"cycle","cycle":116,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:11:29.616Z","level":"info","name":"overnight","msg":"cycle","cycle":117,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:13:33.024Z","level":"info","name":"overnight","msg":"cycle","cycle":118,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:15:36.448Z","level":"info","name":"overnight","msg":"cycle","cycle":119,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:17:39.858Z","level":"info","name":"overnight","msg":"cycle","cycle":120,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:19:43.313Z","level":"info","name":"overnight","msg":"cycle","cycle":121,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:21:46.741Z","level":"info","name":"overnight","msg":"cycle","cycle":122,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:23:50.140Z","level":"info","name":"overnight","msg":"cycle","cycle":123,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:25:53.773Z","level":"info","name":"overnight","msg":"cycle","cycle":124,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:27:57.672Z","level":"info","name":"overnight","msg":"cycle","cycle":125,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:30:01.296Z","level":"info","name":"overnight","msg":"cycle","cycle":126,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:32:05.064Z","level":"info","name":"overnight","msg":"cycle","cycle":127,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:34:08.611Z","level":"info","name":"overnight","msg":"cycle","cycle":128,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:36:12.439Z","level":"info","name":"overnight","msg":"cycle","cycle":129,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:38:16.321Z","level":"info","name":"overnight","msg":"cycle","cycle":130,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:40:20.056Z","level":"info","name":"overnight","msg":"cycle","cycle":131,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:42:24.100Z","level":"info","name":"overnight","msg":"cycle","cycle":132,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:44:27.874Z","level":"info","name":"overnight","msg":"cycle","cycle":133,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:46:31.559Z","level":"info","name":"overnight","msg":"cycle","cycle":134,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:48:35.466Z","level":"info","name":"overnight","msg":"cycle","cycle":135,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:50:39.043Z","level":"info","name":"overnight","msg":"cycle","cycle":136,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:52:42.497Z","level":"info","name":"overnight","msg":"cycle","cycle":137,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:54:46.651Z","level":"info","name":"overnight","msg":"cycle","cycle":138,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:56:50.320Z","level":"info","name":"overnight","msg":"cycle","cycle":139,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T10:58:57.523Z","level":"info","name":"overnight","msg":"cycle","cycle":140,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:01:02.552Z","level":"info","name":"overnight","msg":"cycle","cycle":141,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:03:07.531Z","level":"info","name":"overnight","msg":"cycle","cycle":142,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:05:11.748Z","level":"info","name":"overnight","msg":"cycle","cycle":143,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:07:16.251Z","level":"info","name":"overnight","msg":"cycle","cycle":144,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:09:20.297Z","level":"info","name":"overnight","msg":"cycle","cycle":145,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:11:24.142Z","level":"info","name":"overnight","msg":"cycle","cycle":146,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:13:30.704Z","level":"info","name":"overnight","msg":"cycle","cycle":147,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:15:40.057Z","level":"info","name":"overnight","msg":"cycle","cycle":148,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:17:52.515Z","level":"info","name":"overnight","msg":"cycle","cycle":149,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:20:04.391Z","level":"info","name":"overnight","msg":"cycle","cycle":150,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:22:14.958Z","level":"info","name":"overnight","msg":"cycle","cycle":151,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:24:19.421Z","level":"info","name":"overnight","msg":"cycle","cycle":152,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:26:23.956Z","level":"info","name":"overnight","msg":"cycle","cycle":153,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:28:28.056Z","level":"info","name":"overnight","msg":"cycle","cycle":154,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:30:32.618Z","level":"info","name":"overnight","msg":"cycle","cycle":155,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:32:36.907Z","level":"info","name":"overnight","msg":"cycle","cycle":156,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:34:44.083Z","level":"info","name":"overnight","msg":"cycle","cycle":157,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:36:58.301Z","level":"info","name":"overnight","msg":"cycle","cycle":158,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:39:10.826Z","level":"info","name":"overnight","msg":"cycle","cycle":159,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:41:17.547Z","level":"info","name":"overnight","msg":"cycle","cycle":160,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:43:22.015Z","level":"info","name":"overnight","msg":"cycle","cycle":161,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:45:26.561Z","level":"info","name":"overnight","msg":"cycle","cycle":162,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:47:30.250Z","level":"info","name":"overnight","msg":"cycle","cycle":163,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:49:33.696Z","level":"info","name":"overnight","msg":"cycle","cycle":164,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:51:37.711Z","level":"info","name":"overnight","msg":"cycle","cycle":165,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:53:41.730Z","level":"info","name":"overnight","msg":"cycle","cycle":166,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:55:45.612Z","level":"info","name":"overnight","msg":"cycle","cycle":167,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:57:49.699Z","level":"info","name":"overnight","msg":"cycle","cycle":168,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T11:59:54.378Z","level":"info","name":"overnight","msg":"cycle","cycle":169,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:01:59.022Z","level":"info","name":"overnight","msg":"cycle","cycle":170,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:04:03.390Z","level":"info","name":"overnight","msg":"cycle","cycle":171,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:06:07.377Z","level":"info","name":"overnight","msg":"cycle","cycle":172,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:08:11.256Z","level":"info","name":"overnight","msg":"cycle","cycle":173,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:10:14.966Z","level":"info","name":"overnight","msg":"cycle","cycle":174,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:12:18.406Z","level":"info","name":"overnight","msg":"cycle","cycle":175,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:14:21.832Z","level":"info","name":"overnight","msg":"cycle","cycle":176,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:16:25.649Z","level":"info","name":"overnight","msg":"cycle","cycle":177,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:18:29.150Z","level":"info","name":"overnight","msg":"cycle","cycle":178,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:20:32.619Z","level":"info","name":"overnight","msg":"cycle","cycle":179,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T12:22:32.671Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":14,"refusals":7}
