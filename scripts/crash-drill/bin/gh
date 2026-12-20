@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+import fs from 'node:fs';import { execFileSync as x } from 'node:child_process';
+// Fake GitHub CLI: PRs live in prs.json, merges happen in a local bare remote.
+const a=process.argv.slice(2),db=process.env.SC+'/prs.json';
+const load=()=>fs.existsSync(db)?JSON.parse(fs.readFileSync(db)):[];const save=p=>fs.writeFileSync(db,JSON.stringify(p));const opt=k=>a[a.indexOf(k)+1];const prs=load();
+const git=(...g)=>x('git',g,{encoding:'utf8',stdio:['ignore','pipe','pipe']});const cmd=a[0]+' '+a[1];
+if(cmd==='pr create'){const h=opt('--head');if(prs.some(p=>p.head===h&&p.state==='OPEN')){console.error('a pull request for branch already exists');process.exit(1);}
+ const n=101+prs.length;prs.push({number:n,state:'OPEN',head:h,title:opt('--title')});save(prs);console.log(`https://github.com/fake/repo/pull/${n}`);}
+else if(cmd==='pr view'){const n=+String(a[2]).split('/').pop();console.log(a.includes('-q')?n:JSON.stringify(prs.find(p=>p.number===n)));}
+else if(cmd==='pr list'){const o=prs.filter(p=>p.head===opt('--head')).map(({number,state})=>({number,state}));console.log(JSON.stringify(o));}
+else if(cmd==='pr merge'){const p=prs.find(q=>q.number===+a[2]);if(!p||p.state!=='OPEN'){console.error('not open');process.exit(1);}
+ git('stash','-u');git('checkout','main');git('pull','origin','main');git('merge','--squash','origin/'+p.head);git('commit','-m',`${p.title} (#${p.number})`);git('push','origin','main');git('push','origin','--delete',p.head);git('branch','-D',p.head);try{git('stash','pop');}catch{}
+ p.state='MERGED';save(prs);}
+else{console.error('gh blocked: '+a.join(' '));process.exit(1);}
