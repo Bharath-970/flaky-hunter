@@ -370,3 +370,10 @@
 {"ts":"2026-12-20T06:09:11.249Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":14,"branch":"flaky-fix/ids-mxvg31dv"}
 {"ts":"2026-12-20T06:09:36.303Z","level":"info","name":"overnight","msg":"gate poll","pr":14,"status":"OK"}
 {"ts":"2026-12-20T06:09:43.117Z","level":"info","name":"overnight","msg":"MERGED","pr":14,"slug":"ids-mxvg31dv","flake":"generated order ids are unique","sessionId":"sess_96dd9909ad56f57e","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-20T06:09:46.077Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-20T06:09:49.831Z","level":"info","name":"overnight","msg":"cycle","cycle":3,"pass":75,"fail":4,"flaky":3,"broken":2,"next":"remote client uploads on the first attempt"}
+{"ts":"2026-12-20T06:09:49.832Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"retry-mxvg5348","branch":"flaky-fix/retry-mxvg5348","flake":"remote client uploads on the first attempt"}
+{"ts":"2026-12-20T06:11:01.917Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"retry-mxvg5348","sessionId":"sess_6e9c5835c5f8905d"}
+{"ts":"2026-12-20T06:11:07.312Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":15,"branch":"flaky-fix/retry-mxvg5348"}
+{"ts":"2026-12-20T06:11:28.495Z","level":"info","name":"overnight","msg":"gate poll","pr":15,"status":"OK"}
+{"ts":"2026-12-20T06:11:35.818Z","level":"info","name":"overnight","msg":"MERGED","pr":15,"slug":"retry-mxvg5348","flake":"remote client uploads on the first attempt","sessionId":"sess_6e9c5835c5f8905d","gate":"OK","reruns":"20/20"}

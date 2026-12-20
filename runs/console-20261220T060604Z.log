@@ -6,3 +6,10 @@
 [2026-12-20T06:09:11.249Z] INFO overnight: running Sonar PR scan + gate {"pr":14,"branch":"flaky-fix/ids-mxvg31dv"}
 [2026-12-20T06:09:36.303Z] INFO overnight: gate poll {"pr":14,"status":"OK"}
 [2026-12-20T06:09:43.117Z] INFO overnight: MERGED {"ts":"2026-12-20T06:09:43.117Z","pr":14,"slug":"ids-mxvg31dv","flake":"generated order ids are unique","sessionId":"sess_96dd9909ad56f57e","gate":"OK","reruns":"20/20"}
+[2026-12-20T06:09:46.077Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+[2026-12-20T06:09:49.831Z] INFO overnight: cycle {"cycle":3,"pass":75,"fail":4,"flaky":3,"broken":2,"next":"remote client uploads on the first attempt"}
+[2026-12-20T06:09:49.832Z] INFO overnight: setting up fix branch {"slug":"retry-mxvg5348","branch":"flaky-fix/retry-mxvg5348","flake":"remote client uploads on the first attempt"}
+[2026-12-20T06:11:01.917Z] INFO overnight: verify green; committing fix and opening PR {"slug":"retry-mxvg5348","sessionId":"sess_6e9c5835c5f8905d"}
+[2026-12-20T06:11:07.312Z] INFO overnight: running Sonar PR scan + gate {"pr":15,"branch":"flaky-fix/retry-mxvg5348"}
+[2026-12-20T06:11:28.495Z] INFO overnight: gate poll {"pr":15,"status":"OK"}
+[2026-12-20T06:11:35.818Z] INFO overnight: MERGED {"ts":"2026-12-20T06:11:35.818Z","pr":15,"slug":"retry-mxvg5348","flake":"remote client uploads on the first attempt","sessionId":"sess_6e9c5835c5f8905d","gate":"OK","reruns":"20/20"}
