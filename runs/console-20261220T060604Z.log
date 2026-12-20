@@ -216,3 +216,4 @@
 [2026-12-20T12:18:29.150Z] INFO overnight: cycle {"cycle":178,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
 [2026-12-20T12:20:32.619Z] INFO overnight: cycle {"cycle":179,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
 [2026-12-20T12:22:32.671Z] INFO overnight: report written {"path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":14,"refusals":7}
+[2026-12-20T12:22:35.746Z] INFO overnight: overnight window complete

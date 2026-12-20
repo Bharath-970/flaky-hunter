@@ -580,3 +580,4 @@
 {"ts":"2026-12-20T12:18:29.150Z","level":"info","name":"overnight","msg":"cycle","cycle":178,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
 {"ts":"2026-12-20T12:20:32.619Z","level":"info","name":"overnight","msg":"cycle","cycle":179,"pass":79,"fail":0,"flaky":0,"broken":0,"next":null}
 {"ts":"2026-12-20T12:22:32.671Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":14,"refusals":7}
+{"ts":"2026-12-20T12:22:35.746Z","level":"info","name":"overnight","msg":"overnight window complete"}
