@@ -27,6 +27,37 @@ export const pushBranch = (branch, dir) => git(['push', '-u', 'origin', branch],
 export const checkoutMain = (dir) => git(['checkout', 'main'], { cwd: dir });
 export const pullMain = (dir) => git(['pull', 'origin', 'main'], { cwd: dir });
 
+export async function commitStaged(message, dir) {
+  const staged = await git(['diff', '--cached', '--name-only'], { cwd: dir });
+  if (!staged) {
+    return false;
+  }
+  await commitMessage(message, dir);
+  return true;
+}
+
+export async function findPr(head, dir) {
+  const stdout = await gh(['pr', 'list', '--head', head, '--state', 'all', '--limit', '1', '--json', 'number,state'], { cwd: dir });
+  if (!stdout || stdout === '[]') {
+    return null;
+  }
+  try {
+    const list = JSON.parse(stdout);
+    if (Array.isArray(list) && list.length > 0) {
+      return { number: list[0].number, state: list[0].state };
+    }
+  } catch {}
+  return null;
+}
+
+export async function ensureOnBranch(name, dir) {
+  const cur = await currentBranch(dir);
+  if (cur === name) {
+    return;
+  }
+  await git(['checkout', name], { cwd: dir });
+}
+
 export async function createPr({ base = 'main', head, title, body, dir } = {}) {
   const url = await gh(
     ['pr', 'create', '--base', base, '--head', head, '--title', title, '--body', body],
