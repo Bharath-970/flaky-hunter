@@ -1,5 +1,24 @@
 # Pull-the-plug (crash resume) test
 
+## Dec 20, on the current code
+
+The flaky `a new session starts empty` test was put back on `main`, then a script ran the real crew
+(`node agents/overnight.mjs --once`) and killed it.
+
+| Time (UTC) | What happened |
+|---|---|
+| 12:26:29 | The crew starts. It finds the flaky test on its second suite run and hands it to Tirion. |
+| 12:28:04 | `SIGKILL` as soon as Tirion's result was saved (`phase=tirion_done`, session `sess_7945158d35cdbafc`). |
+| 12:28:19 | Same command again: `resuming at verify stage; skipping finished steps {step: 4}` |
+| 12:29:08 | `MERGED` PR #21: same Tirion session, 20/20 reruns, Sonar gate OK. |
+
+Logs: `runs/console-20261220T122628Z-crash-1-killed.log` and `runs/console-20261220T122628Z-crash-2-resumed.log`.
+
+`npm run crash-drill` repeats this at 13 different moments with local fakes for Tirion, GitHub, Sonar and the model.
+The code before PR #20 recovered from 4 of the 13; since then it recovers from all 13.
+
+# The first test, Dec 17
+
 Date: 2026-12-17 · Repo: https://github.com/Bharath-970/flaky-hunter
 
 ## What we did
