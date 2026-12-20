@@ -7,3 +7,4 @@
 [2026-12-20T12:29:08.743Z] INFO overnight: MERGED {"ts":"2026-12-20T12:29:08.743Z","pr":21,"slug":"session-mxvtlrk9","flake":"a new session starts empty","sessionId":"sess_7945158d35cdbafc","gate":"OK","reruns":"20/20"}
 [2026-12-20T12:29:12.130Z] INFO overnight: --once: resumed flake handled; stopping
 [2026-12-20T12:29:12.163Z] INFO overnight: report written {"path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":15,"refusals":7}
+[2026-12-20T12:29:14.792Z] INFO overnight: overnight window complete
