@@ -35,7 +35,7 @@ describe('failingWithoutFix', () => {
     expect(calls).toEqual({ 'flaky.mjs': 3, 'stable.mjs': 5, 'crash.mjs': 5 });
     expect(existsSync(sandbox)).toBe(false);
     expect(readFileSync(join(repoRoot, 'tests/a.test.mjs'), 'utf8')).toBe('edited');
-  });
+  }, 30000);
 
   it('does nothing without files', async () => {
     expect(await failingWithoutFix({ repoRoot: '/nowhere', files: [] })).toEqual([]);

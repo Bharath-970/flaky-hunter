@@ -25,7 +25,11 @@ const METHOD_OPERATORS = {
 export function parseSourceImports(testText, file) {
   const testDir = dirname(file);
   const found = [];
-  for (const [, clause, from] of testText.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"](\.[^'"]+)['"]/g)) {
+  const regex = /import\s*\{([^\\}]*)\}\s*from\s*(?:'([^'\n]+)'|"([^"\n]+)")/g;
+  for (const match of testText.matchAll(regex)) {
+    const clause = match[1];
+    const from = match[2] || match[3];
+    if (!from) continue;
     const modulePath = join(testDir, from);
     if (!relative(testDir, modulePath).startsWith('..')) continue;
     const names = clause
