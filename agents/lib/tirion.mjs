@@ -1,4 +1,4 @@
-import { writeFileSync, existsSync } from 'node:fs';
+import { writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { config } from './env.mjs';
 import { runCommand, sleep } from './proc.mjs';
@@ -50,16 +50,16 @@ export function parseRateLimit(text) {
     const [, hStr, mStr, sStr] = match;
     let totalMs = 0;
     if (hStr) {
-      const h = parseFloat(hStr);
-      if (!isNaN(h)) totalMs += h * 3600000;
+      const h = Number.parseFloat(hStr);
+      if (!Number.isNaN(h)) totalMs += h * 3600000;
     }
     if (mStr) {
-      const m = parseFloat(mStr);
-      if (!isNaN(m)) totalMs += m * 60000;
+      const m = Number.parseFloat(mStr);
+      if (!Number.isNaN(m)) totalMs += m * 60000;
     }
     if (sStr) {
-      const s = parseFloat(sStr);
-      if (!isNaN(s)) totalMs += s * 1000;
+      const s = Number.parseFloat(sStr);
+      if (!Number.isNaN(s)) totalMs += s * 1000;
     }
     if (totalMs > 0) {
       lastDurationMs = Math.ceil(totalMs);
@@ -142,7 +142,8 @@ export async function runTirionFix({
   jsonlPath,
   errPath,
   maxResumes = 8,
-  wait = sleep
+  wait = sleep,
+  pidFile
 } = {}) {
   let resumes = 0;
   let lastRes = null;
@@ -154,7 +155,21 @@ export async function runTirionFix({
   while (true) {
     const resumeSessionId = resumes > 0 ? session_id : undefined;
     const args = buildTirionArgs({ requestFile, cwd, resumeSessionId });
-    const res = await runCommand('tirion', args, { cwd, timeoutMs });
+    const onSpawn = pidFile
+      ? (pid) => {
+          try {
+            writeFileSync(pidFile, JSON.stringify({ pid }));
+          } catch {}
+        }
+      : undefined;
+    const res = await runCommand('tirion', args, { cwd, timeoutMs, onSpawn });
+    if (pidFile) {
+      try {
+        if (existsSync(pidFile)) {
+          unlinkSync(pidFile);
+        }
+      } catch {}
+    }
     lastRes = res;
 
     const explicit = [config.sonar.token, config.googleApiKey, ...secrets].filter(Boolean);

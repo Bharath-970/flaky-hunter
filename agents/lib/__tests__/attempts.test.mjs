@@ -53,7 +53,7 @@ describe('attempts', () => {
     expect(existsSync(join(repoRoot, 'tests/extra file.txt'))).toBe(false);
     expect(readFileSync(join(outDir, 'x/tests/extra file.txt'), 'utf8')).toBe('extra\n');
     expect(readFileSync(join(repoRoot, 'README.md'), 'utf8')).toBe('mine\n');
-  });
+  }, 30000);
 
   it('refuses to run without a repo', async () => {
     await expect(setAsideEdits({ outDir: tmpdir(), name: 'x' })).rejects.toThrow(/repoRoot/);

@@ -1,4 +1,5 @@
 import { classifyCycles } from './vitest.mjs';
+import { morningSummary } from './morning.mjs';
 
 export function verifyFailureReason(state) {
   if (!state?.diffPolicy) {
@@ -114,6 +115,21 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
 
   const lines = [];
   lines.push('# Flaky Hunter: morning report');
+  lines.push('');
+  const summaryLines = morningSummary({
+    startedAt,
+    endIso,
+    hours,
+    cycles: inWindowCycles,
+    merges: inWindowMerges,
+    refusals: inWindowRefusals,
+    deferred,
+    stillFlaky,
+    events: inWindowEvents
+  });
+  lines.push(...summaryLines);
+  lines.push('');
+  lines.push('## Details');
   lines.push('');
   lines.push(`Window: ${startedAt} → ${endIso} (${hours}h)`);
   lines.push(`Suite cycles: ${inWindowCycles.length} (${cyclesWithFailures} with failures). Restarts: ${restarts}. Longest gap between cycles: ${longestGapMinutes}min.`);

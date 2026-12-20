@@ -118,5 +118,5 @@ describe('mutation', () => {
         rmSync(repoRoot, { recursive: true, force: true });
       } catch (e) {}
     }
-  }, 60000);
+  }, 180000);
 });

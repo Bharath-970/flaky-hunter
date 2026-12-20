@@ -2,12 +2,15 @@ import { spawn } from 'node:child_process';
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function runCommand(command, args, { cwd, timeoutMs = 180000, env } = {}) {
+export function runCommand(command, args, { cwd, timeoutMs = 180000, env, onSpawn } = {}) {
   return new Promise((resolve) => {
     const child = spawn(command, args, {
       cwd,
       env: env ? { ...process.env, ...env } : process.env
     });
+    if (typeof onSpawn === 'function' && child.pid) {
+      onSpawn(child.pid);
+    }
     let stdout = '';
     let stderr = '';
     let settled = false;

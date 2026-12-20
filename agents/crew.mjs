@@ -103,47 +103,52 @@ ${rejection}Reply with one JSON object: {"files_changed":[],"rationale":"...","r
   }
 });
 
+export const tirionPidFile = join(config.paths.stateDir, 'tirion-pid.tmp');
+
+export async function runTirionStep(stateFile) {
+  const state = readState(stateFile);
+  const slug = attemptName(state.slug, state.attempts);
+  const jsonlPath = join(config.paths.tirionDir, `${slug}-events.jsonl`);
+  const errPath = join(config.paths.tirionDir, `${slug}-events.err`);
+  const result = await runTirionFix({
+    requestFile: state.requestFile,
+    cwd: config.repoRoot,
+    jsonlPath,
+    errPath,
+    secrets: [config.sonar.token, config.googleApiKey],
+    pidFile: tirionPidFile
+  });
+  if (result.sessionId) {
+    const outPath = join(config.paths.tirionDir, `${slug}-session.json`);
+    await exportTirionSession(result.sessionId, { cwd: config.repoRoot, outPath });
+  }
+  state.sessionId = result.sessionId;
+  state.tirionExit = result.exitCode;
+  state.timedOut = result.timedOut;
+  state.answerText = (result.answerText || '').slice(0, 2000);
+  state.tirionRetries = result.retries;
+  state.tirionToolCalls = result.toolCalls;
+  state.phase = result.timedOut ? 'tirion_timeout' : 'tirion_done';
+  state.rateLimit = result.rateLimit || null;
+  if (state.rateLimit) {
+    state.phase = 'rate_limited';
+    state.sessionId = null;
+  }
+  writeState(stateFile, state);
+  return {
+    ok: result.exitCode === 0 && !result.timedOut,
+    sessionId: result.sessionId,
+    exitCode: result.exitCode,
+    timedOut: result.timedOut,
+    retries: result.retries
+  };
+}
+
 const runTirionFixTool = tool({
   name: 'run_tirion_fix',
   description: 'Hand the prepared request to Tirion headlessly and capture the JSONL stream + session.',
   inputSchema: { stateFile: 'string' },
-  execute: async ({ stateFile }) => {
-    const state = readState(stateFile);
-    const slug = attemptName(state.slug, state.attempts);
-    const jsonlPath = join(config.paths.tirionDir, `${slug}-events.jsonl`);
-    const errPath = join(config.paths.tirionDir, `${slug}-events.err`);
-    const result = await runTirionFix({
-      requestFile: state.requestFile,
-      cwd: config.repoRoot,
-      jsonlPath,
-      errPath,
-      secrets: [config.sonar.token, config.googleApiKey]
-    });
-    if (result.sessionId) {
-      const outPath = join(config.paths.tirionDir, `${slug}-session.json`);
-      await exportTirionSession(result.sessionId, { cwd: config.repoRoot, outPath });
-    }
-    state.sessionId = result.sessionId;
-    state.tirionExit = result.exitCode;
-    state.timedOut = result.timedOut;
-    state.answerText = (result.answerText || '').slice(0, 2000);
-    state.tirionRetries = result.retries;
-    state.tirionToolCalls = result.toolCalls;
-    state.phase = result.timedOut ? 'tirion_timeout' : 'tirion_done';
-    state.rateLimit = result.rateLimit || null;
-    if (state.rateLimit) {
-      state.phase = 'rate_limited';
-      state.sessionId = null;
-    }
-    writeState(stateFile, state);
-    return {
-      ok: result.exitCode === 0 && !result.timedOut,
-      sessionId: result.sessionId,
-      exitCode: result.exitCode,
-      timedOut: result.timedOut,
-      retries: result.retries
-    };
-  }
+  execute: async ({ stateFile }) => runTirionStep(stateFile)
 });
 
 export async function runVerify(stateFile) {
@@ -353,11 +358,17 @@ export function checkpointSaver(checkpointFile) {
 
 export async function runOrResumeFix({ crew, stateFile, flatInput, checkpointFile }) {
   const { runner, workflow } = crew;
+  let result;
   if (existsSync(checkpointFile)) {
     const saved = JSON.parse(readFileSync(checkpointFile, 'utf8'));
     const checkpoint = saved.checkpoint;
-    return runner.resume(workflow, { input: checkpoint.state?.input || flatInput }, { checkpoint });
+    result = await runner.resume(workflow, { input: checkpoint.state?.input || flatInput }, { checkpoint });
+  } else {
+    result = await runner.run(workflow, { input: flatInput });
   }
-  return runner.run(workflow, { input: flatInput });
+  if (result.status === 'failed') {
+    throw new Error(result.output?.error || 'workflow failed');
+  }
+  return result;
 }
 

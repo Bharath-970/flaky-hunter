@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+import fs from 'node:fs';import path from 'node:path';
+// Fake Tirion: writes half an edit, waits, then writes the real fix.
+const a=process.argv.slice(2);if(a[0]==='sessions')process.exit(0);
+process.stdout.on('error',()=>{});const SC=process.env.SC,cwd=a[a.indexOf('-C')+1],f=path.join(cwd,'tests/race.test.mjs');
+const log=path.join(SC,'calls.log');const n=(fs.existsSync(log)?fs.readFileSync(log,'utf8'):'').split('\n').filter(x=>x==='tirion').length+1;fs.appendFileSync(log,'tirion\n');
+console.log(JSON.stringify({type:'stream_header',data:{session_id:'sess_fake'+n}}));
+const src=fs.readFileSync(f,'utf8');fs.writeFileSync(f,src+`// PARTIAL ${n}\n`);
+setTimeout(()=>{fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(`// PARTIAL ${n}\n`,'').replace('{ test, expect }','{ test, expect, vi }').replace('  const results','  const spy = vi.spyOn(Math, "random").mockReturnValue(0);\n  const results').replace('  expect(results','  spy.mockRestore();\n  expect(results'));fs.appendFileSync(log,'tirion-finished '+n+'\n');console.log(JSON.stringify({type:'text_delta',data:'done'}));},4000);
