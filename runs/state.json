@@ -4,16 +4,18 @@
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-retry-mxvg5348",
+  "runId": "fix-session-mxvg7hyu",
   "processed": [
     "generated order ids are unique",
-    "remote client uploads on the first attempt"
+    "remote client uploads on the first attempt",
+    "a new session starts empty"
   ],
   "merged": [
     "generated order ids are unique",
-    "remote client uploads on the first attempt"
+    "remote client uploads on the first attempt",
+    "a new session starts empty"
   ],
   "blocked": [],
-  "cycles": 3,
-  "lastCycleAt": "2026-12-20T06:09:49.831Z"
+  "cycles": 4,
+  "lastCycleAt": "2026-12-20T06:11:42.389Z"
 }

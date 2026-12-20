@@ -377,3 +377,10 @@
 {"ts":"2026-12-20T06:11:07.312Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":15,"branch":"flaky-fix/retry-mxvg5348"}
 {"ts":"2026-12-20T06:11:28.495Z","level":"info","name":"overnight","msg":"gate poll","pr":15,"status":"OK"}
 {"ts":"2026-12-20T06:11:35.818Z","level":"info","name":"overnight","msg":"MERGED","pr":15,"slug":"retry-mxvg5348","flake":"remote client uploads on the first attempt","sessionId":"sess_6e9c5835c5f8905d","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-20T06:11:38.735Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 3 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-20T06:11:42.389Z","level":"info","name":"overnight","msg":"cycle","cycle":4,"pass":76,"fail":3,"flaky":3,"broken":2,"next":"a new session starts empty"}
+{"ts":"2026-12-20T06:11:42.390Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"session-mxvg7hyu","branch":"flaky-fix/session-mxvg7hyu","flake":"a new session starts empty"}
+{"ts":"2026-12-20T06:12:29.458Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"session-mxvg7hyu","sessionId":"sess_eb60dfac255a91d7"}
+{"ts":"2026-12-20T06:12:34.673Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":16,"branch":"flaky-fix/session-mxvg7hyu"}
+{"ts":"2026-12-20T06:12:58.785Z","level":"info","name":"overnight","msg":"gate poll","pr":16,"status":"OK"}
+{"ts":"2026-12-20T06:13:07.836Z","level":"info","name":"overnight","msg":"MERGED","pr":16,"slug":"session-mxvg7hyu","flake":"a new session starts empty","sessionId":"sess_eb60dfac255a91d7","gate":"OK","reruns":"20/20"}
