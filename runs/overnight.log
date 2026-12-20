@@ -391,3 +391,25 @@
 {"ts":"2026-12-20T06:15:14.582Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":17,"branch":"flaky-fix/timeout-mxvgacn2"}
 {"ts":"2026-12-20T06:15:47.414Z","level":"info","name":"overnight","msg":"gate poll","pr":17,"status":"OK"}
 {"ts":"2026-12-20T06:15:54.759Z","level":"info","name":"overnight","msg":"MERGED","pr":17,"slug":"timeout-mxvgacn2","flake":"remote search finishes inside the deadline","sessionId":"sess_cbddf3b9bab337fd","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-20T06:15:57.328Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 5 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-20T06:16:01.675Z","level":"info","name":"overnight","msg":"cycle","cycle":6,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+{"ts":"2026-12-20T06:18:07.909Z","level":"info","name":"overnight","msg":"cycle","cycle":7,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+{"ts":"2026-12-20T06:20:11.958Z","level":"info","name":"overnight","msg":"cycle","cycle":8,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+{"ts":"2026-12-20T06:22:15.703Z","level":"info","name":"overnight","msg":"cycle","cycle":9,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+{"ts":"2026-12-20T06:24:19.089Z","level":"info","name":"overnight","msg":"cycle","cycle":10,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+{"ts":"2026-12-20T06:26:22.496Z","level":"info","name":"overnight","msg":"cycle","cycle":11,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+{"ts":"2026-12-20T06:28:25.872Z","level":"info","name":"overnight","msg":"cycle","cycle":12,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+{"ts":"2026-12-20T06:30:29.276Z","level":"info","name":"overnight","msg":"cycle","cycle":13,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+{"ts":"2026-12-20T06:32:37.429Z","level":"info","name":"overnight","msg":"cycle","cycle":14,"pass":78,"fail":1,"flaky":3,"broken":1,"next":null}
+{"ts":"2026-12-20T06:34:41.521Z","level":"info","name":"overnight","msg":"cycle","cycle":15,"pass":78,"fail":1,"flaky":2,"broken":1,"next":null}
+{"ts":"2026-12-20T06:36:49.269Z","level":"info","name":"overnight","msg":"cycle","cycle":16,"pass":78,"fail":1,"flaky":0,"broken":1,"next":null}
+{"ts":"2026-12-20T06:38:53.842Z","level":"info","name":"overnight","msg":"cycle","cycle":17,"pass":78,"fail":1,"flaky":0,"broken":1,"next":null}
+{"ts":"2026-12-20T06:40:57.923Z","level":"info","name":"overnight","msg":"cycle","cycle":18,"pass":78,"fail":1,"flaky":0,"broken":1,"next":null}
+{"ts":"2026-12-20T06:43:01.386Z","level":"info","name":"overnight","msg":"cycle","cycle":19,"pass":78,"fail":1,"flaky":0,"broken":1,"next":null}
+{"ts":"2026-12-20T06:45:04.805Z","level":"info","name":"overnight","msg":"cycle","cycle":20,"pass":79,"fail":0,"flaky":1,"broken":0,"next":"payment queue keeps submission order"}
+{"ts":"2026-12-20T06:45:04.805Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"race-mxvhef1h","branch":"flaky-fix/race-mxvhef1h","flake":"payment queue keeps submission order"}
+{"ts":"2026-12-20T06:46:06.317Z","level":"warn","name":"overnight","msg":"fix rejected; giving Tirion another try","slug":"race-mxvhef1h","attempt":1,"reason":"verify failed: fix no longer catches: processPayments:reverse"}
+{"ts":"2026-12-20T06:47:19.834Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"race-mxvhef1h","sessionId":"sess_bfb1af453498297f"}
+{"ts":"2026-12-20T06:47:25.540Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":18,"branch":"flaky-fix/race-mxvhef1h"}
+{"ts":"2026-12-20T06:47:52.430Z","level":"info","name":"overnight","msg":"gate poll","pr":18,"status":"OK"}
+{"ts":"2026-12-20T06:47:59.154Z","level":"info","name":"overnight","msg":"MERGED","pr":18,"slug":"race-mxvhef1h","flake":"payment queue keeps submission order","sessionId":"sess_bfb1af453498297f","gate":"OK","reruns":"20/20"}

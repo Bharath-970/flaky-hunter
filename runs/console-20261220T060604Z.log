@@ -27,3 +27,25 @@
 [2026-12-20T06:15:14.582Z] INFO overnight: running Sonar PR scan + gate {"pr":17,"branch":"flaky-fix/timeout-mxvgacn2"}
 [2026-12-20T06:15:47.414Z] INFO overnight: gate poll {"pr":17,"status":"OK"}
 [2026-12-20T06:15:54.759Z] INFO overnight: MERGED {"ts":"2026-12-20T06:15:54.759Z","pr":17,"slug":"timeout-mxvgacn2","flake":"remote search finishes inside the deadline","sessionId":"sess_cbddf3b9bab337fd","gate":"OK","reruns":"20/20"}
+[2026-12-20T06:15:57.328Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 5 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+[2026-12-20T06:16:01.675Z] INFO overnight: cycle {"cycle":6,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+[2026-12-20T06:18:07.909Z] INFO overnight: cycle {"cycle":7,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+[2026-12-20T06:20:11.958Z] INFO overnight: cycle {"cycle":8,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+[2026-12-20T06:22:15.703Z] INFO overnight: cycle {"cycle":9,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+[2026-12-20T06:24:19.089Z] INFO overnight: cycle {"cycle":10,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+[2026-12-20T06:26:22.496Z] INFO overnight: cycle {"cycle":11,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+[2026-12-20T06:28:25.872Z] INFO overnight: cycle {"cycle":12,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+[2026-12-20T06:30:29.276Z] INFO overnight: cycle {"cycle":13,"pass":78,"fail":1,"flaky":4,"broken":1,"next":null}
+[2026-12-20T06:32:37.429Z] INFO overnight: cycle {"cycle":14,"pass":78,"fail":1,"flaky":3,"broken":1,"next":null}
+[2026-12-20T06:34:41.521Z] INFO overnight: cycle {"cycle":15,"pass":78,"fail":1,"flaky":2,"broken":1,"next":null}
+[2026-12-20T06:36:49.269Z] INFO overnight: cycle {"cycle":16,"pass":78,"fail":1,"flaky":0,"broken":1,"next":null}
+[2026-12-20T06:38:53.842Z] INFO overnight: cycle {"cycle":17,"pass":78,"fail":1,"flaky":0,"broken":1,"next":null}
+[2026-12-20T06:40:57.923Z] INFO overnight: cycle {"cycle":18,"pass":78,"fail":1,"flaky":0,"broken":1,"next":null}
+[2026-12-20T06:43:01.386Z] INFO overnight: cycle {"cycle":19,"pass":78,"fail":1,"flaky":0,"broken":1,"next":null}
+[2026-12-20T06:45:04.805Z] INFO overnight: cycle {"cycle":20,"pass":79,"fail":0,"flaky":1,"broken":0,"next":"payment queue keeps submission order"}
+[2026-12-20T06:45:04.805Z] INFO overnight: setting up fix branch {"slug":"race-mxvhef1h","branch":"flaky-fix/race-mxvhef1h","flake":"payment queue keeps submission order"}
+[2026-12-20T06:46:06.317Z] WARN overnight: fix rejected; giving Tirion another try {"slug":"race-mxvhef1h","attempt":1,"reason":"verify failed: fix no longer catches: processPayments:reverse"}
+[2026-12-20T06:47:19.834Z] INFO overnight: verify green; committing fix and opening PR {"slug":"race-mxvhef1h","sessionId":"sess_bfb1af453498297f"}
+[2026-12-20T06:47:25.540Z] INFO overnight: running Sonar PR scan + gate {"pr":18,"branch":"flaky-fix/race-mxvhef1h"}
+[2026-12-20T06:47:52.430Z] INFO overnight: gate poll {"pr":18,"status":"OK"}
+[2026-12-20T06:47:59.154Z] INFO overnight: MERGED {"ts":"2026-12-20T06:47:59.154Z","pr":18,"slug":"race-mxvhef1h","flake":"payment queue keeps submission order","sessionId":"sess_bfb1af453498297f","gate":"OK","reruns":"20/20"}

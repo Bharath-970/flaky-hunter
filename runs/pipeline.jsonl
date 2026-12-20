@@ -348,3 +348,25 @@
 {"ts":"2026-12-20T06:15:08.780Z","event":"verified","slug":"timeout-mxvgacn2","verifyOk":true,"reruns":"20/20","target":"tests/timeout.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 5/5 deliberate breakages","calmSeeds":[6,7,8],"checked":12,"required":["withTimeout:throw","withTimeout:drop","searchItems:throw","searchItems:drop","searchItems:slow"],"missed":[]}}
 {"ts":"2026-12-20T06:15:46.743Z","event":"sonar_scan","slug":"timeout-mxvgacn2","pr":17,"code":0,"timedOut":false}
 {"ts":"2026-12-20T06:15:54.759Z","event":"merged","pr":17,"slug":"timeout-mxvgacn2","flake":"remote search finishes inside the deadline","sessionId":"sess_cbddf3b9bab337fd","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-20T06:16:01.675Z","event":"cycle","cycle":6,"pass":78,"fail":1,"flaky":4,"broken":1}
+{"ts":"2026-12-20T06:18:07.909Z","event":"cycle","cycle":7,"pass":78,"fail":1,"flaky":4,"broken":1}
+{"ts":"2026-12-20T06:20:11.958Z","event":"cycle","cycle":8,"pass":78,"fail":1,"flaky":4,"broken":1}
+{"ts":"2026-12-20T06:22:15.703Z","event":"cycle","cycle":9,"pass":78,"fail":1,"flaky":4,"broken":1}
+{"ts":"2026-12-20T06:24:19.089Z","event":"cycle","cycle":10,"pass":78,"fail":1,"flaky":4,"broken":1}
+{"ts":"2026-12-20T06:26:22.496Z","event":"cycle","cycle":11,"pass":78,"fail":1,"flaky":4,"broken":1}
+{"ts":"2026-12-20T06:28:25.872Z","event":"cycle","cycle":12,"pass":78,"fail":1,"flaky":4,"broken":1}
+{"ts":"2026-12-20T06:30:29.276Z","event":"cycle","cycle":13,"pass":78,"fail":1,"flaky":4,"broken":1}
+{"ts":"2026-12-20T06:32:37.430Z","event":"cycle","cycle":14,"pass":78,"fail":1,"flaky":3,"broken":1}
+{"ts":"2026-12-20T06:34:41.522Z","event":"cycle","cycle":15,"pass":78,"fail":1,"flaky":2,"broken":1}
+{"ts":"2026-12-20T06:36:49.269Z","event":"cycle","cycle":16,"pass":78,"fail":1,"flaky":0,"broken":1}
+{"ts":"2026-12-20T06:38:53.843Z","event":"cycle","cycle":17,"pass":78,"fail":1,"flaky":0,"broken":1}
+{"ts":"2026-12-20T06:40:57.923Z","event":"cycle","cycle":18,"pass":78,"fail":1,"flaky":0,"broken":1}
+{"ts":"2026-12-20T06:43:01.386Z","event":"cycle","cycle":19,"pass":78,"fail":1,"flaky":0,"broken":1}
+{"ts":"2026-12-20T06:45:04.805Z","event":"cycle","cycle":20,"pass":79,"fail":0,"flaky":1,"broken":0}
+{"ts":"2026-12-20T06:45:13.314Z","event":"request_prepared","slug":"race-mxvhef1h","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/race-mxvhef1h-request.md"}
+{"ts":"2026-12-20T06:46:06.314Z","event":"verified","slug":"race-mxvhef1h","verifyOk":false,"reruns":"20/20","target":"tests/race.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":false,"reason":"fix no longer catches: processPayments:reverse","calmSeeds":[7,11,14],"checked":6,"required":["processPayments:throw","processPayments:reverse","processPayments:drop"],"missed":["processPayments:reverse"]}}
+{"ts":"2026-12-20T06:46:06.340Z","event":"fix_retry","slug":"race-mxvhef1h","flake":"payment queue keeps submission order","reason":"verify failed: fix no longer catches: processPayments:reverse"}
+{"ts":"2026-12-20T06:46:12.891Z","event":"request_prepared","slug":"race-mxvhef1h-a2","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/race-mxvhef1h-a2-request.md"}
+{"ts":"2026-12-20T06:47:19.832Z","event":"verified","slug":"race-mxvhef1h","verifyOk":true,"reruns":"20/20","target":"tests/race.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 3/3 deliberate breakages","calmSeeds":[7,11,14],"checked":6,"required":["processPayments:throw","processPayments:reverse","processPayments:drop"],"missed":[]}}
+{"ts":"2026-12-20T06:47:52.004Z","event":"sonar_scan","slug":"race-mxvhef1h","pr":18,"code":0,"timedOut":false}
+{"ts":"2026-12-20T06:47:59.154Z","event":"merged","pr":18,"slug":"race-mxvhef1h","flake":"payment queue keeps submission order","sessionId":"sess_bfb1af453498297f","gate":"OK","reruns":"20/20"}
