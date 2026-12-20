@@ -4,22 +4,24 @@
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-race-mxvhef1h",
+  "runId": "fix-latency-mxvj3u0b",
   "processed": [
     "generated order ids are unique",
     "remote client uploads on the first attempt",
     "a new session starts empty",
     "remote search finishes inside the deadline",
-    "payment queue keeps submission order"
+    "payment queue keeps submission order",
+    "search answers within the latency budget"
   ],
   "merged": [
     "generated order ids are unique",
     "remote client uploads on the first attempt",
     "a new session starts empty",
     "remote search finishes inside the deadline",
-    "payment queue keeps submission order"
+    "payment queue keeps submission order",
+    "search answers within the latency budget"
   ],
   "blocked": [],
-  "cycles": 20,
-  "lastCycleAt": "2026-12-20T06:45:04.805Z"
+  "cycles": 42,
+  "lastCycleAt": "2026-12-20T07:32:50.212Z"
 }
