@@ -362,3 +362,11 @@
 {"ts":"2026-12-19T13:42:59.932Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
 {"ts":"2026-12-19T13:42:59.940Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":8,"refusals":6}
 {"ts":"2026-12-19T13:43:02.058Z","level":"info","name":"overnight","msg":"overnight window complete"}
+{"ts":"2026-12-20T06:06:05.474Z","level":"info","name":"overnight","msg":"overnight start","hours":6.25,"maxFlakes":6,"intervalMs":120000,"startedAt":"2026-12-20T06:06:05.473Z"}
+{"ts":"2026-12-20T06:06:10.476Z","level":"info","name":"overnight","msg":"cycle","cycle":1,"pass":76,"fail":3,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-20T06:08:14.274Z","level":"info","name":"overnight","msg":"cycle","cycle":2,"pass":75,"fail":4,"flaky":3,"broken":0,"next":"generated order ids are unique"}
+{"ts":"2026-12-20T06:08:14.275Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"ids-mxvg31dv","branch":"flaky-fix/ids-mxvg31dv","flake":"generated order ids are unique"}
+{"ts":"2026-12-20T06:09:05.735Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"ids-mxvg31dv","sessionId":"sess_96dd9909ad56f57e"}
+{"ts":"2026-12-20T06:09:11.249Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":14,"branch":"flaky-fix/ids-mxvg31dv"}
+{"ts":"2026-12-20T06:09:36.303Z","level":"info","name":"overnight","msg":"gate poll","pr":14,"status":"OK"}
+{"ts":"2026-12-20T06:09:43.117Z","level":"info","name":"overnight","msg":"MERGED","pr":14,"slug":"ids-mxvg31dv","flake":"generated order ids are unique","sessionId":"sess_96dd9909ad56f57e","gate":"OK","reruns":"20/20"}
