@@ -534,3 +534,12 @@
 {"ts":"2026-12-20T12:18:29.150Z","event":"cycle","cycle":178,"pass":79,"fail":0,"flaky":0,"broken":0}
 {"ts":"2026-12-20T12:20:32.619Z","event":"cycle","cycle":179,"pass":79,"fail":0,"flaky":0,"broken":0}
 {"ts":"2026-12-20T12:22:32.623Z","event":"overnight_done","cycles":179,"merged":6,"blocked":0}
+{"ts":"2026-12-20T12:26:29.797Z","event":"overnight_start","hours":6.25,"maxFlakes":6,"intervalMs":5000}
+{"ts":"2026-12-20T12:26:34.371Z","event":"cycle","cycle":1,"pass":104,"fail":1,"flaky":0,"broken":0}
+{"ts":"2026-12-20T12:26:43.016Z","event":"cycle","cycle":2,"pass":105,"fail":0,"flaky":1,"broken":0}
+{"ts":"2026-12-20T12:26:49.103Z","event":"request_prepared","slug":"session-mxvtlrk9","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/session-mxvtlrk9-request.md"}
+{"ts":"2026-12-20T12:28:19.938Z","event":"overnight_start","hours":6.25,"maxFlakes":6,"intervalMs":5000}
+{"ts":"2026-12-20T12:28:19.965Z","event":"resumed","slug":"session-mxvtlrk9","flake":"a new session starts empty","stage":"verify","step":4,"steps":6}
+{"ts":"2026-12-20T12:28:33.910Z","event":"verified","slug":"session-mxvtlrk9","verifyOk":true,"reruns":"20/20","target":"tests/session.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 3/3 deliberate breakages","calmSeeds":[1,2,4],"checked":6,"required":["store:add.noop","store:count.noop","store:count.constant"],"missed":[]}}
+{"ts":"2026-12-20T12:29:00.822Z","event":"sonar_scan","slug":"session-mxvtlrk9","pr":21,"code":0,"timedOut":false}
+{"ts":"2026-12-20T12:29:08.743Z","event":"merged","pr":21,"slug":"session-mxvtlrk9","flake":"a new session starts empty","sessionId":"sess_7945158d35cdbafc","gate":"OK","reruns":"20/20"}

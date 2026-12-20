@@ -1,0 +1,4 @@
+[2026-12-20T12:26:29.797Z] INFO overnight: overnight start {"hours":6.25,"maxFlakes":6,"intervalMs":5000,"startedAt":"2026-12-20T12:26:29.796Z"}
+[2026-12-20T12:26:34.370Z] INFO overnight: cycle {"cycle":1,"pass":104,"fail":1,"flaky":0,"broken":0,"next":null}
+[2026-12-20T12:26:43.016Z] INFO overnight: cycle {"cycle":2,"pass":105,"fail":0,"flaky":1,"broken":0,"next":"a new session starts empty"}
+[2026-12-20T12:26:43.017Z] INFO overnight: setting up fix branch {"slug":"session-mxvtlrk9","branch":"flaky-fix/session-mxvtlrk9","flake":"a new session starts empty"}

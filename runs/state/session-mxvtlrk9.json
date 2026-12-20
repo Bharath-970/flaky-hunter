@@ -1,0 +1,76 @@
+{
+  "slug": "session-mxvtlrk9",
+  "branch": "flaky-fix/session-mxvtlrk9",
+  "flake": {
+    "id": "a new session starts empty",
+    "file": "tests/session.test.mjs",
+    "passes": 1,
+    "failures": 1,
+    "signatures": [
+      "AssertionError: expected 1 to be +0 // Object.is equality |     at /Users/bharath/flaky-hunter/tests/session.test.mjs:5:25 |     at file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35"
+    ],
+    "firstSeen": "2026-12-20T12:26:34.370Z",
+    "lastSeen": "2026-12-20T12:26:43.016Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_7945158d35cdbafc",
+  "pr": 21,
+  "verifyOk": true,
+  "attempts": 1,
+  "startedAt": "2026-12-20T12:26:43.955Z",
+  "knownFlakeFiles": [
+    "tests/session.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/session-mxvtlrk9-request.md",
+  "diagnosis": "```json\n{\n  \"cause\": \"shared-state\",\n  \"evidence\": \"tests/session.test.mjs contains multiple tests interacting with a global store (import { store } from \\\"../src/payments.mjs\\\"). While \\\"items can be added to the session\\\" calls store.reset(), the first test \\\"a new session starts empty\\\" does not call store.reset(). If tests run in a different order or if a previous test leaves items in the store, store.count() will not be 0.\",\n  \"strategy\": \"beforeEach reset\",\n  \"constraints\": [\n    \"Reset the store using beforeEach or explicitly inside the test to guarantee a clean state.\"\n  ],\n  \"confidence\": 1.0,\n  \"needsEvidence\": false\n}\n```",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "```json\n{\n  \"files_changed\": [\n    \"tests/session.test.mjs\"\n  ],\n  \"rationale\": \"Added beforeEach block to reset the shared payment store before each test in tests/session.test.mjs, preventing test interference and flaky state leakage.\",\n  \"reruns\": {\n    \"passes\": 20,\n    \"failures\": 0\n  },\n  \"suite\": \"green\",\n  \"residual_risk\": \"None\"\n}\n```",
+  "tirionRetries": 3,
+  "tirionToolCalls": 5,
+  "rateLimit": null,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": true,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "tests/session.test.mjs"
+    ],
+    "detail": "tests-only diff, no skips/deletions"
+  },
+  "reruns": {
+    "file": "tests/session.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": true,
+    "numPassed": 105,
+    "numFailed": 0,
+    "failedFiles": [],
+    "siblingFailures": [],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": [],
+  "bugCheck": {
+    "ok": true,
+    "reason": "caught 3/3 deliberate breakages",
+    "calmSeeds": [
+      1,
+      2,
+      4
+    ],
+    "checked": 6,
+    "required": [
+      "store:add.noop",
+      "store:count.noop",
+      "store:count.constant"
+    ],
+    "missed": []
+  }
+}
