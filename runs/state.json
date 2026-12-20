@@ -4,18 +4,20 @@
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-session-mxvg7hyu",
+  "runId": "fix-timeout-mxvgacn2",
   "processed": [
     "generated order ids are unique",
     "remote client uploads on the first attempt",
-    "a new session starts empty"
+    "a new session starts empty",
+    "remote search finishes inside the deadline"
   ],
   "merged": [
     "generated order ids are unique",
     "remote client uploads on the first attempt",
-    "a new session starts empty"
+    "a new session starts empty",
+    "remote search finishes inside the deadline"
   ],
   "blocked": [],
-  "cycles": 4,
-  "lastCycleAt": "2026-12-20T06:11:42.389Z"
+  "cycles": 5,
+  "lastCycleAt": "2026-12-20T06:13:55.452Z"
 }

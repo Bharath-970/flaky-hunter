@@ -9,3 +9,4 @@
 {"ts":"2026-12-20T06:09:43.117Z","pr":14,"slug":"ids-mxvg31dv","flake":"generated order ids are unique","sessionId":"sess_96dd9909ad56f57e","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-20T06:11:35.818Z","pr":15,"slug":"retry-mxvg5348","flake":"remote client uploads on the first attempt","sessionId":"sess_6e9c5835c5f8905d","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-20T06:13:07.836Z","pr":16,"slug":"session-mxvg7hyu","flake":"a new session starts empty","sessionId":"sess_eb60dfac255a91d7","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-20T06:15:54.759Z","pr":17,"slug":"timeout-mxvgacn2","flake":"remote search finishes inside the deadline","sessionId":"sess_cbddf3b9bab337fd","gate":"OK","reruns":"20/20"}

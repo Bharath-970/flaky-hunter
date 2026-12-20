@@ -384,3 +384,10 @@
 {"ts":"2026-12-20T06:12:34.673Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":16,"branch":"flaky-fix/session-mxvg7hyu"}
 {"ts":"2026-12-20T06:12:58.785Z","level":"info","name":"overnight","msg":"gate poll","pr":16,"status":"OK"}
 {"ts":"2026-12-20T06:13:07.836Z","level":"info","name":"overnight","msg":"MERGED","pr":16,"slug":"session-mxvg7hyu","flake":"a new session starts empty","sessionId":"sess_eb60dfac255a91d7","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-20T06:13:11.231Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 4 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-20T06:13:55.453Z","level":"info","name":"overnight","msg":"cycle","cycle":5,"pass":78,"fail":1,"flaky":4,"broken":1,"next":"remote search finishes inside the deadline"}
+{"ts":"2026-12-20T06:13:55.454Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"timeout-mxvgacn2","branch":"flaky-fix/timeout-mxvgacn2","flake":"remote search finishes inside the deadline"}
+{"ts":"2026-12-20T06:15:08.783Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"timeout-mxvgacn2","sessionId":"sess_cbddf3b9bab337fd"}
+{"ts":"2026-12-20T06:15:14.582Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":17,"branch":"flaky-fix/timeout-mxvgacn2"}
+{"ts":"2026-12-20T06:15:47.414Z","level":"info","name":"overnight","msg":"gate poll","pr":17,"status":"OK"}
+{"ts":"2026-12-20T06:15:54.759Z","level":"info","name":"overnight","msg":"MERGED","pr":17,"slug":"timeout-mxvgacn2","flake":"remote search finishes inside the deadline","sessionId":"sess_cbddf3b9bab337fd","gate":"OK","reruns":"20/20"}

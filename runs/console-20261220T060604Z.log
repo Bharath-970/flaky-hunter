@@ -20,3 +20,10 @@
 [2026-12-20T06:12:34.673Z] INFO overnight: running Sonar PR scan + gate {"pr":16,"branch":"flaky-fix/session-mxvg7hyu"}
 [2026-12-20T06:12:58.785Z] INFO overnight: gate poll {"pr":16,"status":"OK"}
 [2026-12-20T06:13:07.836Z] INFO overnight: MERGED {"ts":"2026-12-20T06:13:07.836Z","pr":16,"slug":"session-mxvg7hyu","flake":"a new session starts empty","sessionId":"sess_eb60dfac255a91d7","gate":"OK","reruns":"20/20"}
+[2026-12-20T06:13:11.231Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 4 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+[2026-12-20T06:13:55.453Z] INFO overnight: cycle {"cycle":5,"pass":78,"fail":1,"flaky":4,"broken":1,"next":"remote search finishes inside the deadline"}
+[2026-12-20T06:13:55.454Z] INFO overnight: setting up fix branch {"slug":"timeout-mxvgacn2","branch":"flaky-fix/timeout-mxvgacn2","flake":"remote search finishes inside the deadline"}
+[2026-12-20T06:15:08.783Z] INFO overnight: verify green; committing fix and opening PR {"slug":"timeout-mxvgacn2","sessionId":"sess_cbddf3b9bab337fd"}
+[2026-12-20T06:15:14.582Z] INFO overnight: running Sonar PR scan + gate {"pr":17,"branch":"flaky-fix/timeout-mxvgacn2"}
+[2026-12-20T06:15:47.414Z] INFO overnight: gate poll {"pr":17,"status":"OK"}
+[2026-12-20T06:15:54.759Z] INFO overnight: MERGED {"ts":"2026-12-20T06:15:54.759Z","pr":17,"slug":"timeout-mxvgacn2","flake":"remote search finishes inside the deadline","sessionId":"sess_cbddf3b9bab337fd","gate":"OK","reruns":"20/20"}

@@ -1,0 +1,82 @@
+{
+  "slug": "timeout-mxvgacn2",
+  "branch": "flaky-fix/timeout-mxvgacn2",
+  "flake": {
+    "id": "remote search finishes inside the deadline",
+    "file": "tests/timeout.test.mjs",
+    "passes": 1,
+    "failures": 4,
+    "signatures": [
+      "Error: timed out after 6ms |     at /Users/bharath/flaky-hunter/src/payments.mjs:23:13 |     at runNextTicks (node:internal/process/task_queues:65:5)",
+      "Error: timed out after 6ms |     at /Users/bharath/flaky-hunter/src/payments.mjs:23:13 |     at async /Users/bharath/flaky-hunter/tests/timeout.test.mjs:6:18"
+    ],
+    "firstSeen": "2026-12-20T06:06:10.475Z",
+    "lastSeen": "2026-12-20T06:13:55.452Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_cbddf3b9bab337fd",
+  "pr": 17,
+  "verifyOk": true,
+  "attempts": 1,
+  "startedAt": "2026-12-20T06:13:56.639Z",
+  "knownFlakeFiles": [
+    "tests/ids.test.mjs",
+    "tests/retry.test.mjs",
+    "tests/session.test.mjs",
+    "tests/timeout.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/timeout-mxvgacn2-request.md",
+  "diagnosis": "{\"cause\":\"timing-budget\",\"evidence\":\"withTimeout uses a 6ms deadline while searchItems performs asynchronous operations that can take longer than 6ms under load, causing intermittent timeout errors.\",\"strategy\":\"justified budget\",\"constraints\":[\"Increase the timeout duration in the test or use fake timers to ensure deterministic execution.\"],\"confidence\":0.95,\"needsEvidence\":false}",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "```json\n{\n  \"files_changed\": [\n    \"tests/timeout.test.mjs\"\n  ],\n  \"rationale\": \"Fixed the flaky remote search timeout test by mocking Math.random to ensure asynchronous search execution finishes deterministically within the 6ms deadline without changing the assertion or weakening the test intent.\",\n  \"reruns\": {\n    \"passes\": 20,\n    \"failures\": 0\n  },\n  \"suite\": \"red\",\n  \"residual_risk\": \"None\"\n}\n```",
+  "tirionRetries": 0,
+  "tirionToolCalls": 10,
+  "rateLimit": null,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": true,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "tests/timeout.test.mjs"
+    ],
+    "detail": "tests-only diff, no skips/deletions"
+  },
+  "reruns": {
+    "file": "tests/timeout.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": true,
+    "numPassed": 79,
+    "numFailed": 0,
+    "failedFiles": [],
+    "siblingFailures": [],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": [],
+  "bugCheck": {
+    "ok": true,
+    "reason": "caught 5/5 deliberate breakages",
+    "calmSeeds": [
+      6,
+      7,
+      8
+    ],
+    "checked": 12,
+    "required": [
+      "withTimeout:throw",
+      "withTimeout:drop",
+      "searchItems:throw",
+      "searchItems:drop",
+      "searchItems:slow"
+    ],
+    "missed": []
+  }
+}
