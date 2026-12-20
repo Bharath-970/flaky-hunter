@@ -9,3 +9,4 @@
 [2026-12-19T13:42:59.932Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
 [2026-12-19T13:42:59.932Z] INFO overnight: --once: one flake processed; rehearsal complete, stopping
 [2026-12-19T13:42:59.940Z] INFO overnight: report written {"path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":8,"refusals":6}
+[2026-12-19T13:43:02.058Z] INFO overnight: overnight window complete
