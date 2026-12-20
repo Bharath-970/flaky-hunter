@@ -592,3 +592,5 @@
 {"ts":"2026-12-20T12:28:40.191Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":21,"branch":"flaky-fix/session-mxvtlrk9"}
 {"ts":"2026-12-20T12:29:01.464Z","level":"info","name":"overnight","msg":"gate poll","pr":21,"status":"OK"}
 {"ts":"2026-12-20T12:29:08.743Z","level":"info","name":"overnight","msg":"MERGED","pr":21,"slug":"session-mxvtlrk9","flake":"a new session starts empty","sessionId":"sess_7945158d35cdbafc","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-20T12:29:12.130Z","level":"info","name":"overnight","msg":"--once: resumed flake handled; stopping"}
+{"ts":"2026-12-20T12:29:12.163Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":15,"refusals":7}

@@ -1,23 +1,27 @@
 # Flaky Hunter: morning report
 
-Window: 2026-12-20T06:06:05.473Z → 2026-12-20T12:20:32.619Z (6.2h)
-Suite cycles: 179 (21 with failures). Restarts: 0. Longest gap between cycles: 3.6min.
+Good morning. Here is what happened while you were away (17:56 to 17:56, 0h).
+
+- 1 flaky test fixed and merged: a new session starts empty (#21).
+- 17:56: the process stopped. 17:58: started again and picked up a new session starts empty from step 4 of 6.
+- SonarQube quality gate: passed on the merged PR.
+- Test suite checked 2 times.
+- Needs you: nothing.
+
+## Details
+
+Window: 2026-12-20T12:26:29.796Z → 2026-12-20T12:26:43.016Z (0h)
+Suite cycles: 2 (1 with failures). Restarts: 1. Longest gap between cycles: 0.1min.
 
 ## Flakes handled in this run
-- generated order ids are unique: MERGED in PR #14 (reruns 20/20, gate OK, Tirion session sess_96dd9909ad56f57e)
-- remote client uploads on the first attempt: MERGED in PR #15 (reruns 20/20, gate OK, Tirion session sess_6e9c5835c5f8905d)
-- a new session starts empty: MERGED in PR #16 (reruns 20/20, gate OK, Tirion session sess_eb60dfac255a91d7)
-- remote search finishes inside the deadline: MERGED in PR #17 (reruns 20/20, gate OK, Tirion session sess_cbddf3b9bab337fd)
-- payment queue keeps submission order: MERGED in PR #18 (reruns 20/20, gate OK, Tirion session sess_bfb1af453498297f)
-- search answers within the latency budget: MERGED in PR #19 (reruns 20/20, gate OK, Tirion session sess_b729c8b75e7aaf79)
-- payment queue keeps submission order: REFUSED at verify (attempt 1): verify failed: fix no longer catches: processPayments:reverse
+- a new session starts empty: MERGED in PR #21 (reruns 20/20, gate OK, Tirion session sess_7945158d35cdbafc)
 
 ## Before this run
-Earlier merges: 8, earlier refusals: 6. These are not results of this run.
+Earlier merges: 14, earlier refusals: 7. These are not results of this run.
 
 ## Reliability
-- Ledger entries: 7. Workflow/process errors: 0. Main gate: OK.
-- Fixes paused by the model's usage limit: 0. Second tries: 1.
+- Ledger entries: 1. Workflow/process errors: 0. Main gate: OK.
+- Fixes paused by the model's usage limit: 0. Second tries: 0.
 
 ## Cost
 - SonarQube Cloud: free plan ($0). Tirion: free Google tier. Omega orchestration: local.

@@ -1,88 +1,33 @@
 {
-  "generatedAt": "2026-12-20T12:22:32.669Z",
+  "generatedAt": "2026-12-20T12:29:12.157Z",
   "window": {
-    "first": "2026-12-20T06:06:05.473Z",
-    "last": "2026-12-20T12:20:32.619Z",
-    "hours": 6.2
+    "first": "2026-12-20T12:26:29.796Z",
+    "last": "2026-12-20T12:26:43.016Z",
+    "hours": 0
   },
-  "cycles": 179,
-  "cyclesWithFailures": 21,
-  "restarts": 0,
-  "longestGapMinutes": 3.6,
+  "cycles": 2,
+  "cyclesWithFailures": 1,
+  "restarts": 1,
+  "longestGapMinutes": 0.1,
   "deferred": 0,
-  "retries": 1,
-  "flakesHandled": 6,
+  "retries": 0,
+  "flakesHandled": 1,
   "merges": [
     {
-      "ts": "2026-12-20T06:09:43.117Z",
-      "pr": 14,
-      "slug": "ids-mxvg31dv",
-      "flake": "generated order ids are unique",
-      "sessionId": "sess_96dd9909ad56f57e",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-20T06:11:35.818Z",
-      "pr": 15,
-      "slug": "retry-mxvg5348",
-      "flake": "remote client uploads on the first attempt",
-      "sessionId": "sess_6e9c5835c5f8905d",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-20T06:13:07.836Z",
-      "pr": 16,
-      "slug": "session-mxvg7hyu",
+      "ts": "2026-12-20T12:29:08.743Z",
+      "pr": 21,
+      "slug": "session-mxvtlrk9",
       "flake": "a new session starts empty",
-      "sessionId": "sess_eb60dfac255a91d7",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-20T06:15:54.759Z",
-      "pr": 17,
-      "slug": "timeout-mxvgacn2",
-      "flake": "remote search finishes inside the deadline",
-      "sessionId": "sess_cbddf3b9bab337fd",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-20T06:47:59.154Z",
-      "pr": 18,
-      "slug": "race-mxvhef1h",
-      "flake": "payment queue keeps submission order",
-      "sessionId": "sess_bfb1af453498297f",
-      "gate": "OK",
-      "reruns": "20/20"
-    },
-    {
-      "ts": "2026-12-20T07:36:13.393Z",
-      "pr": 19,
-      "slug": "latency-mxvj3u0b",
-      "flake": "search answers within the latency budget",
-      "sessionId": "sess_b729c8b75e7aaf79",
+      "sessionId": "sess_7945158d35cdbafc",
       "gate": "OK",
       "reruns": "20/20"
     }
   ],
-  "refusals": [
-    {
-      "ts": "2026-12-20T06:46:06.340Z",
-      "slug": "race-mxvhef1h",
-      "flake": "payment queue keeps submission order",
-      "stage": "verify",
-      "attempt": 1,
-      "reason": "verify failed: fix no longer catches: processPayments:reverse",
-      "sessionId": "sess_2603ac9b6e293786"
-    }
-  ],
+  "refusals": [],
   "earlier": {
-    "merges": 8,
-    "refusals": 6
+    "merges": 14,
+    "refusals": 7
   },
-  "ledgerEntries": 7,
+  "ledgerEntries": 1,
   "mainGate": "OK"
 }
