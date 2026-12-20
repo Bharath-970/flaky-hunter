@@ -4,6 +4,7 @@ node_modules/
 .omega/
 .env
 .env.*
+!.env.example
 *.token
 token.txt
 npm-debug.log*
