@@ -1,15 +1,16 @@
 # Flaky Hunter: morning report
 
-Good morning. Here is what happened while you were away (11:35 to 11:37, 0h).
+Good morning. Here is what happened while you were away (11:38 to 11:55, 0.3h).
 
 - No flaky tests fixed.
+- 11:40: the process stopped. 11:55: started again.
 - Test suite checked 15 times.
 - Needs you: nothing.
 
 ## Details
 
-Window: 2026-12-21T06:05:04.942Z → 2026-12-21T06:07:10.622Z (0h)
-Suite cycles: 15 (0 with failures). Restarts: 0. Longest gap between cycles: 0.2min.
+Window: 2026-12-21T06:08:28.445Z → 2026-12-21T06:25:48.622Z (0.3h)
+Suite cycles: 15 (0 with failures). Restarts: 1. Longest gap between cycles: 15.2min.
 
 ## Flakes handled in this run
 - None. This run found nothing to fix.
