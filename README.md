@@ -5,6 +5,8 @@ and merges only when the [SonarQube](https://www.sonarsource.com/products/sonarq
 
 Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
 
+[Watch the demo video](https://youtu.be/HfR3CAhMb6E)
+
 > Reruns your suite, finds the tests that lie, and logs a reason for every merge and refusal.
 
 ## What it does
@@ -81,7 +83,7 @@ the original tests were put back on Dec 19, followed by one supervised fix (PR #
 
 ## Pull the plug
 
-`kill -9` the crew at any moment and start it again: it continues from the step it was on.
+The crew saves its progress so it can resume after an interruption. The crash drill tests recovery at 13 specific points.
 
 ```sh
 npm run crash-drill             # kills the crew at 13 points, restarts it, checks the result
