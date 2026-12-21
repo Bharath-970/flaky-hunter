@@ -545,3 +545,10 @@
 {"ts":"2026-12-20T12:29:08.743Z","event":"merged","pr":21,"slug":"session-mxvtlrk9","flake":"a new session starts empty","sessionId":"sess_7945158d35cdbafc","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-20T12:29:12.131Z","event":"once_done","resumed":true}
 {"ts":"2026-12-20T12:29:12.132Z","event":"overnight_done","cycles":2,"merged":1,"blocked":0}
+{"ts":"2026-12-21T05:52:17.063Z","event":"overnight_start","hours":6.25,"maxFlakes":6,"intervalMs":5000}
+{"ts":"2026-12-21T05:52:23.268Z","event":"cycle","cycle":1,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T05:52:33.664Z","event":"cycle","cycle":2,"pass":104,"fail":1,"flaky":1,"broken":0}
+{"ts":"2026-12-21T05:52:37.576Z","event":"request_prepared","slug":"ids-mxwuyq9t","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/ids-mxwuyq9t-request.md"}
+{"ts":"2026-12-21T05:53:33.453Z","event":"verified","slug":"ids-mxwuyq9t","verifyOk":true,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 2/2 deliberate breakages","calmSeeds":[2,3,4],"checked":6,"required":["randomInt:throw","randomInt:constant"],"missed":[]}}
+{"ts":"2026-12-21T05:54:05.015Z","event":"sonar_scan","slug":"ids-mxwuyq9t","pr":23,"code":0,"timedOut":false}
+{"ts":"2026-12-21T05:54:13.647Z","event":"merged","pr":23,"slug":"ids-mxwuyq9t","flake":"generated order ids are unique","sessionId":"sess_eb3fc54600abdc29","gate":"OK","reruns":"20/20"}
