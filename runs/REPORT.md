@@ -1,23 +1,22 @@
 # Flaky Hunter: morning report
 
-Good morning. Here is what happened while you were away (17:56 to 17:56, 0h).
+Good morning. Here is what happened while you were away (11:22 to 11:22, 0h).
 
-- 1 flaky test fixed and merged: a new session starts empty (#21).
-- 17:56: the process stopped. 17:58: started again and picked up a new session starts empty from step 4 of 6.
+- 1 flaky test fixed and merged: generated order ids are unique (#23).
 - SonarQube quality gate: passed on the merged PR.
 - Test suite checked 2 times.
 - Needs you: nothing.
 
 ## Details
 
-Window: 2026-12-20T12:26:29.796Z → 2026-12-20T12:26:43.016Z (0h)
-Suite cycles: 2 (1 with failures). Restarts: 1. Longest gap between cycles: 0.1min.
+Window: 2026-12-21T05:52:17.061Z → 2026-12-21T05:52:33.664Z (0h)
+Suite cycles: 2 (1 with failures). Restarts: 0. Longest gap between cycles: 0.2min.
 
 ## Flakes handled in this run
-- a new session starts empty: MERGED in PR #21 (reruns 20/20, gate OK, Tirion session sess_7945158d35cdbafc)
+- generated order ids are unique: MERGED in PR #23 (reruns 20/20, gate OK, Tirion session sess_eb3fc54600abdc29)
 
 ## Before this run
-Earlier merges: 14, earlier refusals: 7. These are not results of this run.
+Earlier merges: 15, earlier refusals: 7. These are not results of this run.
 
 ## Reliability
 - Ledger entries: 1. Workflow/process errors: 0. Main gate: OK.

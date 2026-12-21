@@ -552,3 +552,5 @@
 {"ts":"2026-12-21T05:53:33.453Z","event":"verified","slug":"ids-mxwuyq9t","verifyOk":true,"reruns":"20/20","target":"tests/ids.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 2/2 deliberate breakages","calmSeeds":[2,3,4],"checked":6,"required":["randomInt:throw","randomInt:constant"],"missed":[]}}
 {"ts":"2026-12-21T05:54:05.015Z","event":"sonar_scan","slug":"ids-mxwuyq9t","pr":23,"code":0,"timedOut":false}
 {"ts":"2026-12-21T05:54:13.647Z","event":"merged","pr":23,"slug":"ids-mxwuyq9t","flake":"generated order ids are unique","sessionId":"sess_eb3fc54600abdc29","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-21T05:54:16.294Z","event":"once_done","flake":"generated order ids are unique"}
+{"ts":"2026-12-21T05:54:16.295Z","event":"overnight_done","cycles":2,"merged":1,"blocked":0}

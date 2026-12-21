@@ -603,3 +603,6 @@
 {"ts":"2026-12-21T05:53:39.565Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":23,"branch":"flaky-fix/ids-mxwuyq9t"}
 {"ts":"2026-12-21T05:54:05.640Z","level":"info","name":"overnight","msg":"gate poll","pr":23,"status":"OK"}
 {"ts":"2026-12-21T05:54:13.647Z","level":"info","name":"overnight","msg":"MERGED","pr":23,"slug":"ids-mxwuyq9t","flake":"generated order ids are unique","sessionId":"sess_eb3fc54600abdc29","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-21T05:54:16.294Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-21T05:54:16.294Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
+{"ts":"2026-12-21T05:54:16.313Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":16,"refusals":7}
