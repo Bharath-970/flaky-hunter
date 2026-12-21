@@ -5,6 +5,8 @@ and merges only when the [SonarQube](https://www.sonarsource.com/products/sonarq
 
 Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
 
+[Watch the demo video](https://youtu.be/HfR3CAhMb6E)
+
 > Reruns your suite, finds the tests that lie, and logs a reason for every merge and refusal.
 
 ## What it does
@@ -23,7 +25,7 @@ Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
    **Merge only on a passing gate.** A rejected fix is undone and kept in `runs/rejected/`, and Tirion gets
    one more try with the reason. If the model's usage limit is hit, fixing pauses and the flake stays open.
 5. **Reporter** — generates a morning report from the logs of that run only: flakes, fixes and refusals.
-   `runs/REPORT-2026-12-18.md` was written by hand from the same evidence.
+   It opens with a short summary: what was fixed, what was refused, when it crashed and where it picked up.
 
 All orchestration is an **Omega** agent workflow (`AgentWorkflowRunner`) with a durable tool journal and
 atomic checkpoints, so a `kill -9` mid-run resumes where it stopped without repeating finished work.
@@ -58,51 +60,73 @@ runs/           timestamped evidence: cycles, Tirion streams, gates, ledger, rec
 | Proof receipts (Omega) | `runs/proofs/pr-*.json` |
 | Hash-chained promotion ledger | `runs/ledger.json` |
 | Merges / refusals | `runs/merges.jsonl`, `runs/refusals.jsonl` |
-| Morning report | `runs/REPORT.md` |
-| Crash-resume proof | `runs/crash-test.md` |
+| Morning report | `runs/REPORT-2026-12-20.md` (the 6.2h run), `runs/REPORT.md` (the latest run) |
+| Crash test | `runs/crash-test.md`, `npm run crash-drill` |
+| How Tirion built it | `runs/build/requests/*.md`, `runs/build/events/*.jsonl` |
 
-### Results so far
+### Results
 
-- **Fix sessions (Dec 17):** 8 deflake PRs merged (#3 to #10), each with a Tirion fix, a 20/20 rerun and
-  a green Sonar gate. They cover all six planted flakes; #7, #8 and #9 were redundant re-fixes.
-- **6.2h unattended run (Dec 18):** 185 cycles, all green. It found no flakes and made no fixes, because
-  the fixes were already merged.
-- **Refusals:** 4, in `runs/refusals.jsonl`. One was a real policy block (Tirion edited `src/`); three came
-  from bugs in our own pipeline.
-- `main` quality gate: **OK** (`runs/gate-main.json`).
+**Dec 20: 6.2 hours unattended, 6 flaky tests fixed** (`runs/REPORT-2026-12-20.md`). The six planted flaky tests were on
+`main` when it started. The crew found them, and Tirion fixed them in PRs #14 to #19. Each fix passed 20 of 20
+reruns, caught every deliberate bug the original test caught, and passed the Sonar gate.
+
+- **It refused a bad fix.** Tirion's first `race` fix sorted the results before checking their order. The test would
+  have passed, and a real ordering bug would have been hidden. The gatekeeper refused it and said why, and
+  Tirion's second try was merged.
+- **When it worked:** all six merges came in the first 90 minutes. The rest of the 179 suite runs were monitoring.
+- **It also found one nobody planted.** At 13:31 one of the crew's own tests timed out while the Mac was busy, and the
+  crew flagged it as flaky. It had used its six fixes for the run, so it could not repair it. Tirion fixed it
+  afterwards in PR #20, from a spec Claude Code wrote.
+
+Earlier runs: 8 fix PRs in short sessions on Dec 17, before the bug check existed; four of those fixes were weak, so
+the original tests were put back on Dec 19, followed by one supervised fix (PR #13). A 6.2h run on Dec 18 found nothing to fix (`runs/REPORT-2026-12-18.md`).
 
 ## Pull the plug
 
-`runs/crash-test.md` documents the live test: `kill -9` mid-fix at the Tirion boundary, restart, and the run
-resumes from the persisted checkpoint — finished steps (diagnose/prepare/Tirion) are **skipped**, only the
-unfinished verify runs, and the same Tirion session completes the PR. Reproduce:
+The crew saves its progress so it can resume after an interruption. The crash drill tests recovery at 13 specific points.
 
 ```sh
-node agents/overnight.mjs --once &   # let Tirion finish (watch runs/state/<slug>.json)
-kill -9 <pid>                        # pull the plug
-node agents/overnight.mjs --once     # resumes; finished work is not repeated
+npm run crash-drill             # kills the crew at 13 points, restarts it, checks the result
+npm run crash-drill committed   # one point
 ```
+
+The drill needs no accounts: the crew, git and Vitest are real, and Tirion, GitHub, Sonar and the model are local
+fakes. Before Dec 20 the crew recovered from 4 of the 13 points; now it recovers from all of them. To try it on the
+real crew:
+
+```sh
+node agents/overnight.mjs --once &   # wait for "setting up fix branch"
+kill -9 <pid>                        # pull the plug
+node agents/overnight.mjs --once     # "resuming at <stage> stage; skipping finished steps"
+```
+
+On Dec 20 we did this to the real crew (`runs/crash-test.md`): killed right after Tirion finished, it came back at step 4
+of 6, kept the same Tirion session and merged PR #21. The crew does not restart itself; something has to start it again.
 
 ## Reproduce
 
 ```sh
 npm install
-npx vitest run                 # fails at random until the crew has fixed the planted flakes
-export SONAR_TOKEN=... GOOGLE_API_KEY=...   # + gh auth + Tirion auth
+npx vitest run                 # green; commit 8262271 has the original flaky tests
+export SONAR_TOKEN=... GOOGLE_API_KEY=...   # see .env.example; also needs gh and Tirion signed in
 node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overnight)
 ```
 
 ## Limits
 
-- **Four of the six merged fixes are weak.** `ids`, `race`, `latency` and `timeout` no longer catch
-  breakages their original tests caught. They were merged before the gatekeeper had its bug check, which
-  now rejects all four. Details in `runs/REPORT-2026-12-18.md`. On Dec 19 all six original flaky tests were
-  restored so the crew can fix them again under the stricter checks.
-- **One refused edit reached `main`:** a rejected `race` change leaked into PR #5. The leak is fixed.
-- `latency` still depends on wall-clock time and can fail on a heavily loaded machine.
-- SonarQube Cloud **free plan**: automatic analysis off; analysis is scanner-driven; Sonar way gate.
+- **One refused edit reached `main` on Dec 17:** a rejected `race` change leaked into PR #5. The leak is fixed.
+- SonarQube Cloud **free plan**, Sonar way gate. Scans run in GitHub Actions, and the crew also scans each fix itself.
 - The sample service is intentionally small; the flaky tests are planted and calibrated.
 - Tirion runs on the free Google tier, so the loop backs off and retries through rate limits.
+
+## Tools used to build this
+
+- **Tirion:** the foundation (config, logging, flake detection), the crash-recovery modules, the morning summary, the
+  CI workflow, most of the report, rate-limit and gatekeeper code, and every flaky-test fix. Requests and streams are
+  in `runs/build`, including the tries that failed.
+- **CommandCode:** the first version of the orchestration: the crew, the main loop, and the Sonar and GitHub clients.
+- **Claude Code:** the bug check, the retry logic, the already-flaky check, the final crash-resume wiring, the crash
+  drill, specs and reviews for Tirion's later builds, and docs.
 
 ## License
 
