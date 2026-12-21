@@ -554,3 +554,20 @@
 {"ts":"2026-12-21T05:54:13.647Z","event":"merged","pr":23,"slug":"ids-mxwuyq9t","flake":"generated order ids are unique","sessionId":"sess_eb3fc54600abdc29","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-21T05:54:16.294Z","event":"once_done","flake":"generated order ids are unique"}
 {"ts":"2026-12-21T05:54:16.295Z","event":"overnight_done","cycles":2,"merged":1,"blocked":0}
+{"ts":"2026-12-21T06:05:04.943Z","event":"overnight_start","hours":6.25,"maxFlakes":6,"intervalMs":5000}
+{"ts":"2026-12-21T06:05:09.555Z","event":"cycle","cycle":1,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:05:18.031Z","event":"cycle","cycle":2,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:05:26.502Z","event":"cycle","cycle":3,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:05:34.963Z","event":"cycle","cycle":4,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:05:43.486Z","event":"cycle","cycle":5,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:05:51.973Z","event":"cycle","cycle":6,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:06:00.539Z","event":"cycle","cycle":7,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:06:09.056Z","event":"cycle","cycle":8,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:06:17.538Z","event":"cycle","cycle":9,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:06:26.139Z","event":"cycle","cycle":10,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:06:34.734Z","event":"cycle","cycle":11,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:06:43.348Z","event":"cycle","cycle":12,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:06:51.989Z","event":"cycle","cycle":13,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:07:01.018Z","event":"cycle","cycle":14,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:07:10.622Z","event":"cycle","cycle":15,"pass":105,"fail":0,"flaky":0,"broken":0}
+{"ts":"2026-12-21T06:07:15.624Z","event":"overnight_done","cycles":15,"merged":0,"blocked":0}

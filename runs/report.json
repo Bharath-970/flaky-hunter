@@ -1,33 +1,23 @@
 {
-  "generatedAt": "2026-12-21T05:54:16.308Z",
+  "generatedAt": "2026-12-21T06:07:15.651Z",
   "window": {
-    "first": "2026-12-21T05:52:17.061Z",
-    "last": "2026-12-21T05:52:33.664Z",
+    "first": "2026-12-21T06:05:04.942Z",
+    "last": "2026-12-21T06:07:10.622Z",
     "hours": 0
   },
-  "cycles": 2,
-  "cyclesWithFailures": 1,
+  "cycles": 15,
+  "cyclesWithFailures": 0,
   "restarts": 0,
   "longestGapMinutes": 0.2,
   "deferred": 0,
   "retries": 0,
-  "flakesHandled": 1,
-  "merges": [
-    {
-      "ts": "2026-12-21T05:54:13.647Z",
-      "pr": 23,
-      "slug": "ids-mxwuyq9t",
-      "flake": "generated order ids are unique",
-      "sessionId": "sess_eb3fc54600abdc29",
-      "gate": "OK",
-      "reruns": "20/20"
-    }
-  ],
+  "flakesHandled": 0,
+  "merges": [],
   "refusals": [],
   "earlier": {
-    "merges": 15,
+    "merges": 16,
     "refusals": 7
   },
-  "ledgerEntries": 1,
+  "ledgerEntries": 0,
   "mainGate": "OK"
 }

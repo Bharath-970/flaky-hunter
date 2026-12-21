@@ -1,25 +1,24 @@
 # Flaky Hunter: morning report
 
-Good morning. Here is what happened while you were away (11:22 to 11:22, 0h).
+Good morning. Here is what happened while you were away (11:35 to 11:37, 0h).
 
-- 1 flaky test fixed and merged: generated order ids are unique (#23).
-- SonarQube quality gate: passed on the merged PR.
-- Test suite checked 2 times.
+- No flaky tests fixed.
+- Test suite checked 15 times.
 - Needs you: nothing.
 
 ## Details
 
-Window: 2026-12-21T05:52:17.061Z → 2026-12-21T05:52:33.664Z (0h)
-Suite cycles: 2 (1 with failures). Restarts: 0. Longest gap between cycles: 0.2min.
+Window: 2026-12-21T06:05:04.942Z → 2026-12-21T06:07:10.622Z (0h)
+Suite cycles: 15 (0 with failures). Restarts: 0. Longest gap between cycles: 0.2min.
 
 ## Flakes handled in this run
-- generated order ids are unique: MERGED in PR #23 (reruns 20/20, gate OK, Tirion session sess_eb3fc54600abdc29)
+- None. This run found nothing to fix.
 
 ## Before this run
-Earlier merges: 15, earlier refusals: 7. These are not results of this run.
+Earlier merges: 16, earlier refusals: 7. These are not results of this run.
 
 ## Reliability
-- Ledger entries: 1. Workflow/process errors: 0. Main gate: OK.
+- Ledger entries: 0. Workflow/process errors: 0. Main gate: OK.
 - Fixes paused by the model's usage limit: 0. Second tries: 0.
 
 ## Cost

@@ -606,3 +606,21 @@
 {"ts":"2026-12-21T05:54:16.294Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 2 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
 {"ts":"2026-12-21T05:54:16.294Z","level":"info","name":"overnight","msg":"--once: one flake processed; rehearsal complete, stopping"}
 {"ts":"2026-12-21T05:54:16.313Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":16,"refusals":7}
+{"ts":"2026-12-21T05:54:18.263Z","level":"info","name":"overnight","msg":"overnight window complete"}
+{"ts":"2026-12-21T06:05:04.942Z","level":"info","name":"overnight","msg":"overnight start","hours":6.25,"maxFlakes":6,"intervalMs":5000,"startedAt":"2026-12-21T06:05:04.942Z"}
+{"ts":"2026-12-21T06:05:09.555Z","level":"info","name":"overnight","msg":"cycle","cycle":1,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:05:18.031Z","level":"info","name":"overnight","msg":"cycle","cycle":2,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:05:26.502Z","level":"info","name":"overnight","msg":"cycle","cycle":3,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:05:34.962Z","level":"info","name":"overnight","msg":"cycle","cycle":4,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:05:43.486Z","level":"info","name":"overnight","msg":"cycle","cycle":5,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:05:51.973Z","level":"info","name":"overnight","msg":"cycle","cycle":6,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:06:00.539Z","level":"info","name":"overnight","msg":"cycle","cycle":7,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:06:09.056Z","level":"info","name":"overnight","msg":"cycle","cycle":8,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:06:17.537Z","level":"info","name":"overnight","msg":"cycle","cycle":9,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:06:26.139Z","level":"info","name":"overnight","msg":"cycle","cycle":10,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:06:34.734Z","level":"info","name":"overnight","msg":"cycle","cycle":11,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:06:43.348Z","level":"info","name":"overnight","msg":"cycle","cycle":12,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:06:51.988Z","level":"info","name":"overnight","msg":"cycle","cycle":13,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:07:01.018Z","level":"info","name":"overnight","msg":"cycle","cycle":14,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:07:10.622Z","level":"info","name":"overnight","msg":"cycle","cycle":15,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-21T06:07:15.656Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":16,"refusals":7}
