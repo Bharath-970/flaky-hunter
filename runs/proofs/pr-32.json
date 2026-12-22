@@ -1,0 +1,63 @@
+{
+  "protocol": "omega-evidence-proof/v0",
+  "status": "passed",
+  "generatedAt": "2026-12-22T18:09:52.828Z",
+  "surface": "flaky-hunter-merge",
+  "subject": {
+    "kind": "pull_request",
+    "id": "32",
+    "ref": "pr-32"
+  },
+  "checks": [
+    {
+      "id": "independent-reruns",
+      "status": "passed",
+      "assertions": [
+        "target file 5/5 runs passed"
+      ]
+    },
+    {
+      "id": "full-suite",
+      "status": "passed",
+      "assertions": [
+        "full suite passed=234 failed=1; unexpected regressions: 0"
+      ]
+    },
+    {
+      "id": "sonar-gate",
+      "status": "passed",
+      "assertions": [
+        "quality gate OK"
+      ]
+    },
+    {
+      "id": "diff-policy",
+      "status": "passed",
+      "assertions": [
+        "only agents/lib/mutation.mjs changed, no check silenced"
+      ]
+    },
+    {
+      "id": "still-catches-bugs",
+      "status": "passed",
+      "assertions": [
+        "no test was touched, so the tests catch what they caught before"
+      ]
+    }
+  ],
+  "evidenceRefs": {
+    "gate": [
+      "runs/gate/pr-32.json"
+    ],
+    "tirion": [
+      "runs/tirion/sonar-mutation-mxz0g9yn-a2-events.jsonl"
+    ],
+    "session": [
+      "tirion-session:sess_48dbf852325ceed3"
+    ]
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "303b4078bb6b4f43c137feb46f80df35acaf0e44c49d1ddb8f200f57f52a6a58"
+  }
+}

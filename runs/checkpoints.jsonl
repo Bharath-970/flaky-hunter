@@ -202,3 +202,17 @@
 {"ts":"2026-12-22T17:59:56.055Z","phase":"finished","superstep":5,"next":[]}
 {"ts":"2026-12-22T18:01:09.103Z","phase":"after_superstep","superstep":0,"next":["diagnose"]}
 {"ts":"2026-12-22T18:01:13.777Z","phase":"failed","superstep":1,"next":[]}
+{"ts":"2026-12-22T18:01:43.632Z","phase":"after_superstep","superstep":0,"next":["triage"]}
+{"ts":"2026-12-22T18:01:45.393Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-22T18:01:45.401Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-22T18:05:14.480Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-22T18:05:14.525Z","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-22T18:05:14.526Z","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-22T18:05:14.526Z","phase":"finished","superstep":5,"next":[]}
+{"ts":"2026-12-22T18:05:14.582Z","phase":"after_superstep","superstep":0,"next":["triage"]}
+{"ts":"2026-12-22T18:05:26.117Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-22T18:05:26.127Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-22T18:06:57.403Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-22T18:08:53.175Z","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-22T18:08:53.176Z","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-22T18:08:53.177Z","phase":"finished","superstep":5,"next":[]}

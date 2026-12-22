@@ -1,0 +1,2 @@
+tirion: session sess_48dbf852325ceed3
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `npx vitest run tests/cache.test.mjs` still fails, continue it in the session with `tirion --resume sess_48dbf852325ceed3`

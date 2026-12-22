@@ -681,3 +681,10 @@
 {"ts":"2026-12-22T18:01:08.271Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"stock-mxz0fjcf","branch":"flaky-fix/stock-mxz0fjcf","flake":"stock is reserved while the warehouse is shaky"}
 {"ts":"2026-12-22T18:01:13.778Z","level":"error","name":"overnight","msg":"fix workflow error","slug":"stock-mxz0fjcf","error":"Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete."}
 {"ts":"2026-12-22T18:01:13.778Z","level":"warn","name":"overnight","msg":"fix blocked before PR","slug":"stock-mxz0fjcf","reason":"Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete."}
+{"ts":"2026-12-22T18:01:42.766Z","level":"info","name":"overnight","msg":"cycle","cycle":8,"pass":235,"fail":0,"flaky":6,"broken":0,"next":"javascript:S8786 in agents/lib/mutation.mjs"}
+{"ts":"2026-12-22T18:01:42.767Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"sonar-mutation-mxz0g9yn","branch":"sonar-fix/sonar-mutation-mxz0g9yn","flake":"javascript:S8786 in agents/lib/mutation.mjs"}
+{"ts":"2026-12-22T18:05:14.526Z","level":"warn","name":"overnight","msg":"fix rejected; giving Tirion another try","slug":"sonar-mutation-mxz0g9yn","attempt":1,"reason":"verify failed: unrelated change: agents/lib/__tests__/mutation.test.mjs"}
+{"ts":"2026-12-22T18:08:53.177Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"sonar-mutation-mxz0g9yn","sessionId":"sess_48dbf852325ceed3"}
+{"ts":"2026-12-22T18:08:59.347Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":32,"branch":"sonar-fix/sonar-mutation-mxz0g9yn"}
+{"ts":"2026-12-22T18:09:52.503Z","level":"info","name":"overnight","msg":"gate poll","pr":32,"status":"OK"}
+{"ts":"2026-12-22T18:10:02.203Z","level":"info","name":"overnight","msg":"MERGED","pr":32,"slug":"sonar-mutation-mxz0g9yn","flake":"javascript:S8786 in agents/lib/mutation.mjs","kind":"issue","sessionId":"sess_48dbf852325ceed3","gate":"OK","reruns":"5/5"}
