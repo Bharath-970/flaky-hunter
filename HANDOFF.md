@@ -1,5 +1,8 @@
 # Flaky Hunter — Handoff
 
+> **Working notes from Dec 19, kept as history.** The [README](README.md) is current. Since then the crew got the Sonar
+> repair loop and patrol, the Saboteur, a bigger crash drill, and the animated morning report.
+
 **Project:** Flaky Hunter — an Omega agent crew that hunts flaky tests overnight, hands every fix to
 Tirion, and merges only when the SonarQube quality gate says OK.
 **Hackathon:** Night Shift (WeMakeDevs × Sonar × Future AGI). **Deadline:** Wed Dec 23, 11:59 PM IST.
