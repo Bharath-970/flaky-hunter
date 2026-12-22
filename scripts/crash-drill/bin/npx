@@ -1,4 +1,11 @@
 #!/bin/sh
-# Skips the real Sonar scan. Everything else goes to the real npx, the next one on PATH.
-case "$*" in *@sonar/scan*) exit 0;; esac
+# Skips the real Sonar scan but leaves the report file a scan leaves behind.
+# Everything else goes to the real npx, the next one on PATH.
+case "$*" in
+  *@sonar/scan*)
+    mkdir -p .scannerwork
+    echo "ceTaskId=drill" > .scannerwork/report-task.txt
+    exit 0
+    ;;
+esac
 PATH="${PATH#*:}" exec npx "$@"

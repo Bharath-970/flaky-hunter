@@ -21,11 +21,8 @@ import { rerunFileTimes, runSuite } from './lib/vitest.mjs';
 import { attemptName } from './lib/attempts.mjs';
 import { failingWithoutFix } from './lib/baseline.mjs';
 import { checkStillCatchesBugs } from './lib/mutation.mjs';
+import { issueDiffPolicy } from './lib/sonar-jobs.mjs';
 import { runCommand } from './lib/proc.mjs';
-
-if (config.googleApiKey && !process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
-  process.env.GOOGLE_API_KEY = config.googleApiKey;
-}
 
 const readState = (stateFile) => JSON.parse(readFileSync(stateFile, 'utf8'));
 const writeState = (stateFile, state) => {
@@ -151,31 +148,73 @@ const runTirionFixTool = tool({
   execute: async ({ stateFile }) => runTirionStep(stateFile)
 });
 
+/** Changed files, without the crew's own logs. */
+async function changedProductFiles() {
+  const { stdout } = await runCommand('git', ['status', '--porcelain'], { cwd: config.repoRoot });
+  return (stdout || '')
+    .split('\n')
+    .filter((line) => line.trim())
+    .map((line) => line.slice(3).trim().replace(/^"|"$/g, '').split(' -> ').pop().trim())
+    .filter((p) => !['runs/', 'coverage/', '.scannerwork/'].some((dir) => p.startsWith(dir)));
+}
+
+/** Runs the whole suite several times. Known flaky files, and files that also fail without the fix, do not count. */
+async function rerunSuite(knownFlakeFiles) {
+  const times = config.tirion.suiteRerunTimes;
+  const tolerated = new Set(knownFlakeFiles || []);
+  const unexpected = new Set();
+  let passRuns = 0;
+  let last = null;
+  for (let i = 0; i < times; i++) {
+    last = await runSuite({ cwd: config.repoRoot });
+    const failed = (last.tests || []).filter((t) => t.status === 'failed').map((t) => relative(config.repoRoot, t.file));
+    const suspects = [...new Set(failed)].filter((file) => !tolerated.has(file));
+    const alreadyFlaky = await failingWithoutFix({ repoRoot: config.repoRoot, files: suspects });
+    alreadyFlaky.forEach((file) => tolerated.add(file));
+    const broken = suspects.filter((file) => !alreadyFlaky.includes(file));
+    broken.forEach((file) => unexpected.add(file));
+    if (!broken.length && last.numPassed > 0) passRuns += 1;
+  }
+  const unexpectedFailures = [...unexpected];
+  return {
+    reruns: { file: 'full suite', times, passRuns, failRuns: times - passRuns, allPassed: passRuns === times },
+    suite: { ran: true, success: last.success, numPassed: last.numPassed, numFailed: last.numFailed, siblingFailures: [...tolerated], unexpectedFailures }
+  };
+}
+
+const NO_RUNS = { reruns: { file: 'full suite', times: 0, passRuns: 0, failRuns: 0, allPassed: false }, suite: { ran: false, unexpectedFailures: [] } };
+
+/** Judges Tirion's fix for a SonarQube issue in the crew's own code. */
+async function verifyIssueFix(stateFile, state) {
+  const { file } = state.flake;
+  const changedFiles = await changedProductFiles();
+  const { stdout: diff } = await runCommand('git', ['diff', state.baseRef || 'HEAD', '--', file], { cwd: config.repoRoot });
+  const diffPolicy = issueDiffPolicy({ changedFiles, file, diff: diff || '' });
+  const { reruns, suite } = diffPolicy.ok ? await rerunSuite(state.knownFlakeFiles) : NO_RUNS;
+  const bugCheck = { ok: diffPolicy.ok, reason: 'no test was touched, so the tests catch what they caught before', required: [], missed: [] };
+  const verifyOk = diffPolicy.ok && reruns.allPassed;
+  writeState(stateFile, {
+    ...state, diffPolicy, reruns, suite, unexpectedFailures: suite.unexpectedFailures, bugCheck, verifyOk, phase: 'verified'
+  });
+  appendJsonl(join(config.paths.runsDir, 'pipeline.jsonl'), {
+    ts: new Date().toISOString(), event: 'verified', slug: state.slug, verifyOk, target: file,
+    reruns: `${reruns.passRuns}/${reruns.times}`, unexpectedFailures: suite.unexpectedFailures, diffPolicy: diffPolicy.detail
+  });
+  return { ok: verifyOk, diffPolicy, reruns, suite };
+}
+
 export async function runVerify(stateFile) {
   const state = readState(stateFile);
     // Tirion never finished, so there is no fix to judge.
     if (state.rateLimit) return { ok: false, rateLimited: true };
+    if (state.flake.kind === 'issue') return verifyIssueFix(stateFile, state);
     const f = state.flake;
-    const diff = await runCommand('git', ['status', '--porcelain'], { cwd: config.repoRoot });
-    const trackedPaths = [];
-    const untrackedPaths = [];
-    for (const line of (diff.stdout || '').split('\n')) {
-      if (!line.trim()) continue;
-      const status = line.slice(0, 2);
-      const p = line.slice(3).trim().replace(/^"|"$/g, '');
-      let cleanPath = p;
-      if (status.includes('R')) cleanPath = (cleanPath.split(' -> ').pop() || '').trim();
-      if (status === '??') {
-        untrackedPaths.push(cleanPath);
-      } else {
-        trackedPaths.push(cleanPath);
-      }
-    }
-    const isNoise = (p) => p.startsWith('runs/') || p.startsWith('coverage/') || p.startsWith('.scannerwork/');
-    const productChanges = [...trackedPaths, ...untrackedPaths].filter((p) => !isNoise(p));
+    // A second round, after SonarQube objected, builds on a commit. Judge the whole fix against the original.
+    const baseRef = state.baseRef || 'HEAD';
+    const productChanges = await changedProductFiles();
     const onlyTests = productChanges.length > 0 && productChanges.every((p) => p.startsWith('tests/'));
     const nonTestChanges = productChanges.filter((p) => !p.startsWith('tests/'));
-    const diffText = await runCommand('git', ['diff', '--', 'tests/'], { cwd: config.repoRoot });
+    const diffText = await runCommand('git', ['diff', baseRef, '--', 'tests/'], { cwd: config.repoRoot });
     const d = diffText.stdout || '';
     const weakened = /^\+.*(\.skip\(|\.only\(|\.todo\(|expect\(true\))/m.test(d);
     const deletedTest = /^-.*(test|it)\(/.test(d) && !/^\+.*(test|it)\(/.test(d);
@@ -240,7 +279,7 @@ export async function runVerify(stateFile) {
 
     let bugCheck = null;
     if (diffPolicy.ok && suiteOk) {
-      const originalTest = await runCommand('git', ['show', `HEAD:${targetRel}`], { cwd: config.repoRoot });
+      const originalTest = await runCommand('git', ['show', `${baseRef}:${targetRel}`], { cwd: config.repoRoot });
       const fixedTestText = readFileSync(join(config.repoRoot, targetRel), 'utf8');
       bugCheck = await checkStillCatchesBugs({
         repoRoot: config.repoRoot,

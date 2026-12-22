@@ -1,0 +1,11 @@
+{
+  "why": "These tests were made flaky on purpose, so that a night's work can be checked against a known answer. Nothing in the crew's prompts mentions this file: it has to find, diagnose and fix them like any other flaky test. The morning dashboard reads it to say which fixes were planted.",
+  "tests": {
+    "tests/notify.test.mjs": "channels are notified in order",
+    "tests/cache.test.mjs": "a cached price is still there after another lookup",
+    "tests/coupons.test.mjs": "a new customer can redeem WELCOME",
+    "tests/raffle.test.mjs": "the raffle draws different winners",
+    "tests/stock.test.mjs": "stock is reserved while the warehouse is shaky",
+    "tests/price.test.mjs": "a price arrives within the page budget"
+  }
+}

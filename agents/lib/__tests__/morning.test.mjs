@@ -133,3 +133,12 @@ describe('morningSummary', () => {
     expect(linesNoMerges.join('\n')).toContain('- No flaky tests fixed.');
   });
 });
+
+describe('SonarQube issues in the summary', () => {
+  it('counts them apart from flaky tests', () => {
+    const merges = [{ flake: 'a', pr: 1, gate: 'OK' }, { flake: 'S1 in agents/lib/a.mjs', kind: 'issue', pr: 2, gate: 'OK' }];
+    const text = morningSummary({ startedAt: '2026-03-08T08:00:00.000Z', endIso: '2026-03-08T09:00:00.000Z', hours: 1, cycles: 3, merges, refusals: [], events: [], timeZone: 'UTC' }).join('\n');
+    expect(text).toContain('- 1 flaky test fixed and merged: a (#1).');
+    expect(text).toContain("- 1 SonarQube issue in the crew's own code fixed and merged: S1 in agents/lib/a.mjs (#2).");
+  });
+});

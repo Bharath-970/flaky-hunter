@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { config } from './env.mjs';
 import { runCommand, sleep } from './proc.mjs';
@@ -78,6 +78,28 @@ export async function pollGate({ pullRequest, timeoutMs = 180000, intervalMs = 6
   }
 }
 
+/** The scanner leaves this file behind only after it has uploaded a report. */
+function uploadedTaskId(taskFile) {
+  if (!existsSync(taskFile)) return null;
+  return /^ceTaskId=(.+)$/m.exec(readFileSync(taskFile, 'utf8'))?.[1].trim() || null;
+}
+
+/** Waits until SonarQube has processed one uploaded report. Resolves true only if that worked. */
+export async function waitForAnalysis(taskId, { timeoutMs = 300000, intervalMs = 4000 } = {}) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const status = await apiGet(`/api/ce/task?id=${encodeURIComponent(taskId)}`).then((r) => r.task?.status, () => null);
+    if (status === 'SUCCESS') return true;
+    if (status === 'FAILED' || status === 'CANCELED') return false;
+    await sleep(intervalMs);
+  }
+  return false;
+}
+
+/**
+ * `analysed` tells whether SonarQube processed THIS scan. Without it the gate on the server may still
+ * describe an earlier commit of the pull request, so nothing may be merged on it.
+ */
 export async function runPrScan({
   pr,
   branch,
@@ -103,14 +125,18 @@ export async function runPrScan({
   if (lcovPath && existsSync(lcovPath)) {
     args.push(`-Dsonar.javascript.lcov.reportPaths=${lcovPath}`);
   }
+  const taskFile = join(cwd, '.scannerwork', 'report-task.txt');
+  rmSync(taskFile, { force: true });
   const res = await runCommand('npx', args, {
     cwd,
     timeoutMs,
     env: { SONAR_TOKEN: config.sonar.token || '' }
   });
+  const taskId = res.code === 0 ? uploadedTaskId(taskFile) : null;
   return {
     code: res.code,
     timedOut: res.timedOut,
+    analysed: taskId ? await waitForAnalysis(taskId) : false,
     stdoutTail: (res.stdout || '').slice(-1200),
     stderrTail: (res.stderr || '').slice(-800)
   };

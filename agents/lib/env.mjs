@@ -50,6 +50,9 @@ if (!googleApiKey) {
   }
 }
 
+// Omega reads the key from the environment.
+if (googleApiKey && !process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) process.env.GOOGLE_API_KEY = googleApiKey;
+
 const host = process.env.SONAR_HOST || 'https://sonarcloud.io';
 const token = process.env.SONAR_TOKEN;
 const org = process.env.SONAR_ORG || 'bharath-970';
@@ -68,6 +71,7 @@ const paths = Object.freeze({
   stateDir: join(runsDir, 'state'),
   ledgerFile: join(runsDir, 'ledger.json'),
   reportFile: join(runsDir, 'REPORT.md'),
+  dashboardFile: join(runsDir, 'dashboard.html'),
   traceFile: join(runsDir, 'omega-trace.jsonl'),
   journalFile: join(runsDir, 'state', 'journal.jsonl'),
   checkpointFile: join(runsDir, 'state', 'checkpoint.json')
@@ -79,7 +83,8 @@ const tirion = Object.freeze({
   maxFixAttempts: 2,
   rerunTimes: 20,
   suiteRerunTimes: 5,
-  maxFlakesPerNight: 6,
+  maxFlakesPerNight: 10,
+  maxIssuesPerNight: 3,
   runWindowHours: 6.25
 });
 
