@@ -53,7 +53,7 @@ const EXAM = {
 export function parseSourceImports(testText, file) {
   const testDir = dirname(file);
   const found = [];
-  const regex = /import\s*\{([^\\}]*)\}\s*from\s*(?:'([^'\n]+)'|"([^"\n]+)")/g;
+  const regex = /import\s*\{([^}]*)\}\s*from\s*(?:'([^'\n]+)'|"([^"\n]+)")/g;
   for (const match of testText.matchAll(regex)) {
     const clause = match[1];
     const from = match[2] || match[3];
