@@ -16,19 +16,21 @@ function formatTime(isoStr, timeZone) {
 
 const plural = (n, one, many) => (n === 1 ? `1 ${one}` : `${n} ${many}`);
 
+const named = (list) => list.map((m) => `${m.flake || m.test || 'unknown'}${m.pr ? ` (#${m.pr})` : ''}`).join(', ');
+
 function mergeLines({ merges }) {
-  const mList = Array.isArray(merges) ? merges : [];
-  if (mList.length === 0) {
-    return ['- No flaky tests fixed.'];
+  const all = Array.isArray(merges) ? merges : [];
+  const issues = all.filter((m) => m.kind === 'issue');
+  const tests = all.filter((m) => m.kind !== 'issue');
+  const lines = [
+    tests.length
+      ? `- ${plural(tests.length, 'flaky test fixed and merged', 'flaky tests fixed and merged')}: ${named(tests)}.`
+      : '- No flaky tests fixed.'
+  ];
+  if (issues.length) {
+    lines.push(`- ${plural(issues.length, "SonarQube issue in the crew's own code fixed and merged", "SonarQube issues in the crew's own code fixed and merged")}: ${named(issues)}.`);
   }
-  const parts = mList.map((m) => {
-    const testName = m.flake || m.test || 'unknown';
-    if (m.pr !== undefined && m.pr !== null && m.pr !== '') {
-      return `${testName} (#${m.pr})`;
-    }
-    return testName;
-  });
-  return [`- ${plural(mList.length, 'flaky test fixed and merged', 'flaky tests fixed and merged')}: ${parts.join(', ')}.`];
+  return lines;
 }
 
 function refusalLines({ refusals, merges }) {

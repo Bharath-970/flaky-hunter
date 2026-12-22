@@ -55,11 +55,6 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
     return ts && Date.parse(ts) >= startMs;
   });
 
-  const lastCycleTs = inWindowCycles[inWindowCycles.length - 1]?.ts;
-  const endIso = lastCycleTs || now;
-  const endMs = Date.parse(endIso);
-  const hours = Number(((Math.max(0, endMs - startMs)) / 36e5).toFixed(1));
-
   const inWindowMerges = (merges || []).filter((m) => {
     const ts = m?.ts;
     return ts && Date.parse(ts) >= startMs;
@@ -76,6 +71,14 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
     const ts = e?.ts;
     return ts && Date.parse(ts) >= startMs;
   });
+
+  const lastCycleTs = inWindowCycles[inWindowCycles.length - 1]?.ts;
+  const lastEventTs = inWindowEvents[inWindowEvents.length - 1]?.ts;
+  const endIso = lastCycleTs && lastEventTs
+    ? (Date.parse(lastCycleTs) > Date.parse(lastEventTs) ? lastCycleTs : lastEventTs)
+    : (lastCycleTs || lastEventTs || now);
+  const endMs = Date.parse(endIso);
+  const hours = Number(((Math.max(0, endMs - startMs)) / 36e5).toFixed(1));
 
   const inWindowLedger = (ledgerEntries || []).filter((l) => {
     const ts = l?.recordedAt || l?.ts;
@@ -176,6 +179,7 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
 
   lines.push('');
   lines.push('## Evidence index');
+  lines.push('- runs/dashboard.html — the same night as a page, drawn by the Reporter agent workflow');
   lines.push('- runs/cycles.jsonl — timestamped suite cycles');
   lines.push('- runs/pipeline.jsonl — detect/fix/verify/gate/merge events');
   lines.push('- runs/tirion/ — Tirion JSONL streams + session exports (redacted)');

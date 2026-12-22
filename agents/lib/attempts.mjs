@@ -31,8 +31,8 @@ export function nextAttemptState(flakeState, reason, patch) {
   };
 }
 
-/** Undoes edits under tests/ and src/, keeping a copy: tracked ones as a patch, new files moved. */
-export async function setAsideEdits({ repoRoot, outDir, name }) {
+/** Undoes edits under `paths`, keeping a copy: tracked ones as a patch, new files moved. */
+export async function setAsideEdits({ repoRoot, outDir, name, paths = ['tests', 'src'] }) {
   if (!repoRoot) throw new Error('setAsideEdits needs repoRoot');
   const git = async (...args) => {
     const res = await runCommand('git', ['-C', repoRoot, ...args], { cwd: repoRoot });
@@ -40,14 +40,14 @@ export async function setAsideEdits({ repoRoot, outDir, name }) {
     return res.stdout;
   };
   mkdirSync(outDir, { recursive: true });
-  const patch = await git('diff', 'HEAD', '--', 'tests', 'src');
+  const patch = await git('diff', 'HEAD', '--', ...paths);
   if (patch) writeFileSync(join(outDir, `${name}.patch`), patch);
-  const untracked = (await git('ls-files', '-z', '--others', '--exclude-standard', '--', 'tests', 'src')).split('\0');
+  const untracked = (await git('ls-files', '-z', '--others', '--exclude-standard', '--', ...paths)).split('\0');
   for (const file of untracked.filter(Boolean)) {
     const target = join(outDir, name, file);
     mkdirSync(dirname(target), { recursive: true });
     renameSync(join(repoRoot, file), target);
   }
-  await git('checkout', 'HEAD', '--', 'tests', 'src');
+  await git('checkout', 'HEAD', '--', ...paths);
   return patch;
 }

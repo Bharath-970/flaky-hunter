@@ -177,4 +177,26 @@ describe('buildReport', () => {
     expect(retried.markdown).toContain('- f: REFUSED at verify (attempt 1): weak');
     expect(retried.json).toMatchObject({ deferred: 0, retries: 1 });
   });
+
+  it('makes endIso the later of the last cycle and last event in the window', () => {
+    const startedAt = '2026-03-08T10:00:00.000Z';
+    const state = { startedAt };
+    const cycles = [
+      { ts: '2026-03-08T10:05:00.000Z' }
+    ];
+    const events = [
+      { ts: '2026-03-08T10:15:00.000Z', event: 'some_event' }
+    ];
+    const report = buildReport({
+      state,
+      cycles,
+      merges: [],
+      refusals: [],
+      events,
+      ledgerEntries: [],
+      mainGate: 'OK',
+      now: '2026-03-08T11:00:00.000Z'
+    });
+    expect(report.json.window.hours).toBe(0.3); // 10:00 to 10:15 is 15 mins = 0.3 hours
+  });
 });
