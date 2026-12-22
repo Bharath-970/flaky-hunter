@@ -1,0 +1,18 @@
+diff --git a/tests/cache.test.mjs b/tests/cache.test.mjs
+index 687371f..6117a89 100644
+--- a/tests/cache.test.mjs
++++ b/tests/cache.test.mjs
+@@ -1,10 +1,12 @@
+-import { test, expect } from "vitest";
++import { test, expect, vi } from "vitest";
+ import { createCache, fetchPrice } from "../src/orders.mjs";
+ 
+ test("a cached price is still there after another lookup", async () => {
+   const cache = createCache(20);
+   cache.set("mug", 300);
++  vi.spyOn(globalThis, "setTimeout").mockImplementation((fn) => fn());
+   const lamp = await fetchPrice("lamp");
++  vi.restoreAllMocks();
+   expect(lamp).toEqual({ sku: "lamp", cents: 400 });
+   expect(cache.get("mug")).toBe(300);
+ });

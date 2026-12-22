@@ -4,16 +4,19 @@
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-price-mxyzpsn2",
+  "runId": "fix-cache-mxyzvl6l",
   "processed": [
     "a new customer can redeem WELCOME",
-    "a price arrives within the page budget"
+    "a price arrives within the page budget",
+    "a cached price is still there after another lookup"
   ],
   "merged": [
     "a new customer can redeem WELCOME",
     "a price arrives within the page budget"
   ],
-  "blocked": [],
-  "cycles": 3,
-  "lastCycleAt": "2026-12-22T17:41:07.261Z"
+  "blocked": [
+    "a cached price is still there after another lookup"
+  ],
+  "cycles": 4,
+  "lastCycleAt": "2026-12-22T17:45:37.532Z"
 }

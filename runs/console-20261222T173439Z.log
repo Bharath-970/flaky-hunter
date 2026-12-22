@@ -13,3 +13,8 @@
 [2026-12-22T17:44:35.030Z] INFO overnight: running Sonar PR scan + gate {"pr":29,"branch":"flaky-fix/price-mxyzpsn2"}
 [2026-12-22T17:45:01.654Z] INFO overnight: gate poll {"pr":29,"status":"OK"}
 [2026-12-22T17:45:09.786Z] INFO overnight: MERGED {"ts":"2026-12-22T17:45:09.786Z","pr":29,"slug":"price-mxyzpsn2","flake":"a price arrives within the page budget","kind":"flake","sessionId":"sess_6bb7a74020e4480c","gate":"OK","reruns":"20/20"}
+[2026-12-22T17:45:13.221Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 3 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+[2026-12-22T17:45:37.533Z] INFO overnight: cycle {"cycle":4,"pass":232,"fail":3,"flaky":5,"broken":1,"next":"a cached price is still there after another lookup"}
+[2026-12-22T17:45:37.533Z] INFO overnight: setting up fix branch {"slug":"cache-mxyzvl6l","branch":"flaky-fix/cache-mxyzvl6l","flake":"a cached price is still there after another lookup"}
+[2026-12-22T17:49:23.707Z] WARN overnight: fix rejected; giving Tirion another try {"slug":"cache-mxyzvl6l","attempt":1,"reason":"verify failed: fix no longer catches: fetchPrice:slow"}
+[2026-12-22T17:52:21.293Z] WARN overnight: fix blocked before PR {"slug":"cache-mxyzvl6l","reason":"verify failed: fix no longer catches: fetchPrice:slow"}
