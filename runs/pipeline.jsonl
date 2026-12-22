@@ -612,3 +612,8 @@
 {"ts":"2026-12-22T17:56:54.584Z","event":"verified","slug":"notify-mxz04vwt","verifyOk":true,"reruns":"20/20","target":"tests/notify.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 3/3 deliberate breakages","calmSeeds":[7,11,14],"checked":8,"required":["notifyAll:throw","notifyAll:reverse","notifyAll:drop"],"missed":[]}}
 {"ts":"2026-12-22T17:57:28.154Z","event":"sonar_scan","slug":"notify-mxz04vwt","pr":30,"code":0,"timedOut":false,"analysed":true}
 {"ts":"2026-12-22T17:57:36.919Z","event":"merged","pr":30,"slug":"notify-mxz04vwt","flake":"channels are notified in order","kind":"flake","sessionId":"sess_414d0749498e67ae","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-22T17:58:03.786Z","event":"cycle","cycle":6,"pass":234,"fail":1,"flaky":6,"broken":0}
+{"ts":"2026-12-22T17:58:21.021Z","event":"request_prepared","slug":"raffle-mxz0bkzv","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/raffle-mxz0bkzv-request.md"}
+{"ts":"2026-12-22T17:59:56.051Z","event":"verified","slug":"raffle-mxz0bkzv","verifyOk":true,"reruns":"20/20","target":"tests/raffle.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 2/2 deliberate breakages","calmSeeds":[3,8,9],"checked":8,"required":["drawWinners:throw","drawWinners:drop"],"missed":[]}}
+{"ts":"2026-12-22T18:00:31.978Z","event":"sonar_scan","slug":"raffle-mxz0bkzv","pr":31,"code":0,"timedOut":false,"analysed":true}
+{"ts":"2026-12-22T18:00:40.829Z","event":"merged","pr":31,"slug":"raffle-mxz0bkzv","flake":"the raffle draws different winners","kind":"flake","sessionId":"sess_34fcb43b01cc9f45","gate":"OK","reruns":"20/20"}

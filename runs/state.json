@@ -4,21 +4,23 @@
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-notify-mxz04vwt",
+  "runId": "fix-raffle-mxz0bkzv",
   "processed": [
     "a new customer can redeem WELCOME",
     "a price arrives within the page budget",
     "a cached price is still there after another lookup",
-    "channels are notified in order"
+    "channels are notified in order",
+    "the raffle draws different winners"
   ],
   "merged": [
     "a new customer can redeem WELCOME",
     "a price arrives within the page budget",
-    "channels are notified in order"
+    "channels are notified in order",
+    "the raffle draws different winners"
   ],
   "blocked": [
     "a cached price is still there after another lookup"
   ],
-  "cycles": 5,
-  "lastCycleAt": "2026-12-22T17:52:51.340Z"
+  "cycles": 6,
+  "lastCycleAt": "2026-12-22T17:58:03.785Z"
 }
