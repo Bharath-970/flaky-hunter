@@ -192,7 +192,7 @@ export function collectFacts({ startedAt, cycles = [], merges = [], refusals = [
   for (const slug of Object.keys(costs)) {
     const c = costs[slug];
     const val = typeof c === 'number' ? c : (c?.usd ?? null);
-    if (val !== null && !isNaN(val)) {
+    if (val !== null && !Number.isNaN(val)) {
       totalUsd += val;
       hasCost = true;
     }
