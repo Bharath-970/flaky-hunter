@@ -1,0 +1,63 @@
+{
+  "protocol": "omega-evidence-proof/v0",
+  "status": "passed",
+  "generatedAt": "2026-12-22T17:57:28.991Z",
+  "surface": "flaky-hunter-merge",
+  "subject": {
+    "kind": "pull_request",
+    "id": "30",
+    "ref": "pr-30"
+  },
+  "checks": [
+    {
+      "id": "independent-reruns",
+      "status": "passed",
+      "assertions": [
+        "target file 20/20 runs passed"
+      ]
+    },
+    {
+      "id": "full-suite",
+      "status": "passed",
+      "assertions": [
+        "full suite passed=235 failed=0; unexpected regressions: 0"
+      ]
+    },
+    {
+      "id": "sonar-gate",
+      "status": "passed",
+      "assertions": [
+        "quality gate OK"
+      ]
+    },
+    {
+      "id": "diff-policy",
+      "status": "passed",
+      "assertions": [
+        "tests-only diff, no skips/deletions"
+      ]
+    },
+    {
+      "id": "still-catches-bugs",
+      "status": "passed",
+      "assertions": [
+        "caught 3/3 deliberate breakages"
+      ]
+    }
+  ],
+  "evidenceRefs": {
+    "gate": [
+      "runs/gate/pr-30.json"
+    ],
+    "tirion": [
+      "runs/tirion/notify-mxz04vwt-events.jsonl"
+    ],
+    "session": [
+      "tirion-session:sess_414d0749498e67ae"
+    ]
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "cd204582f1e0b751c0eb0bc06bb47b365a62ff5b63477af2f4812210aba13cde"
+  }
+}

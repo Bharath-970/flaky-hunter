@@ -663,3 +663,9 @@
 {"ts":"2026-12-22T17:45:37.533Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"cache-mxyzvl6l","branch":"flaky-fix/cache-mxyzvl6l","flake":"a cached price is still there after another lookup"}
 {"ts":"2026-12-22T17:49:23.707Z","level":"warn","name":"overnight","msg":"fix rejected; giving Tirion another try","slug":"cache-mxyzvl6l","attempt":1,"reason":"verify failed: fix no longer catches: fetchPrice:slow"}
 {"ts":"2026-12-22T17:52:21.293Z","level":"warn","name":"overnight","msg":"fix blocked before PR","slug":"cache-mxyzvl6l","reason":"verify failed: fix no longer catches: fetchPrice:slow"}
+{"ts":"2026-12-22T17:52:51.341Z","level":"info","name":"overnight","msg":"cycle","cycle":5,"pass":233,"fail":2,"flaky":6,"broken":0,"next":"channels are notified in order"}
+{"ts":"2026-12-22T17:52:51.341Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"notify-mxz04vwt","branch":"flaky-fix/notify-mxz04vwt","flake":"channels are notified in order"}
+{"ts":"2026-12-22T17:56:54.589Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"notify-mxz04vwt","sessionId":"sess_414d0749498e67ae"}
+{"ts":"2026-12-22T17:57:01.086Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":30,"branch":"flaky-fix/notify-mxz04vwt"}
+{"ts":"2026-12-22T17:57:28.541Z","level":"info","name":"overnight","msg":"gate poll","pr":30,"status":"OK"}
+{"ts":"2026-12-22T17:57:36.919Z","level":"info","name":"overnight","msg":"MERGED","pr":30,"slug":"notify-mxz04vwt","flake":"channels are notified in order","kind":"flake","sessionId":"sess_414d0749498e67ae","gate":"OK","reruns":"20/20"}
