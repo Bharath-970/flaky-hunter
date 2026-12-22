@@ -643,3 +643,11 @@
 {"ts":"2026-12-21T06:25:40.046Z","level":"info","name":"overnight","msg":"cycle","cycle":14,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
 {"ts":"2026-12-21T06:25:48.622Z","level":"info","name":"overnight","msg":"cycle","cycle":15,"pass":105,"fail":0,"flaky":0,"broken":0,"next":null}
 {"ts":"2026-12-21T06:25:53.658Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":16,"refusals":7}
+{"ts":"2026-12-22T17:34:41.984Z","level":"info","name":"overnight","msg":"overnight start","hours":8,"maxFlakes":10,"intervalMs":120000,"startedAt":"2026-12-22T17:34:41.982Z"}
+{"ts":"2026-12-22T17:35:14.967Z","level":"info","name":"overnight","msg":"cycle","cycle":1,"pass":232,"fail":3,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-22T17:37:38.808Z","level":"info","name":"overnight","msg":"cycle","cycle":2,"pass":232,"fail":3,"flaky":2,"broken":0,"next":"a new customer can redeem WELCOME"}
+{"ts":"2026-12-22T17:37:38.809Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"coupons-mxyzlbsp","branch":"flaky-fix/coupons-mxyzlbsp","flake":"a new customer can redeem WELCOME"}
+{"ts":"2026-12-22T17:40:01.366Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"coupons-mxyzlbsp","sessionId":"sess_4414ea9bcfbedfc2"}
+{"ts":"2026-12-22T17:40:07.836Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":28,"branch":"flaky-fix/coupons-mxyzlbsp"}
+{"ts":"2026-12-22T17:40:32.960Z","level":"info","name":"overnight","msg":"gate poll","pr":28,"status":"OK"}
+{"ts":"2026-12-22T17:40:40.734Z","level":"info","name":"overnight","msg":"MERGED","pr":28,"slug":"coupons-mxyzlbsp","flake":"a new customer can redeem WELCOME","kind":"flake","sessionId":"sess_4414ea9bcfbedfc2","gate":"OK","reruns":"20/20"}

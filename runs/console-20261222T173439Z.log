@@ -1,0 +1,8 @@
+[2026-12-22T17:34:41.984Z] INFO overnight: overnight start {"hours":8,"maxFlakes":10,"intervalMs":120000,"startedAt":"2026-12-22T17:34:41.982Z"}
+[2026-12-22T17:35:14.967Z] INFO overnight: cycle {"cycle":1,"pass":232,"fail":3,"flaky":0,"broken":0,"next":null}
+[2026-12-22T17:37:38.808Z] INFO overnight: cycle {"cycle":2,"pass":232,"fail":3,"flaky":2,"broken":0,"next":"a new customer can redeem WELCOME"}
+[2026-12-22T17:37:38.809Z] INFO overnight: setting up fix branch {"slug":"coupons-mxyzlbsp","branch":"flaky-fix/coupons-mxyzlbsp","flake":"a new customer can redeem WELCOME"}
+[2026-12-22T17:40:01.366Z] INFO overnight: verify green; committing fix and opening PR {"slug":"coupons-mxyzlbsp","sessionId":"sess_4414ea9bcfbedfc2"}
+[2026-12-22T17:40:07.836Z] INFO overnight: running Sonar PR scan + gate {"pr":28,"branch":"flaky-fix/coupons-mxyzlbsp"}
+[2026-12-22T17:40:32.960Z] INFO overnight: gate poll {"pr":28,"status":"OK"}
+[2026-12-22T17:40:40.734Z] INFO overnight: MERGED {"ts":"2026-12-22T17:40:40.734Z","pr":28,"slug":"coupons-mxyzlbsp","flake":"a new customer can redeem WELCOME","kind":"flake","sessionId":"sess_4414ea9bcfbedfc2","gate":"OK","reruns":"20/20"}

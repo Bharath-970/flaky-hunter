@@ -1,13 +1,17 @@
 {
-  "startedAt": "2026-12-21T06:08:28.445Z",
-  "phase": "done",
+  "startedAt": "2026-12-22T17:34:41.982Z",
+  "phase": "idle",
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": null,
-  "processed": [],
-  "merged": [],
+  "runId": "fix-coupons-mxyzlbsp",
+  "processed": [
+    "a new customer can redeem WELCOME"
+  ],
+  "merged": [
+    "a new customer can redeem WELCOME"
+  ],
   "blocked": [],
-  "cycles": 15,
-  "lastCycleAt": "2026-12-21T06:25:48.622Z"
+  "cycles": 2,
+  "lastCycleAt": "2026-12-22T17:37:38.807Z"
 }
