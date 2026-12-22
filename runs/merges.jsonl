@@ -19,3 +19,4 @@
 {"ts":"2026-12-22T17:57:36.919Z","pr":30,"slug":"notify-mxz04vwt","flake":"channels are notified in order","kind":"flake","sessionId":"sess_414d0749498e67ae","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-22T18:00:40.829Z","pr":31,"slug":"raffle-mxz0bkzv","flake":"the raffle draws different winners","kind":"flake","sessionId":"sess_34fcb43b01cc9f45","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-22T18:10:02.203Z","pr":32,"slug":"sonar-mutation-mxz0g9yn","flake":"javascript:S8786 in agents/lib/mutation.mjs","kind":"issue","sessionId":"sess_48dbf852325ceed3","gate":"OK","reruns":"5/5"}
+{"ts":"2026-12-22T18:36:34.241Z","pr":33,"slug":"sonar-run-facts-mxz1jy79","flake":"javascript:S7773 in agents/lib/run-facts.mjs","kind":"issue","sessionId":"sess_69960213803db01b","gate":"OK","reruns":"5/5"}

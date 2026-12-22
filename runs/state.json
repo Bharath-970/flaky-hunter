@@ -4,7 +4,7 @@
   "currentFlake": null,
   "currentSlug": null,
   "branch": null,
-  "runId": "fix-sonar-mutation-mxz0g9yn",
+  "runId": "fix-sonar-run-facts-mxz1jy79",
   "processed": [
     "a new customer can redeem WELCOME",
     "a price arrives within the page budget",
@@ -12,23 +12,28 @@
     "channels are notified in order",
     "the raffle draws different winners",
     "stock is reserved while the warehouse is shaky",
-    "javascript:S8786 in agents/lib/mutation.mjs"
+    "javascript:S8786 in agents/lib/mutation.mjs",
+    "javascript:S7773 in agents/lib/run-facts.mjs"
   ],
   "merged": [
     "a new customer can redeem WELCOME",
     "a price arrives within the page budget",
     "channels are notified in order",
     "the raffle draws different winners",
-    "javascript:S8786 in agents/lib/mutation.mjs"
+    "javascript:S8786 in agents/lib/mutation.mjs",
+    "javascript:S7773 in agents/lib/run-facts.mjs"
   ],
   "blocked": [
     "a cached price is still there after another lookup",
     "stock is reserved while the warehouse is shaky"
   ],
-  "cycles": 8,
-  "lastCycleAt": "2026-12-22T18:01:42.091Z",
-  "lastPatrolAt": "2026-12-22T18:01:42.092Z",
+  "cycles": 18,
+  "lastCycleAt": "2026-12-22T18:32:32.732Z",
+  "lastPatrolAt": "2026-12-22T18:32:32.733Z",
   "sonarJobs": [
-    "javascript:S8786 in agents/lib/mutation.mjs"
-  ]
+    "javascript:S8786 in agents/lib/mutation.mjs",
+    "javascript:S7773 in agents/lib/run-facts.mjs"
+  ],
+  "lastSabotageAt": "2026-12-22T18:22:42.608Z",
+  "sabotages": 2
 }

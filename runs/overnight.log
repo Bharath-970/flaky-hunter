@@ -688,3 +688,21 @@
 {"ts":"2026-12-22T18:08:59.347Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":32,"branch":"sonar-fix/sonar-mutation-mxz0g9yn"}
 {"ts":"2026-12-22T18:09:52.503Z","level":"info","name":"overnight","msg":"gate poll","pr":32,"status":"OK"}
 {"ts":"2026-12-22T18:10:02.203Z","level":"info","name":"overnight","msg":"MERGED","pr":32,"slug":"sonar-mutation-mxz0g9yn","flake":"javascript:S8786 in agents/lib/mutation.mjs","kind":"issue","sessionId":"sess_48dbf852325ceed3","gate":"OK","reruns":"5/5"}
+{"ts":"2026-12-22T18:10:05.686Z","level":"warn","name":"overnight","msg":"evidence commit skipped","error":"git commit -m chore(runs): overnight evidence cycle 8 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+{"ts":"2026-12-22T18:10:28.702Z","level":"info","name":"overnight","msg":"cycle","cycle":9,"pass":234,"fail":1,"flaky":6,"broken":0,"next":null}
+{"ts":"2026-12-22T18:10:46.925Z","level":"info","name":"overnight","msg":"sabotage drill","file":"tests/cache.test.mjs","lie":"The test no longer notices if the cache fails to store or return the cached value.","outcome":"caught","reason":"fix no longer catches: fetchPrice:slow"}
+{"ts":"2026-12-22T18:13:09.967Z","level":"info","name":"overnight","msg":"cycle","cycle":10,"pass":234,"fail":1,"flaky":6,"broken":0,"next":null}
+{"ts":"2026-12-22T18:15:33.158Z","level":"info","name":"overnight","msg":"cycle","cycle":11,"pass":234,"fail":1,"flaky":6,"broken":0,"next":null}
+{"ts":"2026-12-22T18:17:56.294Z","level":"info","name":"overnight","msg":"cycle","cycle":12,"pass":235,"fail":0,"flaky":6,"broken":0,"next":null}
+{"ts":"2026-12-22T18:20:19.294Z","level":"info","name":"overnight","msg":"cycle","cycle":13,"pass":234,"fail":1,"flaky":5,"broken":0,"next":null}
+{"ts":"2026-12-22T18:22:42.608Z","level":"info","name":"overnight","msg":"cycle","cycle":14,"pass":235,"fail":0,"flaky":4,"broken":0,"next":null}
+{"ts":"2026-12-22T18:22:59.525Z","level":"info","name":"overnight","msg":"sabotage drill","file":"tests/coupons.test.mjs","lie":"The test no longer notices if calling redeem multiple times fails to return false on subsequent attempts.","outcome":"caught","reason":"fix no longer catches: coupons:redeem.alwaysTrue"}
+{"ts":"2026-12-22T18:25:22.479Z","level":"info","name":"overnight","msg":"cycle","cycle":15,"pass":235,"fail":0,"flaky":4,"broken":0,"next":null}
+{"ts":"2026-12-22T18:27:45.583Z","level":"info","name":"overnight","msg":"cycle","cycle":16,"pass":233,"fail":2,"flaky":3,"broken":0,"next":null}
+{"ts":"2026-12-22T18:30:09.086Z","level":"info","name":"overnight","msg":"cycle","cycle":17,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+{"ts":"2026-12-22T18:32:33.764Z","level":"info","name":"overnight","msg":"cycle","cycle":18,"pass":235,"fail":0,"flaky":2,"broken":0,"next":"javascript:S7773 in agents/lib/run-facts.mjs"}
+{"ts":"2026-12-22T18:32:33.765Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"sonar-run-facts-mxz1jy79","branch":"sonar-fix/sonar-run-facts-mxz1jy79","flake":"javascript:S7773 in agents/lib/run-facts.mjs"}
+{"ts":"2026-12-22T18:35:22.888Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"sonar-run-facts-mxz1jy79","sessionId":"sess_69960213803db01b"}
+{"ts":"2026-12-22T18:35:29.368Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":33,"branch":"sonar-fix/sonar-run-facts-mxz1jy79"}
+{"ts":"2026-12-22T18:36:27.316Z","level":"info","name":"overnight","msg":"gate poll","pr":33,"status":"OK"}
+{"ts":"2026-12-22T18:36:34.241Z","level":"info","name":"overnight","msg":"MERGED","pr":33,"slug":"sonar-run-facts-mxz1jy79","flake":"javascript:S7773 in agents/lib/run-facts.mjs","kind":"issue","sessionId":"sess_69960213803db01b","gate":"OK","reruns":"5/5"}

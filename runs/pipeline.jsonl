@@ -626,3 +626,19 @@
 {"ts":"2026-12-22T18:08:53.173Z","event":"verified","slug":"sonar-mutation-mxz0g9yn","verifyOk":true,"target":"agents/lib/mutation.mjs","reruns":"5/5","unexpectedFailures":[],"diffPolicy":"only agents/lib/mutation.mjs changed, no check silenced"}
 {"ts":"2026-12-22T18:09:52.278Z","event":"sonar_scan","slug":"sonar-mutation-mxz0g9yn","pr":32,"code":0,"timedOut":false,"analysed":true}
 {"ts":"2026-12-22T18:10:02.203Z","event":"merged","pr":32,"slug":"sonar-mutation-mxz0g9yn","flake":"javascript:S8786 in agents/lib/mutation.mjs","kind":"issue","sessionId":"sess_48dbf852325ceed3","gate":"OK","reruns":"5/5"}
+{"ts":"2026-12-22T18:10:28.702Z","event":"cycle","cycle":9,"pass":234,"fail":1,"flaky":6,"broken":0}
+{"ts":"2026-12-22T18:10:46.925Z","event":"sabotage","file":"tests/cache.test.mjs","lie":"The test no longer notices if the cache fails to store or return the cached value.","outcome":"caught","reason":"fix no longer catches: fetchPrice:slow","reruns":"20/20"}
+{"ts":"2026-12-22T18:13:09.967Z","event":"cycle","cycle":10,"pass":234,"fail":1,"flaky":6,"broken":0}
+{"ts":"2026-12-22T18:15:33.158Z","event":"cycle","cycle":11,"pass":234,"fail":1,"flaky":6,"broken":0}
+{"ts":"2026-12-22T18:17:56.294Z","event":"cycle","cycle":12,"pass":235,"fail":0,"flaky":6,"broken":0}
+{"ts":"2026-12-22T18:20:19.294Z","event":"cycle","cycle":13,"pass":234,"fail":1,"flaky":5,"broken":0}
+{"ts":"2026-12-22T18:22:42.608Z","event":"cycle","cycle":14,"pass":235,"fail":0,"flaky":4,"broken":0}
+{"ts":"2026-12-22T18:22:59.525Z","event":"sabotage","file":"tests/coupons.test.mjs","lie":"The test no longer notices if calling redeem multiple times fails to return false on subsequent attempts.","outcome":"caught","reason":"fix no longer catches: coupons:redeem.alwaysTrue","reruns":"20/20"}
+{"ts":"2026-12-22T18:25:22.479Z","event":"cycle","cycle":15,"pass":235,"fail":0,"flaky":4,"broken":0}
+{"ts":"2026-12-22T18:27:45.584Z","event":"cycle","cycle":16,"pass":233,"fail":2,"flaky":3,"broken":0}
+{"ts":"2026-12-22T18:30:09.086Z","event":"cycle","cycle":17,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:32:33.763Z","event":"sonar_patrol","open":2,"picked":"javascript:S7773 in agents/lib/run-facts.mjs"}
+{"ts":"2026-12-22T18:32:33.765Z","event":"cycle","cycle":18,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:35:22.884Z","event":"verified","slug":"sonar-run-facts-mxz1jy79","verifyOk":true,"target":"agents/lib/run-facts.mjs","reruns":"5/5","unexpectedFailures":[],"diffPolicy":"only agents/lib/run-facts.mjs changed, no check silenced"}
+{"ts":"2026-12-22T18:36:26.955Z","event":"sonar_scan","slug":"sonar-run-facts-mxz1jy79","pr":33,"code":0,"timedOut":false,"analysed":true}
+{"ts":"2026-12-22T18:36:34.241Z","event":"merged","pr":33,"slug":"sonar-run-facts-mxz1jy79","flake":"javascript:S7773 in agents/lib/run-facts.mjs","kind":"issue","sessionId":"sess_69960213803db01b","gate":"OK","reruns":"5/5"}

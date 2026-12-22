@@ -1,0 +1,75 @@
+{
+  "slug": "sonar-run-facts-mxz1jy79",
+  "branch": "sonar-fix/sonar-run-facts-mxz1jy79",
+  "flake": {
+    "kind": "issue",
+    "id": "javascript:S7773 in agents/lib/run-facts.mjs",
+    "key": "AaKervuy1LI-uMqoQds-",
+    "rule": "javascript:S7773",
+    "line": 195,
+    "message": "Prefer `Number.isNaN` over `isNaN`.",
+    "file": "agents/lib/run-facts.mjs",
+    "signatures": [
+      "Prefer `Number.isNaN` over `isNaN`."
+    ],
+    "passes": 0,
+    "failures": 0
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_69960213803db01b",
+  "pr": 33,
+  "verifyOk": true,
+  "attempts": 1,
+  "startedAt": "2026-12-22T18:32:34.694Z",
+  "knownFlakeFiles": [
+    "tests/cache.test.mjs",
+    "tests/stock.test.mjs"
+  ],
+  "sonarFindings": [
+    "agents/lib/run-facts.mjs:195 javascript:S7773: Prefer `Number.isNaN` over `isNaN`."
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/sonar-run-facts-mxz1jy79-request.md",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "In `agents/lib/run-facts.mjs` on line 195, replaced the global `isNaN()` function call with `Number.isNaN()` as requested. Verified with `npx vitest run agents/lib/__tests__/run-facts.test.mjs`.",
+  "tirionRetries": 3,
+  "tirionToolCalls": 8,
+  "rateLimit": null,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": false,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "agents/lib/run-facts.mjs"
+    ],
+    "detail": "only agents/lib/run-facts.mjs changed, no check silenced"
+  },
+  "reruns": {
+    "file": "full suite",
+    "times": 5,
+    "passRuns": 5,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": true,
+    "numPassed": 235,
+    "numFailed": 0,
+    "siblingFailures": [
+      "tests/cache.test.mjs",
+      "tests/stock.test.mjs"
+    ],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": [],
+  "bugCheck": {
+    "ok": true,
+    "reason": "no test was touched, so the tests catch what they caught before",
+    "required": [],
+    "missed": []
+  },
+  "patch": "diff --git a/agents/lib/run-facts.mjs b/agents/lib/run-facts.mjs\nindex 84d1c6b..d7be726 100644\n--- a/agents/lib/run-facts.mjs\n+++ b/agents/lib/run-facts.mjs\n@@ -192,7 +192,7 @@ export function collectFacts({ startedAt, cycles = [], merges = [], refusals = [\n   for (const slug of Object.keys(costs)) {\n     const c = costs[slug];\n     const val = typeof c === 'number' ? c : (c?.usd ?? null);\n-    if (val !== null && !isNaN(val)) {\n+    if (val !== null && !Number.isNaN(val)) {\n       totalUsd += val;\n       hasCost = true;\n     }\n"
+}

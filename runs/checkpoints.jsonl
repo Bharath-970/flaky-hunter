@@ -216,3 +216,10 @@
 {"ts":"2026-12-22T18:08:53.175Z","phase":"after_superstep","superstep":4,"next":["final"]}
 {"ts":"2026-12-22T18:08:53.176Z","phase":"after_superstep","superstep":5,"next":[]}
 {"ts":"2026-12-22T18:08:53.177Z","phase":"finished","superstep":5,"next":[]}
+{"ts":"2026-12-22T18:32:34.696Z","phase":"after_superstep","superstep":0,"next":["triage"]}
+{"ts":"2026-12-22T18:32:38.858Z","phase":"after_superstep","superstep":1,"next":["prepare"]}
+{"ts":"2026-12-22T18:32:38.871Z","phase":"after_superstep","superstep":2,"next":["tirion"]}
+{"ts":"2026-12-22T18:33:25.459Z","phase":"after_superstep","superstep":3,"next":["verify"]}
+{"ts":"2026-12-22T18:35:22.887Z","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-22T18:35:22.888Z","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-22T18:35:22.888Z","phase":"finished","superstep":5,"next":[]}
