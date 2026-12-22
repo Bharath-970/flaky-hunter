@@ -16,7 +16,7 @@ export function pickPuzzle(attacks) {
 
 const code = (text, esc) => `<pre class="diff">${text.trimEnd().split('\n').map((line) => `<span>${esc(line) || ' '}</span>`).join('')}</pre>`;
 
-function puzzle(attack, esc) {
+export function puzzle(attack, esc) {
   if (!attack) return '';
   // Not always the same side, but the same one every time this page is drawn.
   const lieFirst = attack.code.length % 2 === 0;

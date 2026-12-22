@@ -12,13 +12,13 @@ export function day(iso, timeZone) {
   return new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone }).format(new Date(iso));
 }
 
-export function headline({ fixes, refused, cycles }) {
+export function headline({ fixes, refused, cycles, stillFlaky = [] }) {
   const issues = fixes.filter(isIssue).length;
   const tests = fixes.length - issues;
   const parts = [];
   if (tests) parts.push(`${count(tests, 'flaky test')} fixed.`);
   if (issues) parts.push(`${count(issues, 'Sonar issue')} fixed.`);
-  if (!fixes.length) parts.push(refused.length ? 'Nothing merged.' : 'Nothing needed fixing.');
+  if (!fixes.length) parts.push(refused.length || stillFlaky.length ? 'Nothing merged.' : 'Nothing needed fixing.');
   if (refused.length) parts.push(`${count(refused.length, 'bad fix', 'bad fixes')} refused.`);
   if (!fixes.length && !refused.length) parts.push(`${count(cycles.length, 'suite run')} checked.`);
   return parts.join(' ');
@@ -60,7 +60,7 @@ function sabotageLine(sabotage) {
   if (!sabotage?.tries) return '';
   const { tries, fooledReruns, gotThrough } = sabotage;
   const verdict = gotThrough ? `${gotThrough} of them also fooled the crew, which means our checks have a hole.` : 'None of them fooled the crew.';
-  return `While there was nothing to fix, our own Saboteur agent wrote ${count(tries, 'test')} that tried to lie. ${fooledReruns} of them passed every rerun. ${verdict}`;
+  return `While there was nothing to fix, our own Saboteur agent wrote ${count(tries, 'test')} that tried to lie, as a drill. ${fooledReruns} of them passed every rerun. ${verdict} All of them were thrown away.`;
 }
 
 /** The night in plain sentences. The Reporter agent writes from this, and its numbers are checked against it. */
@@ -71,14 +71,14 @@ export function dashboardBrief(facts, { timeZone = localZone(), planted = [] } =
   return [
     `The crew worked alone from ${clock(start, timeZone)} to ${clock(end, timeZone)}, ${hours} hours.`,
     `Summary: ${headline(facts)}`,
-    `It ran the whole test suite ${count(cycles.length, 'time')}, and ${failing} of those runs had failures. The last ${greenAtEnd} in a row were clean.`,
+    `It ran the whole test suite ${count(cycles.length, 'time')}, and ${failing} of those runs had failures.${greenAtEnd > 1 ? ` The last ${greenAtEnd} in a row were clean.` : ''}`,
     ...fixes.map(fixLine),
     ...refused.map(refusalLine),
     sabotageLine(facts.sabotage),
     ...troubles(facts, timeZone),
     onPurpose ? `${onPurpose} of the fixed tests were made flaky on purpose to test the crew.` : '',
     stillFlaky.length
-      ? `Still failing at random, so a person should look: ${stillFlaky.map((test) => test.id).join(', ')}.`
+      ? `A person should look at ${count(stillFlaky.length, 'test')} that still sometimes passes and sometimes fails. Test names: ${stillFlaky.map((test) => `"${test.id}"`).join(', ')}.`
       : 'Nothing is waiting for a person.'
   ]
     .filter(Boolean)

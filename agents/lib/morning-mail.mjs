@@ -56,12 +56,12 @@ function sabotageLines(tally) {
   return ['', rule('THE LIAR ON OUR TEAM'), ...wrap(`Our Saboteur agent wrote ${count(tries, 'test')} that tried to lie. ${fooledReruns} passed 20 of 20 reruns. ${verdict}`)];
 }
 
-export function mailText(facts, { timeZone = localZone(), note = null, link } = {}) {
+export function mailText(facts, { timeZone = localZone(), note = null, link, art = true } = {}) {
   const { start, end, hours, cycles, fixes, refused, stillFlaky, sabotage } = facts;
   const bullets = (items, bullet) => items.flatMap((item) => wrap(item, ' '.repeat(bullet.length + 3), `  ${bullet} `));
   const needs = stillFlaky.length ? stillFlaky.map((test) => `${test.id} still fails at random.`) : ['Nothing. Go get your coffee.'];
   return [
-    ...SKY, ...BANNER, '',
+    ...(art ? [...SKY, ...BANNER, ''] : []),
     `  ${day(start, timeZone)}`, `  ${clock(start, timeZone)} to ${clock(end, timeZone)}, ${hours} hours, nobody at the keyboard`, '',
     ...wrap(headline(facts).toUpperCase()), '',
     ...(note ? [...wrap(`"${note}"`), '    -- the Reporter agent', ''] : []),
@@ -72,23 +72,32 @@ export function mailText(facts, { timeZone = localZone(), note = null, link } = 
     ...sabotageLines(sabotage),
     '', rule('WHAT WENT WRONG'), ...bullets(troubles(facts, timeZone), '-'),
     '', rule('NEEDS YOU'), ...bullets(needs, '-'),
-    '', '='.repeat(WIDTH), '  Written and sent by the crew itself.', ...(link ? [`  ${link}`] : []), ''
+    '', '='.repeat(WIDTH), '  Written by the crew itself.', ...(link ? [`  ${link}`] : []), ''
   ].join('\n');
 }
 
 const HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 const COLOURS = [
-  [/^--\[.*$/, '#f2b63c'], [/^ {2}\[x\].*$/, '#a6dcb3'], [/^ {2}\[!\].*$/, '#f5b3a5'], [/^ {2}[#\s]*#[#\s]*$/, '#f0745c']
+  [/^--\[.*$/, '#f2b63c'], [/^ {2}\[x\].*$/, '#a6dcb3'], [/^ {2}\[!\].*$/, '#f5b3a5'], [/^ {2}[# ]+$/, '#f0745c']
 ];
 
-/** The same text on a night sky. Colours are inline because mail clients drop style sheets. */
-export function mailHtml(text) {
-  const lines = text.split('\n').map((line, i) => {
+/** The text as HTML with inline colours, because mail clients drop style sheets. */
+export function colourText(text, { art = true } = {}) {
+  const colourOf = (line, i) => {
+    if (art && i < SKY.length) return '#8fa0c8';
+    if (art && i < SKY.length + BANNER.length) return '#f2b63c';
+    return COLOURS.find(([pattern]) => pattern.test(line))?.[1];
+  };
+  return text.split('\n').map((line, i) => {
     const safe = line.replace(/[&<>]/g, (c) => HTML[c]);
-    const colour = i < SKY.length ? '#8fa0c8' : i < SKY.length + BANNER.length ? '#f2b63c' : COLOURS.find(([pattern]) => pattern.test(line))?.[1];
+    const colour = colourOf(line, i);
     return colour ? `<span style="color:${colour}">${safe}</span>` : safe;
-  });
-  return `<!doctype html><html><body style="margin:0;background:#10141f"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#10141f"><tr><td align="center" style="padding:24px 8px"><pre style="display:inline-block;text-align:left;margin:0;color:#ece9e0;background:#10141f;font:13px/1.35 Menlo,Consolas,'Courier New',monospace">${lines.join('\n')}</pre></td></tr></table></body></html>\n`;
+  }).join('\n');
+}
+
+/** The mail on a night sky. */
+export function mailHtml(text) {
+  return `<!doctype html><html><body style="margin:0;background:#10141f"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#10141f"><tr><td align="center" style="padding:24px 8px"><pre style="display:inline-block;text-align:left;margin:0;color:#ece9e0;background:#10141f;font:13px/1.35 Menlo,Consolas,'Courier New',monospace">${colourText(text)}</pre></td></tr></table></body></html>\n`;
 }
 
 const base64 = (text) => Buffer.from(text, 'utf8').toString('base64').replace(/.{76}/g, '$&\r\n');

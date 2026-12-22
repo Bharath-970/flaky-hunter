@@ -37,7 +37,7 @@ describe('publishDashboard', () => {
     vi.unstubAllEnvs();
     rmSync(dir, { recursive: true, force: true });
   });
-  const publish = () => publishDashboard({ startedAt: NIGHT, now: NIGHT, file });
+  const publish = () => publishDashboard({ startedAt: NIGHT, now: NIGHT, file, retryMs: 0 });
 
   it("prints the Reporter agent's note", async () => {
     modelSays('A quiet night. Nothing is waiting for you.');
@@ -56,6 +56,14 @@ describe('publishDashboard', () => {
     modelSays('We fixed 41 tests.');
     expect(await publish()).toMatchObject({ note: 'left out: not in the logs: 41' });
     expect(readFileSync(file, 'utf8')).not.toContain('<blockquote>');
+  });
+
+  it('tries again when the connection drops', async () => {
+    modelSays('A quiet night.');
+    const answer = globalThis.fetch;
+    let calls = 0;
+    vi.stubGlobal('fetch', async (...args) => ((calls += 1) === 1 ? new Response('{"error":{"message":"bad"}}', { status: 400 }) : answer(...args)));
+    expect(await publish()).toMatchObject({ by: 'Reporter agent', note: 'printed' });
   });
 
   it('still draws the page when the model is unavailable', async () => {

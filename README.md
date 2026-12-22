@@ -19,7 +19,7 @@ Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
 | Would a team leave it on? | It refuses fixes that only look right: it breaks the code on purpose, and the fixed test must still notice. [A refused fix](runs/rejected/race-mxvhef1h.patch). |
 | Pull the plug | `npm run demo`: kills the real crew mid-job and restarts it. Under two minutes, no accounts. |
 | Can you trust it? | One of our own agents, the Saboteur, spends the quiet hours writing tests that lie. The crew has to catch them (`agents/saboteur.mjs`, log in `runs/sabotage.jsonl`). |
-| Morning report | `runs/dashboard.html`, drawn by the crew at the end of each run, and an ASCII email of the same night (`runs/morning-email.txt`). |
+| Morning report | **[Watch the night as moving ASCII art](https://bharath-970.github.io/flaky-hunter/)**. The crew draws that page, an ASCII email (`runs/morning-email.txt`) and `runs/dashboard.html` at the end of each run, from the same logs. |
 
 ## What it does
 
@@ -154,7 +154,7 @@ node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overn
   in `runs/build`, including the tries that failed.
 - **CommandCode:** the first version of the orchestration: the crew, the main loop, and the Sonar and GitHub clients.
 - **Claude Code:** the bug check, the retry logic, the already-flaky check, the final crash-resume wiring, the crash
-  drill and demo, the wiring of the Sonar loop, the dashboard page and the Reporter's workflow, the Saboteur's workflow, its safety rule and second set of bugs, the morning email, the planted tests, specs and reviews for Tirion's later builds, and docs.
+  drill and demo, the wiring of the Sonar loop, the dashboard page and the Reporter's workflow, the Saboteur's workflow, its safety rule and second set of bugs, the morning email and the animated page, the planted tests, specs and reviews for Tirion's later builds, and docs.
 
 ## License
 

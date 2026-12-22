@@ -95,9 +95,9 @@ const tirion = Object.freeze({
   suiteRerunTimes: 5,
   maxFlakesPerNight: 10,
   maxIssuesPerNight: 3,
-  maxSabotagesPerNight: 30,
-  minutesBetweenSabotages: 8,
-  runWindowHours: 6.25
+  maxSabotagesPerNight: 40,
+  minutesBetweenSabotages: 10,
+  runWindowHours: 8
 });
 
 // Ensure directories exist
