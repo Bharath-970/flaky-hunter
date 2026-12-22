@@ -8,7 +8,8 @@
   "scripts": {
     "test": "vitest run",
     "overnight": "node agents/overnight.mjs",
-    "crash-drill": "node scripts/crash-drill/run.mjs"
+    "crash-drill": "node scripts/crash-drill/run.mjs",
+    "demo": "node scripts/crash-drill/run.mjs sendback:committed --show"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.4.0",
