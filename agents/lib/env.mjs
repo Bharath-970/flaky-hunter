@@ -26,13 +26,23 @@ export function parseCredsContent(content) {
   return out;
 }
 
+const credsFile = join(homedir(), '.nightshift', 'creds.env');
+
+/**
+ * The owner's mail account, read when the mail goes out. It stays out of the environment, because Tirion and
+ * every test run inherit that.
+ */
+export function mailAccount(file = credsFile) {
+  const creds = existsSync(file) ? parseCredsContent(readFileSync(file, 'utf8')) : {};
+  return { address: creds.MAIL_USER, password: creds.MAIL_APP_PASSWORD };
+}
+
 if (!process.env.SONAR_TOKEN) {
-  const credsFile = join(homedir(), '.nightshift', 'creds.env');
   if (existsSync(credsFile)) {
     try {
       const creds = parseCredsContent(readFileSync(credsFile, 'utf8'));
       for (const [key, val] of Object.entries(creds)) {
-        if (process.env[key] === undefined) process.env[key] = val;
+        if (process.env[key] === undefined && !key.startsWith('MAIL_')) process.env[key] = val;
       }
     } catch {}
   }
@@ -85,6 +95,8 @@ const tirion = Object.freeze({
   suiteRerunTimes: 5,
   maxFlakesPerNight: 10,
   maxIssuesPerNight: 3,
+  maxSabotagesPerNight: 30,
+  minutesBetweenSabotages: 8,
   runWindowHours: 6.25
 });
 

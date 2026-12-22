@@ -28,7 +28,8 @@ import { needsSonarFix, sonarFindings, sonarReason, sonarRetryState } from './li
 import { pickIssue, issueStillOpen } from './lib/sonar-jobs.mjs';
 import { buildCrew, runOrResumeFix, checkpointSaver, runVerify, runTirionStep, tirionPidFile } from './crew.mjs';
 import { buildSonarCrew } from './sonar-crew.mjs';
-import { publishDashboard } from './report-crew.mjs';
+import { mailMorningReport, publishDashboard } from './report-crew.mjs';
+import { runSabotage } from './saboteur.mjs';
 import { stopLeftover } from './lib/leftover.mjs';
 
 const runs = config.paths.runsDir;
@@ -402,6 +403,9 @@ async function generateReport(state, cycles, ledger) {
   const dashboard = await publishDashboard({ startedAt: state.startedAt, now, planted, logFile }).catch((e) => ({ error: String(e?.message || e).slice(0, 300) }));
   if (dashboard.error) log.error('dashboard failed', dashboard);
   else log.info('dashboard written', dashboard);
+  const note = dashboard.note === 'printed' ? dashboard.text : null;
+  const mail = await mailMorningReport({ startedAt: state.startedAt, now, note }).catch((e) => ({ sent: false, reason: String(e?.message || e).slice(0, 200) }));
+  log.info('morning email', mail);
   log.info('report written', { path: config.paths.reportFile, merges: merges.length, refusals: refusals.length });
 }
 
@@ -426,6 +430,33 @@ async function nextSonarJob({ state, maxIssues }) {
   return job;
 }
 
+/** With nothing to fix, an agent tries to get a lying test past the crew. Returns true if it tried. */
+async function sabotageDrill({ state, maxSabotage }) {
+  if ((state.sabotages || 0) >= maxSabotage) return false;
+  const { minutesBetweenSabotages } = config.tirion;
+  if (state.lastSabotageAt && Date.now() - Date.parse(state.lastSabotageAt) < minutesBetweenSabotages * 60000) return false;
+  state.lastSabotageAt = new Date().toISOString();
+  saveState(state);
+  try {
+    const result = await runSabotage();
+    if (!result) return false;
+    const { file, lie, outcome, reason, reruns } = result;
+    state.sabotages = (state.sabotages || 0) + 1;
+    saveState(state);
+    ev('sabotage', { file, lie, outcome, reason, reruns });
+    log.info('sabotage drill', { file, lie, outcome, reason });
+  } catch (e) {
+    const message = String(e?.message || e);
+    const limit = parseRateLimit(message);
+    // The drill must not eat into the fixes: after a model limit it waits, and nothing else is paused.
+    if (limit) state.lastSabotageAt = new Date(Date.now() + limit.waitMs).toISOString();
+    saveState(state);
+    log.warn('sabotage drill did not run', { error: message.slice(0, 200) });
+    ev('sabotage_skipped', { reason: limit ? 'model limit' : message.slice(0, 200) });
+  }
+  return true;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const get = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split('=').slice(1).join('=') : d; };
@@ -435,6 +466,7 @@ async function main() {
   const maxFlakes = Number(get('max-flakes', config.tirion.maxFlakesPerNight));
   const intervalMs = Number(get('interval-ms', 120000));
   const maxIssues = Number(get('max-issues', once ? 0 : config.tirion.maxIssuesPerNight));
+  const maxSabotage = Number(get('max-sabotage', once ? 0 : config.tirion.maxSabotagesPerNight));
 
   const ledger = openLedger(config.paths.ledgerFile);
 
@@ -536,6 +568,12 @@ async function main() {
           break;
         }
       } else {
+        const drilled = !paused && window.length >= 4 && (await sabotageDrill({ state, maxSabotage }));
+        if (drilled && once) {
+          log.info('--once: one sabotage drill done; stopping');
+          ev('once_done', { sabotage: true });
+          break;
+        }
         await sleep(intervalMs);
       }
     } else {

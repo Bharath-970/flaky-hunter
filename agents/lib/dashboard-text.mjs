@@ -56,6 +56,13 @@ function refusalLine({ flake, reason, mergedLater }) {
   return `Refused a fix for "${flake}". ${refusalText(reason)} ${mergedLater ? 'A later version was good and was merged.' : 'Nothing was merged for it.'}`;
 }
 
+function sabotageLine(sabotage) {
+  if (!sabotage?.tries) return '';
+  const { tries, fooledReruns, gotThrough } = sabotage;
+  const verdict = gotThrough ? `${gotThrough} of them also fooled the crew, which means our checks have a hole.` : 'None of them fooled the crew.';
+  return `While there was nothing to fix, our own Saboteur agent wrote ${count(tries, 'test')} that tried to lie. ${fooledReruns} of them passed every rerun. ${verdict}`;
+}
+
 /** The night in plain sentences. The Reporter agent writes from this, and its numbers are checked against it. */
 export function dashboardBrief(facts, { timeZone = localZone(), planted = [] } = {}) {
   const { start, end, hours, cycles, greenAtEnd, fixes, refused, stillFlaky } = facts;
@@ -67,6 +74,7 @@ export function dashboardBrief(facts, { timeZone = localZone(), planted = [] } =
     `It ran the whole test suite ${count(cycles.length, 'time')}, and ${failing} of those runs had failures. The last ${greenAtEnd} in a row were clean.`,
     ...fixes.map(fixLine),
     ...refused.map(refusalLine),
+    sabotageLine(facts.sabotage),
     ...troubles(facts, timeZone),
     onPurpose ? `${onPurpose} of the fixed tests were made flaky on purpose to test the crew.` : '',
     stillFlaky.length

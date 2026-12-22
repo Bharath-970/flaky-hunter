@@ -1,15 +1,19 @@
 // The crew's last job of the night: an Omega workflow in which the Reporter agent writes the opening note
 // and the dashboard is drawn from the logs. Every number on the page comes from the logs, never from the model.
-import { writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   AgentWorkflowRunner, agent, agentStep, createOmega, createProviderFromModel, defineWorkflow, inputStep, outputStep, tool,
   toolStep, workflowEdge
 } from '@future-agi/omega-core';
-import { config } from './lib/env.mjs';
+import { config, mailAccount } from './lib/env.mjs';
 import { dashboardFacts } from './lib/dashboard-data.mjs';
 import { renderDashboard } from './lib/dashboard.mjs';
 import { dashboardBrief } from './lib/dashboard-text.mjs';
 import { checkNote } from './lib/note-check.mjs';
+import { mailHtml, mailMessage, mailText, sendToOwner } from './lib/morning-mail.mjs';
+import { headline } from './lib/dashboard-text.mjs';
 
 const REPO_URL = 'https://github.com/Bharath-970/flaky-hunter';
 
@@ -17,7 +21,7 @@ const REPO_URL = 'https://github.com/Bharath-970/flaky-hunter';
 export function drawDashboard({ facts, note = null, file = config.paths.dashboardFile, ...options }) {
   const checked = checkNote({ note: note ?? '', brief: dashboardBrief(facts, options) });
   writeFileSync(file, renderDashboard(facts, { repoUrl: REPO_URL, note: checked.note, ...options }));
-  return checked.ok ? { file, note: 'printed' } : { file, note: `left out: ${checked.reason}`, text: String(note ?? '').slice(0, 300) };
+  return checked.ok ? { file, note: 'printed', text: checked.note } : { file, note: `left out: ${checked.reason}`, text: String(note ?? '').slice(0, 300) };
 }
 
 export function buildReportCrew({ facts, options = {}, onDrawn = () => {} }) {
@@ -60,6 +64,25 @@ export function buildReportCrew({ facts, options = {}, onDrawn = () => {} }) {
     edges: [workflowEdge('input', 'report'), workflowEdge('report', 'draw'), workflowEdge('draw', 'final')]
   });
   return { runner: new AgentWorkflowRunner({ runtime: omega.runtime, agents: [reporter.spec] }), workflow };
+}
+
+/** Writes the morning email next to the dashboard, and sends it if the owner has set up a mail account. */
+export async function mailMorningReport({ startedAt, now, note = null, dir = config.paths.runsDir, send = sendToOwner, account = mailAccount() }) {
+  const facts = dashboardFacts({ runsDir: config.paths.runsDir, startedAt, now });
+  const text = mailText(facts, { note, link: `${REPO_URL}/blob/main/runs/REPORT.md` });
+  const html = mailHtml(text);
+  writeFileSync(join(dir, 'morning-email.txt'), text);
+  writeFileSync(join(dir, 'morning-email.html'), html);
+  const { address, password } = account;
+  // The message itself holds the owner's address, so it never enters the repo.
+  const outbox = mkdtempSync(join(tmpdir(), 'fh-mail-'));
+  try {
+    const messageFile = join(outbox, 'message.eml');
+    writeFileSync(messageFile, mailMessage({ address, subject: `Good morning. ${headline(facts)}`, text, html }));
+    return await send({ messageFile, address, password });
+  } finally {
+    rmSync(outbox, { recursive: true, force: true });
+  }
 }
 
 const NOTE_TRIES = 2;

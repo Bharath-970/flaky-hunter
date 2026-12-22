@@ -1,5 +1,6 @@
 // Draws the crew's dashboard from the facts of one run. One self-contained page: no scripts, no requests.
 import { STYLE } from './dashboard-style.mjs';
+import { sabotageSection } from './dashboard-sabotage.mjs';
 import { clock, count, day, headline, isIssue, localZone, refusalText, troubles } from './dashboard-text.mjs';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -172,6 +173,7 @@ function footer(facts, { repoUrl, logFile }) {
     ['pipeline.jsonl', 'every step'],
     ['merges.jsonl', 'merges'],
     ['refusals.jsonl', 'refusals'],
+    ['sabotage.jsonl', 'attacks'],
     ['ledger.json', 'decision ledger']
   ];
   const cost = facts.usd === null ? '' : ` Tirion's model use came to about $${facts.usd.toFixed(2)} at list price.`;
@@ -183,7 +185,8 @@ function footer(facts, { repoUrl, logFile }) {
 
 export function renderDashboard(facts, { repoUrl, timeZone = localZone(), note = null, planted = [], logFile = null } = {}) {
   const options = { repoUrl, timeZone, note, planted, logFile };
-  const sections = [masthead, strip, refusals, fixList, closing, footer].map((draw) => draw(facts, options));
+  const liar = () => sabotageSection(facts, { esc, clock: (iso) => clock(iso, timeZone) });
+  const sections = [masthead, strip, refusals, liar, fixList, closing, footer].map((draw) => draw(facts, options));
   return `<!doctype html>
 <html lang="en">
 <head>
