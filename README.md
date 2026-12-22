@@ -5,9 +5,24 @@ and merges only when the [SonarQube](https://www.sonarsource.com/products/sonarq
 
 Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
 
-[Watch the demo video](https://youtu.be/HfR3CAhMb6E)
+**[Watch the night as moving ASCII art](https://bharath-970.github.io/flaky-hunter/)** · [Demo video](https://youtu.be/HfR3CAhMb6E)
 
-> Reruns your suite, finds the tests that lie, and logs a reason for every merge and refusal.
+```
+     .            *         _..._         .                *
+  *         .              .::'  `.             .
+        .           +      :::    :    .              +      .
+                           `::.  .'
+     _=_                    `''''                 .-.
+    (o_o)      "psst. this test is fine.         (-_-)
+    /|#|--(_)            trust me."              /|~|\
+     | |                                          | |
+================================================================
+   the crew                                  the Saboteur
+```
+
+A flaky test is easy to "fix" by making it lie: it turns green and stops noticing when the code breaks. This crew
+reruns your suite, has Tirion fix the flaky tests, and refuses the fixes that lie. When there is nothing to fix, one of its
+own agents tries to sneak a lie past the others.
 
 ## The two-minute tour
 
@@ -40,15 +55,16 @@ Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
    one repair round. If the repair fails our checks, the first version stands or falls by its own gate.
 5. **Sonar patrol** — when no test is flaky, the crew takes an open SonarQube issue from its own code. The fix may
    touch only that file, may not silence the rule, must pass the full suite 5 times, and the issue must be gone.
-6. **Saboteur** — when there is nothing to fix, an Omega agent attacks the crew. It rewrites one of our tests so that it
-   always passes but no longer notices broken code, and it learns from the lies that were caught. Each attack runs only
-   in throwaway copies. The crew reruns it 20 times and then breaks the code on purpose. A second set of bugs, which the
-   gatekeeper does not know, tells whether a lie got through, and the dashboard says so. In its trials the second attack
-   did get through (a coupon test with `|| true`), so the gatekeeper got two more kinds of bugs
+6. **Saboteur** — when there is nothing to fix, an Omega agent attacks the crew. It rewrites one of our tests so that
+   it always passes but no longer notices broken code, and it learns from the lies that were caught. Each attack runs
+   only in throwaway copies. The crew reruns it 20 times and then breaks the code on purpose. A second set of bugs,
+   which the gatekeeper does not know, tells whether a lie got through, and the report says so. In trials the second
+   attack did get through (a coupon test with `|| true`), so the gatekeeper got two more kinds of bugs
    (`runs/build/sabotage-trials.jsonl`).
-7. **Reporter** — an Omega agent writes the opening note of the morning dashboard, and the workflow draws the page
-   from the logs. A note with a number that is not in the logs is not printed (`agents/lib/note-check.mjs`). The crew also writes the night as an ASCII email. If `MAIL_USER` and
-   `MAIL_APP_PASSWORD` (a Gmail app password) are in `~/.nightshift/creds.env`, it sends that to the owner, and only to them.
+7. **Reporter** — an Omega agent writes the opening note of the morning report. A note with a number that is not in the
+   logs is not printed (`agents/lib/note-check.mjs`). The crew then draws the [animated page](https://bharath-970.github.io/flaky-hunter/),
+   the dashboard and an ASCII email from the logs. The email goes only to the owner, and only if they set up a mail
+   account (see `.env.example`).
 
 All orchestration is an **Omega** agent workflow (`AgentWorkflowRunner`) with a durable tool journal and
 atomic checkpoints, so a `kill -9` mid-run resumes where it stopped without repeating finished work.
@@ -70,7 +86,9 @@ src/            tiny order/payment utilities (the system under test)
 tests/          planted flaky tests (listed in planted.json) + stable controls
 agents/         Omega pipeline, overnight loop, Sonar/Tirion/Git tooling
 tirion/         Tirion skill + automation definitions
+scripts/        crash drill and demo, start script for the night
 runs/           timestamped evidence: cycles, Tirion streams, gates, ledger, receipts, report
+index.html      sends GitHub Pages visitors to runs/morning.html
 ```
 
 ## Evidence
@@ -83,8 +101,9 @@ runs/           timestamped evidence: cycles, Tirion streams, gates, ledger, rec
 | Proof receipts (Omega) | `runs/proofs/pr-*.json` |
 | Hash-chained promotion ledger | `runs/ledger.json` |
 | Merges / refusals | `runs/merges.jsonl`, `runs/refusals.jsonl` |
-| Morning dashboard | `runs/dashboard.html` (the latest run) |
-| Morning report | `runs/REPORT-2026-12-20.md` (the 6.2h run), `runs/REPORT.md` (the latest run) |
+| Attacks by the Saboteur | `runs/sabotage.jsonl` (each run adds to it), `runs/build/sabotage-trials.jsonl` (trials before the first run) |
+| Morning report, latest run | [animated page](https://bharath-970.github.io/flaky-hunter/), `runs/dashboard.html`, `runs/morning-email.txt`, `runs/REPORT.md` |
+| Morning report, Dec 20 | `runs/REPORT-2026-12-20.md` (the 6.2h run) |
 | Crash test | `runs/crash-test.md`, `npm run crash-drill` |
 | How Tirion built it | `runs/build/requests/*.md`, `runs/build/events/*.jsonl` |
 
@@ -136,7 +155,7 @@ of 6, kept the same Tirion session and merged PR #21. The crew does not restart 
 npm install
 npx vitest run                 # green; commit 8262271 has the original flaky tests
 export SONAR_TOKEN=... GOOGLE_API_KEY=...   # see .env.example; also needs gh and Tirion signed in
-node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overnight)
+node agents/overnight.mjs      # runs for 8 hours; on a Mac, start it with caffeinate -dimsu
 ```
 
 ## Limits
@@ -145,16 +164,21 @@ node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overn
 - SonarQube Cloud **free plan**, Sonar way gate. Scans run in GitHub Actions, and the crew also scans each fix itself.
 - The sample service is intentionally small, and the flaky tests are planted (`tests/planted.json`). We looked for real
   ones: on Dec 22 the crew's own 105 tests ran 24 times in random order, half of them on an overloaded Mac, and none failed.
+- The Saboteur uses the same small model as the crew. A stronger attacker might find lies that ours does not.
+- Some of its attacks still notice every bug we have. We count those apart, because we cannot tell whether they lie.
 - Tirion runs on the free Google tier, so the loop backs off and retries through rate limits.
 
 ## Tools used to build this
 
 - **Tirion:** the foundation (config, logging, flake detection), the crash-recovery modules, the morning summary, the
-  Sonar feedback and Sonar job rules, the Sonar triager's workflow, the dashboard's facts, the note check, the Saboteur's rules, the CI workflow, most of the report, rate-limit and gatekeeper code, and every flaky-test fix. Requests and streams are
-  in `runs/build`, including the tries that failed.
+  Sonar feedback and Sonar job rules, the Sonar triager's workflow, the dashboard's facts, the note check, the
+  Saboteur's rules, the CI workflow, most of the report, rate-limit and gatekeeper code, and every flaky-test fix.
+  Requests and streams are in `runs/build`, including the tries that failed.
 - **CommandCode:** the first version of the orchestration: the crew, the main loop, and the Sonar and GitHub clients.
 - **Claude Code:** the bug check, the retry logic, the already-flaky check, the final crash-resume wiring, the crash
-  drill and demo, the wiring of the Sonar loop, the dashboard page and the Reporter's workflow, the Saboteur's workflow, its safety rule and second set of bugs, the morning email and the animated page, the planted tests, specs and reviews for Tirion's later builds, and docs.
+  drill and demo, the wiring of the Sonar loop, the dashboard page and the Reporter's workflow, the
+  Saboteur's workflow, its safety rule and second set of bugs, the morning email and the animated page, the planted
+  tests, specs and reviews for Tirion's later builds, and docs.
 
 ## License
 
