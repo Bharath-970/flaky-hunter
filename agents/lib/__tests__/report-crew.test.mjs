@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, it, expect, vi } from 'vitest';
@@ -25,18 +25,19 @@ describe('publishDashboard', () => {
   let dir;
   let file;
   let publishDashboard;
+  let mailMorningReport;
   beforeAll(async () => {
     vi.stubEnv('GOOGLE_API_KEY', 'fake');
     dir = mkdtempSync(join(tmpdir(), 'fh-report-crew-'));
     file = join(dir, 'dashboard.html');
-    ({ publishDashboard } = await import('../../report-crew.mjs'));
+    ({ publishDashboard, mailMorningReport } = await import('../../report-crew.mjs'));
   });
   afterEach(() => vi.unstubAllGlobals());
   afterAll(() => {
     vi.unstubAllEnvs();
     rmSync(dir, { recursive: true, force: true });
   });
-  const publish = () => publishDashboard({ startedAt: NIGHT, now: NIGHT, file });
+  const publish = () => publishDashboard({ startedAt: NIGHT, now: NIGHT, file, retryMs: 0 });
 
   it("prints the Reporter agent's note", async () => {
     modelSays('A quiet night. Nothing is waiting for you.');
@@ -57,9 +58,35 @@ describe('publishDashboard', () => {
     expect(readFileSync(file, 'utf8')).not.toContain('<blockquote>');
   });
 
+  it('tries again when the connection drops', async () => {
+    modelSays('A quiet night.');
+    const answer = globalThis.fetch;
+    let calls = 0;
+    vi.stubGlobal('fetch', async (...args) => ((calls += 1) === 1 ? new Response('{"error":{"message":"bad"}}', { status: 400 }) : answer(...args)));
+    expect(await publish()).toMatchObject({ by: 'Reporter agent', note: 'printed' });
+  });
+
   it('still draws the page when the model is unavailable', async () => {
     vi.stubGlobal('fetch', async () => new Response('{"error":{"message":"bad key"}}', { status: 400 }));
     expect(await publish()).toMatchObject({ by: 'the crew, without the agent' });
     expect(readFileSync(file, 'utf8')).toContain('Nothing needed fixing.');
+  });
+
+  it('mails the night to its owner and leaves the address out of the files it keeps', async () => {
+    const outbox = {};
+    const send = async ({ messageFile, address }) => {
+      Object.assign(outbox, { messageFile, address, message: readFileSync(messageFile, 'utf8') });
+      return { sent: true };
+    };
+    const account = { address: 'me@example.test', password: 'secretword' };
+    expect(await mailMorningReport({ startedAt: NIGHT, now: NIGHT, note: 'A quiet night.', dir, send, account })).toEqual({ sent: true });
+    expect(outbox.message).toContain('To: <me@example.test>');
+    expect(outbox.message).not.toContain('secretword');
+    expect(existsSync(outbox.messageFile)).toBe(false);
+    for (const name of ['morning-email.txt', 'morning-email.html']) {
+      const kept = readFileSync(join(dir, name), 'utf8');
+      expect(kept).toContain('A quiet night.');
+      expect(kept).not.toContain('me@example.test');
+    }
   });
 });

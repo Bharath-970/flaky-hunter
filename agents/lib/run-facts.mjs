@@ -88,6 +88,7 @@ export function refusalFacts(keptRefusals, keptMerges, flakeStates) {
     const flake = r.flake ?? flakeObj.id ?? null;
     const mergedLater = keptMerges.some(m => (m.flake === flake || m.slug === slug) && new Date(m.ts).getTime() > new Date(r.ts).getTime());
     return {
+      at: r.ts,
       flake,
       reason,
       attempt: r.attempt ?? state.attempt ?? null,

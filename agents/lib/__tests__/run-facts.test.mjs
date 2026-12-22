@@ -120,6 +120,7 @@ test('collectFacts uses real shapes and split functions', () => {
 
   expect(facts.refused.length).toBe(1);
   expect(facts.refused[0]).toEqual({
+    at: '2026-12-20T06:46:06.340Z',
     flake: 'refused flake',
     reason: 'fix no longer catches: processPayments:reverse',
     attempt: 1,

@@ -51,6 +51,7 @@ summary:hover b{text-decoration:underline;text-decoration-color:var(--lamp);text
 .when,.spent{font-size:.88rem;color:var(--soft)}
 .what b,.what span{display:block}
 .what span{color:var(--soft);font-size:.95rem}
+.all>summary,.answer>summary{display:block;font-weight:600;text-decoration:underline;text-decoration-color:var(--lamp);text-underline-offset:.2em}
 .fix[open]{padding-bottom:1.25rem}
 .proof{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .proof li::before{content:"\\2713";color:var(--lamp);font-weight:700;margin-right:.45rem}

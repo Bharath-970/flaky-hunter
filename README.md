@@ -14,11 +14,12 @@ Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
 | Scored on | What to look at |
 |---|---|
 | Tirion + SonarQube | Tirion writes every fix. Nothing merges until SonarQube has analysed that exact commit and passed it. If SonarQube objects, an agent reads the findings and Tirion repairs the fix (`agents/sonar-crew.mjs`). |
-| Omega | Three agents (Diagnoser, Sonar triager, Reporter) in three Omega workflows, with a journal, checkpoints and a proof receipt per merge (`runs/proofs/`). |
+| Omega | Four agents (Diagnoser, Sonar triager, Saboteur, Reporter) in four Omega workflows, with a journal, checkpoints and a proof receipt per merge (`runs/proofs/`). |
 | Working together | With no flaky test left, the crew takes open SonarQube issues from **its own code** and has Tirion fix them. |
 | Would a team leave it on? | It refuses fixes that only look right: it breaks the code on purpose, and the fixed test must still notice. [A refused fix](runs/rejected/race-mxvhef1h.patch). |
 | Pull the plug | `npm run demo`: kills the real crew mid-job and restarts it. Under two minutes, no accounts. |
-| Morning report | `runs/dashboard.html`, drawn by the crew at the end of each run. |
+| Can you trust it? | One of our own agents, the Saboteur, spends the quiet hours writing tests that lie. The crew has to catch them (`agents/saboteur.mjs`, log in `runs/sabotage.jsonl`). |
+| Morning report | **[Watch the night as moving ASCII art](https://bharath-970.github.io/flaky-hunter/)**. The crew draws that page, an ASCII email (`runs/morning-email.txt`) and `runs/dashboard.html` at the end of each run, from the same logs. |
 
 ## What it does
 
@@ -39,8 +40,15 @@ Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
    one repair round. If the repair fails our checks, the first version stands or falls by its own gate.
 5. **Sonar patrol** — when no test is flaky, the crew takes an open SonarQube issue from its own code. The fix may
    touch only that file, may not silence the rule, must pass the full suite 5 times, and the issue must be gone.
-6. **Reporter** — an Omega agent writes the opening note of the morning dashboard, and the workflow draws the page
-   from the logs. A note with a number that is not in the logs is not printed (`agents/lib/note-check.mjs`).
+6. **Saboteur** — when there is nothing to fix, an Omega agent attacks the crew. It rewrites one of our tests so that it
+   always passes but no longer notices broken code, and it learns from the lies that were caught. Each attack runs only
+   in throwaway copies. The crew reruns it 20 times and then breaks the code on purpose. A second set of bugs, which the
+   gatekeeper does not know, tells whether a lie got through, and the dashboard says so. In its trials the second attack
+   did get through (a coupon test with `|| true`), so the gatekeeper got two more kinds of bugs
+   (`runs/build/sabotage-trials.jsonl`).
+7. **Reporter** — an Omega agent writes the opening note of the morning dashboard, and the workflow draws the page
+   from the logs. A note with a number that is not in the logs is not printed (`agents/lib/note-check.mjs`). The crew also writes the night as an ASCII email. If `MAIL_USER` and
+   `MAIL_APP_PASSWORD` (a Gmail app password) are in `~/.nightshift/creds.env`, it sends that to the owner, and only to them.
 
 All orchestration is an **Omega** agent workflow (`AgentWorkflowRunner`) with a durable tool journal and
 atomic checkpoints, so a `kill -9` mid-run resumes where it stopped without repeating finished work.
@@ -142,11 +150,11 @@ node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overn
 ## Tools used to build this
 
 - **Tirion:** the foundation (config, logging, flake detection), the crash-recovery modules, the morning summary, the
-  Sonar feedback and Sonar job rules, the Sonar triager's workflow, the dashboard's facts, the note check, the CI workflow, most of the report, rate-limit and gatekeeper code, and every flaky-test fix. Requests and streams are
+  Sonar feedback and Sonar job rules, the Sonar triager's workflow, the dashboard's facts, the note check, the Saboteur's rules, the CI workflow, most of the report, rate-limit and gatekeeper code, and every flaky-test fix. Requests and streams are
   in `runs/build`, including the tries that failed.
 - **CommandCode:** the first version of the orchestration: the crew, the main loop, and the Sonar and GitHub clients.
 - **Claude Code:** the bug check, the retry logic, the already-flaky check, the final crash-resume wiring, the crash
-  drill and demo, the wiring of the Sonar loop, the dashboard page and the Reporter's workflow, the planted tests, specs and reviews for Tirion's later builds, and docs.
+  drill and demo, the wiring of the Sonar loop, the dashboard page and the Reporter's workflow, the Saboteur's workflow, its safety rule and second set of bugs, the morning email and the animated page, the planted tests, specs and reviews for Tirion's later builds, and docs.
 
 ## License
 
