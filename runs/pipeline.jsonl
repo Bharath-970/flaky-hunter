@@ -617,3 +617,5 @@
 {"ts":"2026-12-22T17:59:56.051Z","event":"verified","slug":"raffle-mxz0bkzv","verifyOk":true,"reruns":"20/20","target":"tests/raffle.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 2/2 deliberate breakages","calmSeeds":[3,8,9],"checked":8,"required":["drawWinners:throw","drawWinners:drop"],"missed":[]}}
 {"ts":"2026-12-22T18:00:31.978Z","event":"sonar_scan","slug":"raffle-mxz0bkzv","pr":31,"code":0,"timedOut":false,"analysed":true}
 {"ts":"2026-12-22T18:00:40.829Z","event":"merged","pr":31,"slug":"raffle-mxz0bkzv","flake":"the raffle draws different winners","kind":"flake","sessionId":"sess_34fcb43b01cc9f45","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-22T18:01:08.270Z","event":"cycle","cycle":7,"pass":233,"fail":2,"flaky":6,"broken":0}
+{"ts":"2026-12-22T18:01:13.778Z","event":"workflow_error","slug":"stock-mxz0fjcf","error":"Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete."}

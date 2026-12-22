@@ -31,3 +31,8 @@
 [2026-12-22T18:00:02.864Z] INFO overnight: running Sonar PR scan + gate {"pr":31,"branch":"flaky-fix/raffle-mxz0bkzv"}
 [2026-12-22T18:00:32.238Z] INFO overnight: gate poll {"pr":31,"status":"OK"}
 [2026-12-22T18:00:40.829Z] INFO overnight: MERGED {"ts":"2026-12-22T18:00:40.829Z","pr":31,"slug":"raffle-mxz0bkzv","flake":"the raffle draws different winners","kind":"flake","sessionId":"sess_34fcb43b01cc9f45","gate":"OK","reruns":"20/20"}
+[2026-12-22T18:00:44.423Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 6 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree "}
+[2026-12-22T18:01:08.270Z] INFO overnight: cycle {"cycle":7,"pass":233,"fail":2,"flaky":6,"broken":0,"next":"stock is reserved while the warehouse is shaky"}
+[2026-12-22T18:01:08.271Z] INFO overnight: setting up fix branch {"slug":"stock-mxz0fjcf","branch":"flaky-fix/stock-mxz0fjcf","flake":"stock is reserved while the warehouse is shaky"}
+[2026-12-22T18:01:13.778Z] ERROR overnight: fix workflow error {"slug":"stock-mxz0fjcf","error":"Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete."}
+[2026-12-22T18:01:13.778Z] WARN overnight: fix blocked before PR {"slug":"stock-mxz0fjcf","reason":"Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete."}

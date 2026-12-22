@@ -1,0 +1,30 @@
+{
+  "slug": "stock-mxz0fjcf",
+  "branch": "flaky-fix/stock-mxz0fjcf",
+  "flake": {
+    "id": "stock is reserved while the warehouse is shaky",
+    "file": "tests/stock.test.mjs",
+    "passes": 4,
+    "failures": 3,
+    "signatures": [
+      "Error: promise rejected \"Error: upstream 503\" instead of resolving |     at _Assertion.__VITEST_RESOLVES__ (file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2152:33) |     at _Assertion.propertyGetter (file:///Users/bharath/flaky-hunter/node_modules/chai/index.js:"
+    ],
+    "firstSeen": "2026-12-22T17:35:14.965Z",
+    "lastSeen": "2026-12-22T18:01:08.270Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "started",
+  "sessionId": null,
+  "pr": null,
+  "verifyOk": false,
+  "attempts": 1,
+  "startedAt": "2026-12-22T18:01:09.101Z",
+  "knownFlakeFiles": [
+    "tests/cache.test.mjs",
+    "tests/coupons.test.mjs",
+    "tests/notify.test.mjs",
+    "tests/price.test.mjs",
+    "tests/raffle.test.mjs",
+    "tests/stock.test.mjs"
+  ]
+}
