@@ -81,6 +81,16 @@ reruns, caught every deliberate bug the original test caught, and passed the Son
 Earlier runs: 8 fix PRs in short sessions on Dec 17, before the bug check existed; four of those fixes were weak, so
 the original tests were put back on Dec 19, followed by one supervised fix (PR #13). A 6.2h run on Dec 18 found nothing to fix (`runs/REPORT-2026-12-18.md`).
 
+## Morning dashboard
+
+A read-only dashboard presents the saved December 20 run, its six PRs, the rejected fix,
+and separate crash-recovery evidence. It was generated **after** the shift from the preserved
+JSONL logs; it is not a new run or a live status display.
+
+To regenerate it, run `node scripts/generate-morning-dashboard.mjs` and open `docs/index.html`
+in a browser. The generator checks the saved run counts before rendering and leaves the original
+logs and agent-generated report untouched.
+
 ## Pull the plug
 
 The crew saves its progress so it can resume after an interruption. The crash drill tests recovery at 13 specific points.
@@ -125,6 +135,7 @@ node agents/overnight.mjs      # ≥6h monitor loop (use caffeinate -dimsu overn
   CI workflow, most of the report, rate-limit and gatekeeper code, and every flaky-test fix. Requests and streams are
   in `runs/build`, including the tries that failed.
 - **CommandCode:** the first version of the orchestration: the crew, the main loop, and the Sonar and GitHub clients.
+- **Codex:** the post-run morning dashboard and its generator, added after submission.
 - **Claude Code:** the bug check, the retry logic, the already-flaky check, the final crash-resume wiring, the crash
   drill, specs and reviews for Tirion's later builds, and docs.
 
