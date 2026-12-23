@@ -164,9 +164,9 @@ local fakes. Before Dec 20 the crew recovered from 4 of the first 13 points; now
 real crew:
 
 ```sh
-node agents/overnight.mjs --once &   # wait for "setting up fix branch"
-kill -9 <pid>                        # pull the plug
-node agents/overnight.mjs --once     # "resuming at <stage> stage; skipping finished steps"
+node agents/overnight.mjs --once --no-report &   # wait for "setting up fix branch"
+kill -9 <pid>                                    # pull the plug
+node agents/overnight.mjs --once --no-report     # "resuming at <stage> stage; skipping finished steps"
 ```
 
 On Dec 20 we did this to the real crew (`runs/crash-test.md`): killed right after Tirion finished, it came back at step 4

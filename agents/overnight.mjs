@@ -618,8 +618,13 @@ async function main() {
   state.phase = 'done';
   saveState(state);
   ev('overnight_done', { cycles: state.cycles, merged: state.merged?.length, blocked: state.blocked?.length });
-  await generateReport(state, readJsonl(config.paths.cyclesFile), ledger);
-  await commitRunsEvidence('chore(runs): morning report');
+  // A short run by hand must not replace the report of the last night.
+  if (args.includes('--no-report')) {
+    await commitRunsEvidence('chore(runs): evidence of a short run');
+  } else {
+    await generateReport(state, readJsonl(config.paths.cyclesFile), ledger);
+    await commitRunsEvidence('chore(runs): morning report');
+  }
   log.info('overnight window complete');
 }
 
