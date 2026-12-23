@@ -98,7 +98,11 @@ function modelReply(body) {
   if (!body.includes('"stream":true')) {
     return json({ ...base, object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }] });
   }
-  if (drop) return new Response(': the connection drops here\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+  // Half an answer and then nothing, as in the night of Dec 22.
+  if (drop) {
+    const half = { ...base, object: 'chat.completion.chunk', choices: [{ index: 0, delta: { role: 'assistant', content: content.slice(0, 9) }, finish_reason: null }] };
+    return new Response(`data: ${JSON.stringify(half)}\n\n`, { status: 200, headers: { 'content-type': 'text/event-stream' } });
+  }
   const chunk = { ...base, object: 'chat.completion.chunk', choices: [{ index: 0, delta: { role: 'assistant', content }, finish_reason: 'stop' }] };
   return new Response(`data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`, { status: 200, headers: { 'content-type': 'text/event-stream' } });
 }

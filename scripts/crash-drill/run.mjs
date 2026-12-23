@@ -136,6 +136,7 @@ function problems({ home, repo, runs, git, before }, { kind, point, first, secon
     [!state.currentFlake, 'job still open'],
     [fs.existsSync(path.join(repo, 'runs/dashboard.html')), 'no dashboard'],
     [called('tirion') <= tirionLimit, `Tirion ran ${called('tirion')}x`],
+    [kind !== 'dropped' || lines(path.join(runs, 'pipeline.jsonl')).some((line) => line.includes('"fix_restarted"')), 'the connection never dropped'],
     [called('mail') === 1, `morning mails ${called('mail')}`],
     [called('agent') <= agentLimit, `agent ran ${called('agent')}x`]
   ];
