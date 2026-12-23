@@ -7,6 +7,7 @@
   "description": "Overnight agent crew that hunts flaky tests, hands every fix to Tirion, and merges only when the SonarQube quality gate says OK",
   "scripts": {
     "test": "vitest run",
+    "lies": "node scripts/lies.mjs",
     "overnight": "node agents/overnight.mjs",
     "redraw": "node agents/overnight.mjs --redraw",
     "crash-drill": "node scripts/crash-drill/run.mjs",
