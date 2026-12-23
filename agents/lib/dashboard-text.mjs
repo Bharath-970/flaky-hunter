@@ -29,6 +29,8 @@ const sentence = (text) => `${text.charAt(0).toUpperCase()}${text.slice(1)}${tex
 /** Why a fix was refused, in words someone who never saw the crew can follow. */
 export function refusalText(reason) {
   const missed = /^fix no longer catches: (.+)$/.exec(reason);
+  const strayed = /^unrelated change: (.+)$/.exec(reason);
+  if (strayed) return `It also changed a file that has nothing to do with the job (${strayed[1]}).`;
   if (!missed) return sentence(reason);
   return `The crew broke the code on purpose (${missed[1]}) and this version of the test still passed. It would have hidden a real bug.`;
 }
@@ -78,12 +80,12 @@ export function dashboardBrief(facts, { timeZone = localZone(), planted = [] } =
   return [
     `The crew worked alone from ${clock(start, timeZone)} to ${clock(end, timeZone)}, ${hours} hours.`,
     `Summary: ${headline(facts)}`,
+    planted.length ? `Before the run, ${count(planted.length, 'test')} had been made flaky on purpose to test the crew. The crew fixed ${onPurpose} of those ${planted.length}.` : '',
     `It ran the whole test suite ${count(cycles.length, 'time')}, and ${failing} of those runs had failures.${greenAtEnd > 1 ? ` The last ${greenAtEnd} in a row were clean.` : ''}`,
     ...fixes.map(fixLine),
     ...refused.map(refusalLine),
     sabotageLine(facts.sabotage),
     ...troubles(facts, timeZone),
-    onPurpose ? `${onPurpose} of the fixed tests were made flaky on purpose to test the crew.` : '',
     stillFlaky.length
       ? `A person should look at ${count(stillFlaky.length, 'test')} that still sometimes passes and sometimes fails. Test names: ${stillFlaky.map((test) => `"${test.id}"`).join(', ')}.`
       : 'Nothing is waiting for a person.'

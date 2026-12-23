@@ -24,6 +24,10 @@ A flaky test is easy to "fix" by making it lie: it turns green and stops noticin
 reruns your suite, has Tirion fix the flaky tests, and refuses the fixes that lie. When there is nothing to fix, one of its
 own agents tries to sneak a lie past the others.
 
+**Last night, 8 hours with nobody at the keyboard:** 4 flaky tests and 2 SonarQube issues in its own code fixed and merged,
+3 bad fixes refused. The Saboteur attacked 40 times. **37 of its 40 tests passed 20 of 20 reruns**, so rerunning alone would
+have trusted them. The crew caught 35, 3 turned out harmless, and 2 got through.
+
 ## The two-minute tour
 
 | Scored on | What to look at |
@@ -51,6 +55,7 @@ own agents tries to sneak a lie past the others.
    requires the fixed test to catch everything the original caught (`agents/lib/mutation.mjs`).
    **Merge only on a passing gate.** A rejected fix is undone and kept in `runs/rejected/`, and Tirion gets
    one more try with the reason. If the model's usage limit is hit, fixing pauses and the flake stays open.
+   If the connection to the model drops, the crew goes on from the last finished step.
    If SonarQube objects to a fix, the **Sonar triager** agent turns its findings into instructions and Tirion gets
    one repair round. If the repair fails our checks, the first version stands or falls by its own gate.
 5. **Sonar patrol** — when no test is flaky, the crew takes an open SonarQube issue from its own code. The fix may
@@ -60,7 +65,7 @@ own agents tries to sneak a lie past the others.
    only in throwaway copies. The crew reruns it 20 times and then breaks the code on purpose. A second set of bugs,
    which the gatekeeper does not know, tells whether a lie got through, and the report says so. In trials the second
    attack did get through (a coupon test with `|| true`), so the gatekeeper got two more kinds of bugs
-   (`runs/build/sabotage-trials.jsonl`).
+   (`runs/build/sabotage-trials.jsonl`). In the night of Dec 22 two raffle tests got through, and it got another.
 7. **Reporter** — an Omega agent writes the opening note of the morning report. A note with a number that is not in the
    logs is not printed (`agents/lib/note-check.mjs`). The crew then draws the [animated page](https://bharath-970.github.io/flaky-hunter/),
    the dashboard and an ASCII email from the logs. The email goes only to the owner, and only if they set up a mail
@@ -109,6 +114,23 @@ index.html      sends GitHub Pages visitors to runs/morning.html
 
 ### Results
 
+**Dec 22 to 23: 8 hours unattended, 23:04 to 07:05** (`runs/REPORT.md`, log in `runs/console-20261222T173439Z.log`). Six
+planted flaky tests were on `main` when it started.
+
+- **Fixed:** 4 of the 6 flaky tests (PRs #28 to #31), each passing 20 of 20 reruns, the bug check and the Sonar gate. They
+  ran about 200 more times each before morning, without a failure. Then 2 open SonarQube issues in the crew's own code (PRs #32 and #33).
+- **Refused:** 3 bad fixes. Both tries at the `cache` test stopped noticing a slow price lookup. One Sonar fix changed a file
+  that had nothing to do with it, and its second try was merged.
+- **Attacked by its own agent 40 times:** 35 lies caught, 3 harmless, 2 got through. Both were raffle tests that no longer noticed
+  a winner drawn twice. In the morning we added that bug to the gatekeeper, and it now catches both
+  (`agents/lib/__tests__/mutation.test.mjs`).
+- **Not fixed:** `cache`, and `stock`, where the connection to the model dropped and the crew gave up. It now goes on from the
+  last finished step instead, and the crash drill tests that.
+- **The report was wrong once.** The version mailed at 07:05 counted that dropped connection as a fourth refused fix. We
+  corrected the counting and had the crew draw the report again from the same logs (`npm run redraw`). It says so itself, and
+  [the first version](https://github.com/Bharath-970/flaky-hunter/blob/47fb3e0/runs/REPORT.md) is still in the history.
+- **Cost:** $0.25 at list price for Tirion's fixes, $0 on the free tier.
+
 **Dec 20: 6.2 hours unattended, 6 flaky tests fixed** (`runs/REPORT-2026-12-20.md`). The six planted flaky tests were on
 `main` when it started. The crew found them, and Tirion fixed them in PRs #14 to #19. Each fix passed 20 of 20
 reruns, caught every deliberate bug the original test caught, and passed the Sonar gate.
@@ -127,17 +149,18 @@ the original tests were put back on Dec 19, followed by one supervised fix (PR #
 
 ## Pull the plug
 
-The crew saves its progress so it can resume after an interruption. The crash drill kills it at 28 different moments: while
-fixing a flaky test, while repairing a fix SonarQube sent back, and while fixing a SonarQube issue.
+The crew saves its progress so it can resume after an interruption. The crash drill kills it at 29 different moments: while
+fixing a flaky test, while repairing a fix SonarQube sent back, while fixing a SonarQube issue, and after the connection to
+the model dropped.
 
 ```sh
 npm run demo                    # one kill and restart, told step by step
-npm run crash-drill             # every kill point: 28 of them, takes a while
+npm run crash-drill             # every kill point: 29 of them, takes a while
 npm run crash-drill committed   # one point
 ```
 
-The drill needs no accounts: the crew, git and Vitest are real, and Tirion, GitHub, Sonar and the model are local
-fakes. Before Dec 20 the crew recovered from 4 of the first 13 points; now it recovers from all 28. To try it on the
+The drill needs no accounts: the crew, git and Vitest are real, and Tirion, GitHub, Sonar, the model and the mail server are
+local fakes. Before Dec 20 the crew recovered from 4 of the first 13 points; now it recovers from all 29. To try it on the
 real crew:
 
 ```sh
@@ -153,7 +176,7 @@ of 6, kept the same Tirion session and merged PR #21. The crew does not restart 
 
 ```sh
 npm install
-npx vitest run                 # green; commit 8262271 has the original flaky tests
+npx vitest run                 # two planted tests are still flaky, so it can fail; see Results
 export SONAR_TOKEN=... GOOGLE_API_KEY=...   # see .env.example; also needs gh and Tirion signed in
 node agents/overnight.mjs      # runs for 8 hours; on a Mac, start it with caffeinate -dimsu
 ```

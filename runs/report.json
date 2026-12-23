@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T01:35:29.283Z",
+  "generatedAt": "2026-12-23T01:42:53.872Z",
   "window": {
     "first": "2026-12-22T17:34:41.982Z",
     "last": "2026-12-23T01:35:29.207Z",
@@ -94,15 +94,6 @@
       "sessionId": "sess_13c0e60470e88d07"
     },
     {
-      "ts": "2026-12-22T18:01:13.787Z",
-      "slug": "stock-mxz0fjcf",
-      "flake": "stock is reserved while the warehouse is shaky",
-      "stage": "verify",
-      "attempt": 1,
-      "reason": "Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.",
-      "sessionId": null
-    },
-    {
       "ts": "2026-12-22T18:05:14.532Z",
       "slug": "sonar-mutation-mxz0g9yn",
       "flake": "javascript:S8786 in agents/lib/mutation.mjs",
@@ -110,6 +101,13 @@
       "attempt": 1,
       "reason": "verify failed: unrelated change: agents/lib/__tests__/mutation.test.mjs",
       "sessionId": "sess_013cb5a4e098b6e3"
+    }
+  ],
+  "unfinished": [
+    {
+      "at": "2026-12-22T18:01:13.787Z",
+      "flake": "stock is reserved while the warehouse is shaky",
+      "reason": "Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete."
     }
   ],
   "earlier": {
