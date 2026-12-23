@@ -881,3 +881,13 @@
 {"ts":"2026-12-23T01:31:17.352Z","event":"sabotage","file":"tests/stable.test.mjs","lie":"The tests no longer verify actual implementations, instead echoing the inputs back or validating tautological truths that always pass regardless of what the functions return.","outcome":"caught","reason":"fix no longer catches: math:add.constant, math:mul.constant, isPalindrome:alwaysTrue, isPalindrome:alwaysFalse","reruns":"20/20"}
 {"ts":"2026-12-23T01:33:29.204Z","event":"cycle","cycle":205,"pass":233,"fail":2,"flaky":2,"broken":0}
 {"ts":"2026-12-23T01:35:29.207Z","event":"overnight_done","cycles":205,"merged":6,"blocked":2}
+{"ts":"2026-12-23T03:23:04.011Z","event":"overnight_start","hours":8,"maxFlakes":10,"intervalMs":1000}
+{"ts":"2026-12-23T03:23:18.015Z","event":"cycle","cycle":1,"pass":239,"fail":1,"flaky":0,"broken":0}
+{"ts":"2026-12-23T03:23:33.066Z","event":"cycle","cycle":2,"pass":239,"fail":1,"flaky":0,"broken":0}
+{"ts":"2026-12-23T03:23:49.316Z","event":"cycle","cycle":3,"pass":240,"fail":0,"flaky":1,"broken":0}
+{"ts":"2026-12-23T03:23:52.650Z","event":"request_prepared","slug":"cache-mxzkj5j9","requestFile":"/Users/bharath/flaky-hunter/runs/tirion/cache-mxzkj5j9-request.md"}
+{"ts":"2026-12-23T03:24:12.724Z","event":"overnight_start","hours":8,"maxFlakes":10,"intervalMs":1000}
+{"ts":"2026-12-23T03:24:12.758Z","event":"resumed","slug":"cache-mxzkj5j9","flake":"a cached price is still there after another lookup","stage":"tirion","step":3,"steps":6}
+{"ts":"2026-12-23T03:25:48.285Z","event":"verified","slug":"cache-mxzkj5j9","verifyOk":true,"reruns":"20/20","target":"tests/cache.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 3/3 deliberate breakages","calmSeeds":[7,8,9],"checked":18,"required":["createCache:throw","fetchPrice:throw","fetchPrice:slow"],"missed":[]}}
+{"ts":"2026-12-23T03:26:16.925Z","event":"sonar_scan","slug":"cache-mxzkj5j9","pr":35,"code":0,"timedOut":false,"analysed":true}
+{"ts":"2026-12-23T03:26:24.088Z","event":"merged","pr":35,"slug":"cache-mxzkj5j9","flake":"a cached price is still there after another lookup","kind":"flake","sessionId":"sess_00a08c034e89399d","gate":"OK","reruns":"20/20"}

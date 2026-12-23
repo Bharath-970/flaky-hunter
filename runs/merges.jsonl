@@ -20,3 +20,4 @@
 {"ts":"2026-12-22T18:00:40.829Z","pr":31,"slug":"raffle-mxz0bkzv","flake":"the raffle draws different winners","kind":"flake","sessionId":"sess_34fcb43b01cc9f45","gate":"OK","reruns":"20/20"}
 {"ts":"2026-12-22T18:10:02.203Z","pr":32,"slug":"sonar-mutation-mxz0g9yn","flake":"javascript:S8786 in agents/lib/mutation.mjs","kind":"issue","sessionId":"sess_48dbf852325ceed3","gate":"OK","reruns":"5/5"}
 {"ts":"2026-12-22T18:36:34.241Z","pr":33,"slug":"sonar-run-facts-mxz1jy79","flake":"javascript:S7773 in agents/lib/run-facts.mjs","kind":"issue","sessionId":"sess_69960213803db01b","gate":"OK","reruns":"5/5"}
+{"ts":"2026-12-23T03:26:24.088Z","pr":35,"slug":"cache-mxzkj5j9","flake":"a cached price is still there after another lookup","kind":"flake","sessionId":"sess_00a08c034e89399d","gate":"OK","reruns":"20/20"}

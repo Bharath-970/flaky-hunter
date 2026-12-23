@@ -1,0 +1,77 @@
+{
+  "slug": "cache-mxzkj5j9",
+  "branch": "flaky-fix/cache-mxzkj5j9",
+  "flake": {
+    "id": "a cached price is still there after another lookup",
+    "file": "tests/cache.test.mjs",
+    "passes": 1,
+    "failures": 2,
+    "signatures": [
+      "AssertionError: expected undefined to be 300 // Object.is equality |     at /Users/bharath/flaky-hunter/tests/cache.test.mjs:9:28 |     at async file:///Users/bharath/flaky-hunter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    ],
+    "firstSeen": "2026-12-23T03:23:18.014Z",
+    "lastSeen": "2026-12-23T03:23:49.316Z"
+  },
+  "repoRoot": "/Users/bharath/flaky-hunter",
+  "phase": "verified",
+  "sessionId": "sess_00a08c034e89399d",
+  "pr": 35,
+  "verifyOk": true,
+  "attempts": 1,
+  "startedAt": "2026-12-23T03:23:50.111Z",
+  "knownFlakeFiles": [
+    "tests/cache.test.mjs"
+  ],
+  "requestFile": "/Users/bharath/flaky-hunter/runs/tirion/cache-mxzkj5j9-request.md",
+  "diagnosis": "{\"cause\":\"shared-state\",\"evidence\":\"The test uses a shared cache instance or global state / mock in fetchPrice that might be modifying or evicting items based on TTL or capacity (e.g. createCache(20) with time-based eviction or global cache state inside fetchPrice). Wait, createCache takes a capacity or TTL of 20, but more importantly fetchPrice might be interacting with the same underlying cache or state. Actually, let's look closer at createCache(20) - 20 could be a TTL in milliseconds! If fetchPrice takes some time, the TTL might expire.\",\"strategy\":\"fake timers\",\"constraints\":[\"Use vi.useFakeTimers() to control time if TTL-based cache, or ensure isolated cache instances.\"],\"confidence\":0.7,\"needsEvidence\":false}",
+  "tirionExit": 0,
+  "timedOut": false,
+  "answerText": "```json\n{\n  \"files_changed\": [\n    \"tests/cache.test.mjs\"\n  ],\n  \"rationale\": \"Fixed flakiness in tests/cache.test.mjs by mocking Math.random with a fixed return value to prevent random delays in fetchPrice from exceeding the 20ms cache TTL, ensuring deterministic cache validation.\",\n  \"reruns\": {\n    \"passes\": 20,\n    \"failures\": 0\n  },\n  \"suite\": \"green\",\n  \"residual_risk\": \"None\"\n}\n```\n\n```json\n{\n  \"files_changed\": [\n    \"tests/cache.test.mjs\"\n  ],\n  \"rationale\": \"Fixed flakiness in tests/cache.test.mjs by pinning Math.random so fetchPrice completes predictably within the cache TTL.\",\n  \"reruns\": {\n    \"passes\": 20,\n    \"failures\": 0\n  },\n  \"suite\": \"green\",\n  \"residual_risk\": \"None\"\n}\n```",
+  "tirionRetries": 0,
+  "tirionToolCalls": 16,
+  "rateLimit": null,
+  "diffPolicy": {
+    "ok": true,
+    "onlyTests": true,
+    "weakened": false,
+    "deletedTest": false,
+    "changedFiles": [
+      "tests/cache.test.mjs"
+    ],
+    "detail": "tests-only diff, no skips/deletions"
+  },
+  "reruns": {
+    "file": "tests/cache.test.mjs",
+    "times": 20,
+    "passRuns": 20,
+    "failRuns": 0,
+    "allPassed": true
+  },
+  "suite": {
+    "ran": true,
+    "success": true,
+    "numPassed": 240,
+    "numFailed": 0,
+    "failedFiles": [],
+    "siblingFailures": [],
+    "unexpectedFailures": []
+  },
+  "unexpectedFailures": [],
+  "bugCheck": {
+    "ok": true,
+    "reason": "caught 3/3 deliberate breakages",
+    "calmSeeds": [
+      7,
+      8,
+      9
+    ],
+    "checked": 18,
+    "required": [
+      "createCache:throw",
+      "fetchPrice:throw",
+      "fetchPrice:slow"
+    ],
+    "missed": []
+  },
+  "patch": "diff --git a/tests/cache.test.mjs b/tests/cache.test.mjs\nindex 687371f..cbd24c8 100644\n--- a/tests/cache.test.mjs\n+++ b/tests/cache.test.mjs\n@@ -1,10 +1,17 @@\n-import { test, expect } from \"vitest\";\n+import { test, expect, vi } from \"vitest\";\n import { createCache, fetchPrice } from \"../src/orders.mjs\";\n \n test(\"a cached price is still there after another lookup\", async () => {\n-  const cache = createCache(20);\n-  cache.set(\"mug\", 300);\n-  const lamp = await fetchPrice(\"lamp\");\n-  expect(lamp).toEqual({ sku: \"lamp\", cents: 400 });\n-  expect(cache.get(\"mug\")).toBe(300);\n+  const originalRandom = Math.random;\n+  vi.spyOn(Math, \"random\").mockReturnValue(0.1);\n+  try {\n+    const cache = createCache(20);\n+    cache.set(\"mug\", 300);\n+    const lamp = await fetchPrice(\"lamp\");\n+    expect(lamp).toEqual({ sku: \"lamp\", cents: 400 });\n+    expect(cache.get(\"mug\")).toBe(300);\n+  } finally {\n+    Math.random = originalRandom;\n+    vi.restoreAllMocks();\n+  }\n });\n"
+}

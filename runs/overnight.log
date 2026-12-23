@@ -936,3 +936,15 @@
 {"ts":"2026-12-23T01:35:33.511Z","level":"info","name":"overnight","msg":"morning email","sent":true}
 {"ts":"2026-12-23T01:35:33.512Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":22,"refusals":11}
 {"ts":"2026-12-23T01:35:37.530Z","level":"info","name":"overnight","msg":"overnight window complete"}
+{"ts":"2026-12-23T03:23:04.010Z","level":"info","name":"overnight","msg":"overnight start","hours":8,"maxFlakes":10,"intervalMs":1000,"startedAt":"2026-12-23T03:23:04.009Z"}
+{"ts":"2026-12-23T03:23:18.015Z","level":"info","name":"overnight","msg":"cycle","cycle":1,"pass":239,"fail":1,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-23T03:23:33.066Z","level":"info","name":"overnight","msg":"cycle","cycle":2,"pass":239,"fail":1,"flaky":0,"broken":0,"next":null}
+{"ts":"2026-12-23T03:23:49.316Z","level":"info","name":"overnight","msg":"cycle","cycle":3,"pass":240,"fail":0,"flaky":1,"broken":0,"next":"a cached price is still there after another lookup"}
+{"ts":"2026-12-23T03:23:49.317Z","level":"info","name":"overnight","msg":"setting up fix branch","slug":"cache-mxzkj5j9","branch":"flaky-fix/cache-mxzkj5j9","flake":"a cached price is still there after another lookup"}
+{"ts":"2026-12-23T03:24:12.723Z","level":"info","name":"overnight","msg":"overnight start","hours":8,"maxFlakes":10,"intervalMs":1000,"startedAt":"2026-12-23T03:23:04.009Z"}
+{"ts":"2026-12-23T03:24:12.757Z","level":"info","name":"overnight","msg":"resuming interrupted flake","flake":"a cached price is still there after another lookup","slug":"cache-mxzkj5j9"}
+{"ts":"2026-12-23T03:24:12.758Z","level":"info","name":"overnight","msg":"resuming at tirion stage; skipping finished steps","slug":"cache-mxzkj5j9","stage":"tirion","sessionId":null,"step":3}
+{"ts":"2026-12-23T03:25:48.285Z","level":"info","name":"overnight","msg":"verify green; committing fix and opening PR","slug":"cache-mxzkj5j9","sessionId":"sess_00a08c034e89399d"}
+{"ts":"2026-12-23T03:25:54.632Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":35,"branch":"flaky-fix/cache-mxzkj5j9"}
+{"ts":"2026-12-23T03:26:17.124Z","level":"info","name":"overnight","msg":"gate poll","pr":35,"status":"OK"}
+{"ts":"2026-12-23T03:26:24.088Z","level":"info","name":"overnight","msg":"MERGED","pr":35,"slug":"cache-mxzkj5j9","flake":"a cached price is still there after another lookup","kind":"flake","sessionId":"sess_00a08c034e89399d","gate":"OK","reruns":"20/20"}
