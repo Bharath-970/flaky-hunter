@@ -5,7 +5,7 @@ and merges only when the [SonarQube](https://www.sonarsource.com/products/sonarq
 
 Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI).
 
-**[Watch the night as moving ASCII art](https://bharath-970.github.io/flaky-hunter/)** · [Demo video](https://youtu.be/HfR3CAhMb6E)
+**[Watch the night as moving ASCII art](https://bharath-970.github.io/flaky-hunter/)** · [Demo video, 2:42](https://youtu.be/OVIA-Iau_nY)
 
 ```
      .            *         _..._         .                *
@@ -36,7 +36,7 @@ have trusted them. The crew caught 35, 3 turned out harmless, and 2 got through.
 | Omega | Four agents (Diagnoser, Sonar triager, Saboteur, Reporter) in four Omega workflows, with a journal, checkpoints and a proof receipt per merge (`runs/proofs/`). |
 | Working together | With no flaky test left, the crew takes open SonarQube issues from **its own code** and has Tirion fix them. |
 | Would a team leave it on? | It refuses fixes that only look right: it breaks the code on purpose, and the fixed test must still notice. [A refused fix](runs/rejected/race-mxvhef1h.patch). |
-| Pull the plug | `npm run demo`: kills the real crew mid-job and restarts it. Under two minutes, no accounts. |
+| Pull the plug | `npm run demo`: kills the real crew mid-job and restarts it. Under two minutes, no accounts. The real crew, killed on camera: [video at 1:00](https://youtu.be/OVIA-Iau_nY?t=60). |
 | Can you trust it? | One of our own agents, the Saboteur, spends the quiet hours writing tests that lie. The crew has to catch them (`agents/saboteur.mjs`, log in `runs/sabotage.jsonl`). |
 | Morning report | **[Watch the night as moving ASCII art](https://bharath-970.github.io/flaky-hunter/)**. The crew draws that page, an ASCII email (`runs/morning-email.txt`) and `runs/dashboard.html` at the end of each run, from the same logs. |
 
@@ -125,7 +125,8 @@ planted flaky tests were on `main` when it started.
   a winner drawn twice. In the morning we added that bug to the gatekeeper, and it now catches both
   (`agents/lib/__tests__/mutation.test.mjs`).
 - **Not fixed:** `cache`, and `stock`, where the connection to the model dropped and the crew gave up. It now goes on from the
-  last finished step instead, and the crash drill tests that.
+  last finished step instead, and the crash drill tests that. The crew fixed `cache` on Dec 23, on camera (PR #35), so only
+  `stock` is still flaky.
 - **The report was wrong once.** The version mailed at 07:05 counted that dropped connection as a fourth refused fix. We
   corrected the counting and had the crew draw the report again from the same logs (`npm run redraw`). It says so itself, and
   [the first version](https://github.com/Bharath-970/flaky-hunter/blob/47fb3e0/runs/REPORT.md) is still in the history.
@@ -170,13 +171,15 @@ node agents/overnight.mjs --once --no-report     # "resuming at <stage> stage; s
 ```
 
 On Dec 20 we did this to the real crew (`runs/crash-test.md`): killed right after Tirion finished, it came back at step 4
-of 6, kept the same Tirion session and merged PR #21. The crew does not restart itself; something has to start it again.
+of 6, kept the same Tirion session and merged PR #21. On Dec 23 we did it again on camera: killed during the `cache` job, it
+went on at the Tirion step and merged PR #35 ([video at 1:00](https://youtu.be/OVIA-Iau_nY?t=60)). The crew does not restart
+itself; something has to start it again.
 
 ## Reproduce
 
 ```sh
 npm install
-npx vitest run                 # two planted tests are still flaky, so it can fail; see Results
+npx vitest run                 # one planted test is still flaky, so it can fail; see Results
 export SONAR_TOKEN=... GOOGLE_API_KEY=...   # see .env.example; also needs gh and Tirion signed in
 node agents/overnight.mjs      # runs for 8 hours; on a Mac, start it with caffeinate -dimsu
 ```
