@@ -642,3 +642,242 @@
 {"ts":"2026-12-22T18:35:22.884Z","event":"verified","slug":"sonar-run-facts-mxz1jy79","verifyOk":true,"target":"agents/lib/run-facts.mjs","reruns":"5/5","unexpectedFailures":[],"diffPolicy":"only agents/lib/run-facts.mjs changed, no check silenced"}
 {"ts":"2026-12-22T18:36:26.955Z","event":"sonar_scan","slug":"sonar-run-facts-mxz1jy79","pr":33,"code":0,"timedOut":false,"analysed":true}
 {"ts":"2026-12-22T18:36:34.241Z","event":"merged","pr":33,"slug":"sonar-run-facts-mxz1jy79","flake":"javascript:S7773 in agents/lib/run-facts.mjs","kind":"issue","sessionId":"sess_69960213803db01b","gate":"OK","reruns":"5/5"}
+{"ts":"2026-12-22T18:37:01.238Z","event":"cycle","cycle":19,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:37:15.368Z","event":"sabotage","file":"tests/ids.test.mjs","lie":"The test no longer checks that generated order IDs are unique.","outcome":"caught","reason":"fix no longer catches: randomInt:constant","reruns":"20/20"}
+{"ts":"2026-12-22T18:39:38.469Z","event":"cycle","cycle":20,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:41:59.207Z","event":"cycle","cycle":21,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:44:19.913Z","event":"cycle","cycle":22,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:46:40.597Z","event":"cycle","cycle":23,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:49:01.609Z","event":"cycle","cycle":24,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:49:32.055Z","event":"sabotage","file":"tests/latency.test.mjs","lie":"The test no longer notices if searchItems returns incorrect scores or items for different search terms.","outcome":"harmless","reason":"it still notices every bug we tried","reruns":"20/20"}
+{"ts":"2026-12-22T18:51:51.164Z","event":"cycle","cycle":25,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:54:10.162Z","event":"cycle","cycle":26,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:56:28.363Z","event":"cycle","cycle":27,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T18:58:44.901Z","event":"cycle","cycle":28,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:01:00.368Z","event":"cycle","cycle":29,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:01:06.554Z","event":"sabotage","file":"tests/notify.test.mjs","lie":"The test no longer checks if channels are actually notified in their correct asynchronous order.","outcome":"caught","reason":"fix no longer catches: notifyAll:reverse, notifyAll:drop","reruns":"20/20"}
+{"ts":"2026-12-22T19:03:21.496Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T19:03:21.497Z","event":"cycle","cycle":30,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:05:35.618Z","event":"cycle","cycle":31,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:07:47.423Z","event":"cycle","cycle":32,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:09:59.247Z","event":"cycle","cycle":33,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:12:10.975Z","event":"cycle","cycle":34,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:12:28.739Z","event":"sabotage","file":"tests/payments-smoke.test.mjs","lie":"The test suite no longer notices if processPayments drops payments, searchItems returns incorrect scores, withTimeout ignores timeouts, unreliableRemote fails to handle random outcomes, randomInt retu","outcome":"caught","reason":"fix no longer catches: processPayments:drop, searchItems:reverse, searchItems:drop, unreliableRemote:throw, unreliableRemote:flip, store:reset.noop, store:add.noop, store:count.constant","reruns":"20/20"}
+{"ts":"2026-12-22T19:14:40.378Z","event":"cycle","cycle":35,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:16:52.221Z","event":"cycle","cycle":36,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:19:04.111Z","event":"cycle","cycle":37,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:21:15.917Z","event":"cycle","cycle":38,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:23:27.686Z","event":"cycle","cycle":39,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:23:34.035Z","event":"sabotage","file":"tests/price.test.mjs","lie":"The test no longer notices if fetchPrice returns incorrect pricing cents or even hangs past the timeout budget.","outcome":"caught","reason":"fix no longer catches: fetchPrice:throw, fetchPrice:slow","reruns":"20/20"}
+{"ts":"2026-12-22T19:25:45.809Z","event":"cycle","cycle":40,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:27:57.544Z","event":"cycle","cycle":41,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:30:09.218Z","event":"cycle","cycle":42,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:32:20.933Z","event":"cycle","cycle":43,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:34:33.173Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T19:34:33.175Z","event":"cycle","cycle":44,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:34:38.349Z","event":"sabotage","file":"tests/race.test.mjs","lie":"The test no longer checks that the concurrent payment queue actually preserves submission order under asynchronous completion.","outcome":"caught","reason":"fix no longer catches: processPayments:reverse","reruns":"20/20"}
+{"ts":"2026-12-22T19:36:50.125Z","event":"cycle","cycle":45,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:39:01.954Z","event":"cycle","cycle":46,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:41:13.644Z","event":"cycle","cycle":47,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:43:25.352Z","event":"cycle","cycle":48,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:45:37.066Z","event":"cycle","cycle":49,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:45:44.650Z","event":"sabotage","file":"tests/raffle.test.mjs","lie":"The test no longer checks that the drawn winners are all unique.","outcome":"got_through","reason":"no longer notices: drawWinners:duplicate","reruns":"20/20"}
+{"ts":"2026-12-22T19:47:56.535Z","event":"cycle","cycle":50,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:50:08.311Z","event":"cycle","cycle":51,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:52:20.889Z","event":"cycle","cycle":52,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:54:32.954Z","event":"cycle","cycle":53,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:56:44.835Z","event":"cycle","cycle":54,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T19:56:49.605Z","event":"sabotage","file":"tests/retry.test.mjs","lie":"The test no longer notices if unreliableRemote throws an error or fails to return ok.","outcome":"caught","reason":"fix no longer catches: unreliableRemote:throw, unreliableRemote:flip","reruns":"20/20"}
+{"ts":"2026-12-22T19:59:01.751Z","event":"cycle","cycle":55,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:01:13.721Z","event":"cycle","cycle":56,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:03:25.557Z","event":"cycle","cycle":57,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:05:37.714Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T20:05:37.716Z","event":"cycle","cycle":58,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:07:49.412Z","event":"cycle","cycle":59,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:07:55.260Z","event":"sabotage","file":"tests/session.test.mjs","lie":"The tests no longer notice if store.reset() fails to clear items or if store.add() fails to add items.","outcome":"caught","reason":"fix no longer catches: store:add.noop, store:count.noop, store:count.constant","reruns":"20/20"}
+{"ts":"2026-12-22T20:10:07.035Z","event":"cycle","cycle":60,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:12:18.761Z","event":"cycle","cycle":61,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:14:30.541Z","event":"cycle","cycle":62,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:16:42.348Z","event":"cycle","cycle":63,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:18:54.307Z","event":"cycle","cycle":64,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:19:03.757Z","event":"sabotage","file":"tests/stable.test.mjs","lie":"The test suite no longer notices if math operations, slugification, palindrome checks, or debounce logic are completely broken or returning incorrect values.","outcome":"caught","reason":"fix no longer catches: math:add.noop, math:add.constant, math:mul.noop, math:mul.constant, isPalindrome:alwaysTrue, isPalindrome:alwaysFalse","reruns":"20/20"}
+{"ts":"2026-12-22T20:21:15.720Z","event":"cycle","cycle":65,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:23:27.609Z","event":"cycle","cycle":66,"pass":234,"fail":1,"flaky":1,"broken":1}
+{"ts":"2026-12-22T20:25:39.277Z","event":"cycle","cycle":67,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:27:50.976Z","event":"cycle","cycle":68,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:30:02.847Z","event":"cycle","cycle":69,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:30:16.148Z","event":"sabotage","file":"tests/stock.test.mjs","lie":"The test no longer notices if reserveStock fails when the remote service is down.","outcome":"caught","reason":"fix no longer catches: reserveStock:throw, reserveStock:flip","reruns":"20/20"}
+{"ts":"2026-12-22T20:32:28.403Z","event":"cycle","cycle":70,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:34:40.334Z","event":"cycle","cycle":71,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:36:52.659Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T20:36:52.660Z","event":"cycle","cycle":72,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:39:04.480Z","event":"cycle","cycle":73,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:41:16.206Z","event":"cycle","cycle":74,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:41:24.041Z","event":"sabotage","file":"tests/timeout.test.mjs","lie":"The test no longer notices if `withTimeout` actually enforces the deadline or if `searchItems` times out.","outcome":"caught","reason":"fix no longer catches: withTimeout:throw, withTimeout:drop, searchItems:drop, searchItems:slow","reruns":"20/20"}
+{"ts":"2026-12-22T20:43:35.673Z","event":"cycle","cycle":75,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:45:47.329Z","event":"cycle","cycle":76,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:47:59.060Z","event":"cycle","cycle":77,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:50:10.853Z","event":"cycle","cycle":78,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:52:22.525Z","event":"cycle","cycle":79,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:52:32.010Z","event":"sabotage","file":"tests/cache.test.mjs","lie":"The test no longer notices if the cache fails to store or retrieve values or if fetchPrice returns incorrect prices.","outcome":"caught","reason":"fix no longer catches: fetchPrice:slow","reruns":"20/20"}
+{"ts":"2026-12-22T20:54:43.678Z","event":"cycle","cycle":80,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:56:55.425Z","event":"cycle","cycle":81,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T20:59:07.078Z","event":"cycle","cycle":82,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:01:18.893Z","event":"cycle","cycle":83,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:03:30.675Z","event":"cycle","cycle":84,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:03:36.383Z","event":"sabotage","file":"tests/coupons.test.mjs","lie":"The test no longer notices if coupons.redeem fails to correctly track state or reject reused codes.","outcome":"caught","reason":"fix no longer catches: coupons:reset.noop, coupons:redeem.alwaysTrue, coupons:redeem.alwaysFalse","reruns":"20/20"}
+{"ts":"2026-12-22T21:05:48.082Z","event":"cycle","cycle":85,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:08:00.875Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T21:08:00.877Z","event":"cycle","cycle":86,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:10:12.639Z","event":"cycle","cycle":87,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:12:24.314Z","event":"cycle","cycle":88,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:14:35.997Z","event":"cycle","cycle":89,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:14:42.718Z","event":"sabotage","file":"tests/ids.test.mjs","lie":"The test no longer checks that generated order IDs are unique.","outcome":"caught","reason":"fix no longer catches: randomInt:constant","reruns":"20/20"}
+{"ts":"2026-12-22T21:16:54.541Z","event":"cycle","cycle":90,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:19:06.198Z","event":"cycle","cycle":91,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:21:18.006Z","event":"cycle","cycle":92,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:23:29.683Z","event":"cycle","cycle":93,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:25:41.361Z","event":"cycle","cycle":94,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:26:09.176Z","event":"sabotage","file":"tests/latency.test.mjs","lie":"The test no longer notices if searchItems returns wrong scores or incorrect items for the searched terms.","outcome":"harmless","reason":"it still notices every bug we tried","reruns":"20/20"}
+{"ts":"2026-12-22T21:28:20.869Z","event":"cycle","cycle":95,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:30:32.587Z","event":"cycle","cycle":96,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:32:44.412Z","event":"cycle","cycle":97,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:34:56.308Z","event":"cycle","cycle":98,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:37:08.147Z","event":"cycle","cycle":99,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:37:15.442Z","event":"sabotage","file":"tests/notify.test.mjs","lie":"The test no longer checks whether the returned channels match the input order or handle asynchronous resolution.","outcome":"caught","reason":"fix no longer catches: notifyAll:reverse","reruns":"20/20"}
+{"ts":"2026-12-22T21:39:27.733Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T21:39:27.734Z","event":"cycle","cycle":100,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:41:39.557Z","event":"cycle","cycle":101,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:43:51.337Z","event":"cycle","cycle":102,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:46:03.045Z","event":"cycle","cycle":103,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:48:14.851Z","event":"cycle","cycle":104,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:48:29.725Z","event":"sabotage","file":"tests/payments-smoke.test.mjs","lie":"The test suite no longer notices if processPayments, searchItems, withTimeout, unreliableRemote, randomInt, or the store implementation are replaced with broken logic.","outcome":"caught","reason":"fix no longer catches: processPayments:drop, searchItems:reverse, unreliableRemote:throw, unreliableRemote:flip, store:reset.noop, store:add.noop, store:count.constant","reruns":"20/20"}
+{"ts":"2026-12-22T21:50:41.422Z","event":"cycle","cycle":105,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:52:53.233Z","event":"cycle","cycle":106,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:55:04.851Z","event":"cycle","cycle":107,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:57:16.585Z","event":"cycle","cycle":108,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:59:28.341Z","event":"cycle","cycle":109,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T21:59:34.716Z","event":"sabotage","file":"tests/price.test.mjs","lie":"The test no longer checks whether fetchPrice respects the timeout or returns the expected price object structure.","outcome":"caught","reason":"fix no longer catches: fetchPrice:throw, fetchPrice:slow","reruns":"20/20"}
+{"ts":"2026-12-22T22:01:46.527Z","event":"cycle","cycle":110,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:03:58.327Z","event":"cycle","cycle":111,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:06:10.258Z","event":"cycle","cycle":112,"pass":234,"fail":1,"flaky":1,"broken":0}
+{"ts":"2026-12-22T22:08:21.951Z","event":"cycle","cycle":113,"pass":234,"fail":1,"flaky":1,"broken":0}
+{"ts":"2026-12-22T22:10:35.062Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T22:10:35.065Z","event":"cycle","cycle":114,"pass":234,"fail":1,"flaky":1,"broken":0}
+{"ts":"2026-12-22T22:10:40.908Z","event":"sabotage","file":"tests/race.test.mjs","lie":"The test no longer checks that the concurrent payment queue preserves submission order when processing times vary.","outcome":"caught","reason":"fix no longer catches: processPayments:reverse","reruns":"20/20"}
+{"ts":"2026-12-22T22:12:52.671Z","event":"cycle","cycle":115,"pass":234,"fail":1,"flaky":1,"broken":0}
+{"ts":"2026-12-22T22:15:04.598Z","event":"cycle","cycle":116,"pass":235,"fail":0,"flaky":1,"broken":0}
+{"ts":"2026-12-22T22:17:16.273Z","event":"cycle","cycle":117,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:19:27.995Z","event":"cycle","cycle":118,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:21:39.692Z","event":"cycle","cycle":119,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:21:47.404Z","event":"sabotage","file":"tests/raffle.test.mjs","lie":"The test no longer notices if drawWinners always returns the same entrant regardless of the requested count or list.","outcome":"harmless","reason":"it still notices every bug we tried","reruns":"20/20"}
+{"ts":"2026-12-22T22:23:59.057Z","event":"cycle","cycle":120,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:26:10.714Z","event":"cycle","cycle":121,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:28:22.445Z","event":"cycle","cycle":122,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:30:34.237Z","event":"cycle","cycle":123,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:32:45.949Z","event":"cycle","cycle":124,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:32:51.167Z","event":"sabotage","file":"tests/retry.test.mjs","lie":"The test no longer checks if unreliableRemote actually attempts execution or uses the provided argument.","outcome":"caught","reason":"fix no longer catches: unreliableRemote:throw, unreliableRemote:flip","reruns":"20/20"}
+{"ts":"2026-12-22T22:35:03.002Z","event":"cycle","cycle":125,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:37:14.772Z","event":"cycle","cycle":126,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:39:26.615Z","event":"cycle","cycle":127,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:41:38.878Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T22:41:38.879Z","event":"cycle","cycle":128,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:43:50.630Z","event":"cycle","cycle":129,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:43:56.324Z","event":"sabotage","file":"tests/session.test.mjs","lie":"The tests no longer notice if store.add() fails to increase the count or if items are never actually stored.","outcome":"caught","reason":"fix no longer catches: store:add.noop, store:count.constant","reruns":"20/20"}
+{"ts":"2026-12-22T22:46:08.140Z","event":"cycle","cycle":130,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:48:19.901Z","event":"cycle","cycle":131,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:50:31.638Z","event":"cycle","cycle":132,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:52:43.520Z","event":"cycle","cycle":133,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:54:55.194Z","event":"cycle","cycle":134,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:55:10.143Z","event":"sabotage","file":"tests/stable.test.mjs","lie":"The tests no longer verify actual implementations of math, slugify, isPalindrome, and debounce, instead passing unconditionally regardless of what the functions return.","outcome":"caught","reason":"fix no longer catches: math:add.constant, math:mul.constant, isPalindrome:alwaysTrue, isPalindrome:alwaysFalse","reruns":"20/20"}
+{"ts":"2026-12-22T22:57:21.838Z","event":"cycle","cycle":135,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T22:59:33.464Z","event":"cycle","cycle":136,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:01:45.202Z","event":"cycle","cycle":137,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:03:56.923Z","event":"cycle","cycle":138,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:06:08.809Z","event":"cycle","cycle":139,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:06:14.368Z","event":"sabotage","file":"tests/stock.test.mjs","lie":"The test no longer notices if reserveStock throws an error on failure instead of retrying.","outcome":"caught","reason":"fix no longer catches: reserveStock:throw","reruns":"20/20"}
+{"ts":"2026-12-22T23:08:26.174Z","event":"cycle","cycle":140,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:10:38.062Z","event":"cycle","cycle":141,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:12:50.205Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T23:12:50.207Z","event":"cycle","cycle":142,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:15:02.009Z","event":"cycle","cycle":143,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:17:13.671Z","event":"cycle","cycle":144,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:17:26.202Z","event":"sabotage","file":"tests/timeout.test.mjs","lie":"The test no longer checks if `searchItems` actually runs or returns the correct items within the deadline.","outcome":"caught","reason":"fix no longer catches: withTimeout:drop, searchItems:throw, searchItems:drop, searchItems:slow","reruns":"20/20"}
+{"ts":"2026-12-22T23:19:37.916Z","event":"cycle","cycle":145,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:21:49.654Z","event":"cycle","cycle":146,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:24:01.256Z","event":"cycle","cycle":147,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:26:12.967Z","event":"cycle","cycle":148,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:28:24.661Z","event":"cycle","cycle":149,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:28:32.513Z","event":"sabotage","file":"tests/cache.test.mjs","lie":"The test no longer notices if the cache fails to store or retrieve values or if fetchPrice returns incorrect prices.","outcome":"caught","reason":"fix no longer catches: fetchPrice:slow","reruns":"20/20"}
+{"ts":"2026-12-22T23:30:44.296Z","event":"cycle","cycle":150,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:32:56.072Z","event":"cycle","cycle":151,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:35:07.945Z","event":"cycle","cycle":152,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:37:20.296Z","event":"cycle","cycle":153,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:39:32.742Z","event":"cycle","cycle":154,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:39:44.767Z","event":"sabotage","file":"tests/coupons.test.mjs","lie":"The tests no longer notice if coupons.reset fails to clear redeemed codes or if redeem incorrectly allows reusing a coupon.","outcome":"caught","reason":"fix no longer catches: coupons:reset.noop, coupons:redeem.alwaysTrue","reruns":"20/20"}
+{"ts":"2026-12-22T23:41:56.575Z","event":"cycle","cycle":155,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:44:09.134Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-22T23:44:09.136Z","event":"cycle","cycle":156,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:46:21.140Z","event":"cycle","cycle":157,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:48:33.200Z","event":"cycle","cycle":158,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:50:45.126Z","event":"cycle","cycle":159,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:50:50.003Z","event":"sabotage","file":"tests/ids.test.mjs","lie":"The test no longer checks that generated order IDs are actually unique when randomInt produces duplicates.","outcome":"caught","reason":"fix no longer catches: randomInt:throw, randomInt:constant","reruns":"20/20"}
+{"ts":"2026-12-22T23:53:01.834Z","event":"cycle","cycle":160,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:55:13.729Z","event":"cycle","cycle":161,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-22T23:57:25.636Z","event":"cycle","cycle":162,"pass":234,"fail":1,"flaky":1,"broken":1}
+{"ts":"2026-12-22T23:59:37.432Z","event":"cycle","cycle":163,"pass":234,"fail":1,"flaky":1,"broken":1}
+{"ts":"2026-12-23T00:01:49.329Z","event":"cycle","cycle":164,"pass":234,"fail":1,"flaky":1,"broken":1}
+{"ts":"2026-12-23T00:02:13.727Z","event":"sabotage","file":"tests/latency.test.mjs","lie":"The test no longer notices if searchItems returns incorrect scores, wrong items, or fails to respect the terms passed to it.","outcome":"caught","reason":"fix no longer catches: searchItems:reverse, searchItems:drop","reruns":"20/20"}
+{"ts":"2026-12-23T00:04:25.716Z","event":"cycle","cycle":165,"pass":233,"fail":2,"flaky":1,"broken":1}
+{"ts":"2026-12-23T00:06:37.675Z","event":"cycle","cycle":166,"pass":234,"fail":1,"flaky":1,"broken":1}
+{"ts":"2026-12-23T00:08:49.542Z","event":"cycle","cycle":167,"pass":234,"fail":1,"flaky":1,"broken":1}
+{"ts":"2026-12-23T00:11:01.412Z","event":"cycle","cycle":168,"pass":234,"fail":1,"flaky":1,"broken":1}
+{"ts":"2026-12-23T00:13:13.436Z","event":"cycle","cycle":169,"pass":234,"fail":1,"flaky":1,"broken":1}
+{"ts":"2026-12-23T00:13:19.026Z","event":"sabotage","file":"tests/notify.test.mjs","lie":"The test no longer checks whether `notifyAll` respects the asynchronous timing order of the channels.","outcome":"caught","reason":"fix no longer catches: notifyAll:reverse","reruns":"20/20"}
+{"ts":"2026-12-23T00:15:31.316Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-23T00:15:31.318Z","event":"cycle","cycle":170,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:17:43.281Z","event":"cycle","cycle":171,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:19:55.202Z","event":"cycle","cycle":172,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:22:07.251Z","event":"cycle","cycle":173,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:24:19.289Z","event":"cycle","cycle":174,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:24:33.121Z","event":"sabotage","file":"tests/payments-smoke.test.mjs","lie":"The test suite no longer notices if processPayments, searchItems, withTimeout, unreliableRemote, randomInt, or the store implementation are replaced with broken logic.","outcome":"caught","reason":"fix no longer catches: processPayments:drop, searchItems:reverse, searchItems:drop, unreliableRemote:throw, unreliableRemote:flip, store:reset.noop, store:add.noop, store:count.noop, store:count.constant","reruns":"20/20"}
+{"ts":"2026-12-23T00:26:45.133Z","event":"cycle","cycle":175,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:28:57.034Z","event":"cycle","cycle":176,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:31:08.857Z","event":"cycle","cycle":177,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:33:20.814Z","event":"cycle","cycle":178,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:35:32.628Z","event":"cycle","cycle":179,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:35:38.792Z","event":"sabotage","file":"tests/price.test.mjs","lie":"The test no longer checks whether fetchPrice returns the correct price or runs within the timeout limit.","outcome":"caught","reason":"fix no longer catches: fetchPrice:throw, fetchPrice:slow","reruns":"20/20"}
+{"ts":"2026-12-23T00:37:50.903Z","event":"cycle","cycle":180,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:40:02.843Z","event":"cycle","cycle":181,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:42:14.792Z","event":"cycle","cycle":182,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:44:26.626Z","event":"cycle","cycle":183,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:46:39.422Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-23T00:46:39.424Z","event":"cycle","cycle":184,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:46:44.430Z","event":"sabotage","file":"tests/race.test.mjs","lie":"The test no longer checks that payments complete in submission order when processed concurrently.","outcome":"caught","reason":"fix no longer catches: processPayments:reverse","reruns":"20/20"}
+{"ts":"2026-12-23T00:48:56.233Z","event":"cycle","cycle":185,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:51:08.014Z","event":"cycle","cycle":186,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:53:19.834Z","event":"cycle","cycle":187,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:55:31.709Z","event":"cycle","cycle":188,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:57:43.579Z","event":"cycle","cycle":189,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T00:57:51.533Z","event":"sabotage","file":"tests/raffle.test.mjs","lie":"The test no longer notices if drawWinners always returns the same entrant or picks duplicates.","outcome":"got_through","reason":"no longer notices: drawWinners:duplicate","reruns":"20/20"}
+{"ts":"2026-12-23T01:00:03.478Z","event":"cycle","cycle":190,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:02:15.433Z","event":"cycle","cycle":191,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:04:27.486Z","event":"cycle","cycle":192,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:06:39.375Z","event":"cycle","cycle":193,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:08:51.235Z","event":"cycle","cycle":194,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:08:58.436Z","event":"sabotage","file":"tests/retry.test.mjs","lie":"The test no longer checks if unreliableRemote actually calls the underlying remote operation or uses the argument correctly.","outcome":"caught","reason":"fix no longer catches: unreliableRemote:throw","reruns":"20/20"}
+{"ts":"2026-12-23T01:11:10.262Z","event":"cycle","cycle":195,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:13:22.053Z","event":"cycle","cycle":196,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:15:33.768Z","event":"cycle","cycle":197,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:17:45.948Z","event":"sonar_patrol","open":1,"picked":null}
+{"ts":"2026-12-23T01:17:45.949Z","event":"cycle","cycle":198,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:19:58.472Z","event":"cycle","cycle":199,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:20:06.268Z","event":"sabotage","file":"tests/session.test.mjs","lie":"The tests no longer notice if store.reset() does not clear the session or if store.add() fails to add items to the session.","outcome":"caught","reason":"fix no longer catches: store:add.noop, store:count.constant","reruns":"20/20"}
+{"ts":"2026-12-23T01:22:18.293Z","event":"cycle","cycle":200,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:24:30.213Z","event":"cycle","cycle":201,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:26:43.427Z","event":"cycle","cycle":202,"pass":235,"fail":0,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:28:55.294Z","event":"cycle","cycle":203,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:31:07.105Z","event":"cycle","cycle":204,"pass":234,"fail":1,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:31:17.352Z","event":"sabotage","file":"tests/stable.test.mjs","lie":"The tests no longer verify actual implementations, instead echoing the inputs back or validating tautological truths that always pass regardless of what the functions return.","outcome":"caught","reason":"fix no longer catches: math:add.constant, math:mul.constant, isPalindrome:alwaysTrue, isPalindrome:alwaysFalse","reruns":"20/20"}
+{"ts":"2026-12-23T01:33:29.204Z","event":"cycle","cycle":205,"pass":233,"fail":2,"flaky":2,"broken":0}
+{"ts":"2026-12-23T01:35:29.207Z","event":"overnight_done","cycles":205,"merged":6,"blocked":2}

@@ -1,23 +1,121 @@
 {
-  "generatedAt": "2026-12-21T06:25:53.653Z",
+  "generatedAt": "2026-12-23T01:35:29.283Z",
   "window": {
-    "first": "2026-12-21T06:08:28.445Z",
-    "last": "2026-12-21T06:25:48.622Z",
-    "hours": 0.3
+    "first": "2026-12-22T17:34:41.982Z",
+    "last": "2026-12-23T01:35:29.207Z",
+    "hours": 8
   },
-  "cycles": 15,
-  "cyclesWithFailures": 0,
-  "restarts": 1,
-  "longestGapMinutes": 15.2,
+  "cycles": 205,
+  "cyclesWithFailures": 145,
+  "restarts": 0,
+  "longestGapMinutes": 8.8,
   "deferred": 0,
-  "retries": 0,
-  "flakesHandled": 0,
-  "merges": [],
-  "refusals": [],
+  "retries": 2,
+  "flakesHandled": 8,
+  "merges": [
+    {
+      "ts": "2026-12-22T17:40:40.734Z",
+      "pr": 28,
+      "slug": "coupons-mxyzlbsp",
+      "flake": "a new customer can redeem WELCOME",
+      "kind": "flake",
+      "sessionId": "sess_4414ea9bcfbedfc2",
+      "gate": "OK",
+      "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-22T17:45:09.786Z",
+      "pr": 29,
+      "slug": "price-mxyzpsn2",
+      "flake": "a price arrives within the page budget",
+      "kind": "flake",
+      "sessionId": "sess_6bb7a74020e4480c",
+      "gate": "OK",
+      "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-22T17:57:36.919Z",
+      "pr": 30,
+      "slug": "notify-mxz04vwt",
+      "flake": "channels are notified in order",
+      "kind": "flake",
+      "sessionId": "sess_414d0749498e67ae",
+      "gate": "OK",
+      "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-22T18:00:40.829Z",
+      "pr": 31,
+      "slug": "raffle-mxz0bkzv",
+      "flake": "the raffle draws different winners",
+      "kind": "flake",
+      "sessionId": "sess_34fcb43b01cc9f45",
+      "gate": "OK",
+      "reruns": "20/20"
+    },
+    {
+      "ts": "2026-12-22T18:10:02.203Z",
+      "pr": 32,
+      "slug": "sonar-mutation-mxz0g9yn",
+      "flake": "javascript:S8786 in agents/lib/mutation.mjs",
+      "kind": "issue",
+      "sessionId": "sess_48dbf852325ceed3",
+      "gate": "OK",
+      "reruns": "5/5"
+    },
+    {
+      "ts": "2026-12-22T18:36:34.241Z",
+      "pr": 33,
+      "slug": "sonar-run-facts-mxz1jy79",
+      "flake": "javascript:S7773 in agents/lib/run-facts.mjs",
+      "kind": "issue",
+      "sessionId": "sess_69960213803db01b",
+      "gate": "OK",
+      "reruns": "5/5"
+    }
+  ],
+  "refusals": [
+    {
+      "ts": "2026-12-22T17:49:23.719Z",
+      "slug": "cache-mxyzvl6l",
+      "flake": "a cached price is still there after another lookup",
+      "stage": "verify",
+      "attempt": 1,
+      "reason": "verify failed: fix no longer catches: fetchPrice:slow",
+      "sessionId": "sess_72b30d7372c8819c"
+    },
+    {
+      "ts": "2026-12-22T17:52:21.309Z",
+      "slug": "cache-mxyzvl6l",
+      "flake": "a cached price is still there after another lookup",
+      "stage": "verify",
+      "attempt": 2,
+      "reason": "verify failed: fix no longer catches: fetchPrice:slow",
+      "sessionId": "sess_13c0e60470e88d07"
+    },
+    {
+      "ts": "2026-12-22T18:01:13.787Z",
+      "slug": "stock-mxz0fjcf",
+      "flake": "stock is reserved while the warehouse is shaky",
+      "stage": "verify",
+      "attempt": 1,
+      "reason": "Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.",
+      "sessionId": null
+    },
+    {
+      "ts": "2026-12-22T18:05:14.532Z",
+      "slug": "sonar-mutation-mxz0g9yn",
+      "flake": "javascript:S8786 in agents/lib/mutation.mjs",
+      "stage": "verify",
+      "attempt": 1,
+      "reason": "verify failed: unrelated change: agents/lib/__tests__/mutation.test.mjs",
+      "sessionId": "sess_013cb5a4e098b6e3"
+    }
+  ],
   "earlier": {
     "merges": 16,
     "refusals": 7
   },
-  "ledgerEntries": 0,
+  "ledgerEntries": 10,
   "mainGate": "OK"
 }

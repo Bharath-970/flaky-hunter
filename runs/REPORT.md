@@ -1,31 +1,51 @@
 # Flaky Hunter: morning report
 
-Good morning. Here is what happened while you were away (11:38 to 11:55, 0.3h).
+Good morning. Here is what happened while you were away (23:04 to 07:05, 8h).
 
-- No flaky tests fixed.
-- 11:40: the process stopped. 11:55: started again.
-- Test suite checked 15 times.
-- Needs you: nothing.
+- 4 flaky tests fixed and merged: a new customer can redeem WELCOME (#28), a price arrives within the page budget (#29), channels are notified in order (#30), the raffle draws different winners (#31).
+- 2 SonarQube issues in the crew's own code fixed and merged: javascript:S8786 in agents/lib/mutation.mjs (#32), javascript:S7773 in agents/lib/run-facts.mjs (#33).
+- 4 bad fixes refused before merging:
+  - a cached price is still there after another lookup: fix no longer catches: fetchPrice:slow.
+  - a cached price is still there after another lookup: fix no longer catches: fetchPrice:slow.
+  - stock is reserved while the warehouse is shaky: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.
+  - javascript:S8786 in agents/lib/mutation.mjs: unrelated change: agents/lib/__tests__/mutation.test.mjs. A later try was merged.
+- SonarQube quality gate: passed on all 6 merged PRs.
+- Test suite checked 205 times.
+- Needs you: 2 tests still flaky: a cached price is still there after another lookup, stock is reserved while the warehouse is shaky.
 
 ## Details
 
-Window: 2026-12-21T06:08:28.445Z → 2026-12-21T06:25:48.622Z (0.3h)
-Suite cycles: 15 (0 with failures). Restarts: 1. Longest gap between cycles: 15.2min.
+Window: 2026-12-22T17:34:41.982Z → 2026-12-23T01:35:29.207Z (8h)
+Suite cycles: 205 (145 with failures). Restarts: 0. Longest gap between cycles: 8.8min.
 
 ## Flakes handled in this run
-- None. This run found nothing to fix.
+- a new customer can redeem WELCOME: MERGED in PR #28 (reruns 20/20, gate OK, Tirion session sess_4414ea9bcfbedfc2)
+- a price arrives within the page budget: MERGED in PR #29 (reruns 20/20, gate OK, Tirion session sess_6bb7a74020e4480c)
+- channels are notified in order: MERGED in PR #30 (reruns 20/20, gate OK, Tirion session sess_414d0749498e67ae)
+- the raffle draws different winners: MERGED in PR #31 (reruns 20/20, gate OK, Tirion session sess_34fcb43b01cc9f45)
+- javascript:S8786 in agents/lib/mutation.mjs: MERGED in PR #32 (reruns 5/5, gate OK, Tirion session sess_48dbf852325ceed3)
+- javascript:S7773 in agents/lib/run-facts.mjs: MERGED in PR #33 (reruns 5/5, gate OK, Tirion session sess_69960213803db01b)
+- a cached price is still there after another lookup: REFUSED at verify (attempt 1): verify failed: fix no longer catches: fetchPrice:slow
+- a cached price is still there after another lookup: REFUSED at verify (attempt 2): verify failed: fix no longer catches: fetchPrice:slow
+- stock is reserved while the warehouse is shaky: REFUSED at verify (attempt 1): Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.
+- javascript:S8786 in agents/lib/mutation.mjs: REFUSED at verify (attempt 1): verify failed: unrelated change: agents/lib/__tests__/mutation.test.mjs
 
 ## Before this run
 Earlier merges: 16, earlier refusals: 7. These are not results of this run.
 
+## Still flaky
+- a cached price is still there after another lookup (/Users/bharath/flaky-hunter/tests/cache.test.mjs) — 6 pass / 6 fail
+- stock is reserved while the warehouse is shaky (/Users/bharath/flaky-hunter/tests/stock.test.mjs) — 8 pass / 4 fail
+
 ## Reliability
-- Ledger entries: 0. Workflow/process errors: 0. Main gate: OK.
-- Fixes paused by the model's usage limit: 0. Second tries: 0.
+- Ledger entries: 10. Workflow/process errors: 1. Main gate: OK.
+- Fixes paused by the model's usage limit: 0. Second tries: 2.
 
 ## Cost
 - SonarQube Cloud: free plan ($0). Tirion: free Google tier. Omega orchestration: local.
 
 ## Evidence index
+- runs/dashboard.html — the same night as a page, drawn by the Reporter agent workflow
 - runs/cycles.jsonl — timestamped suite cycles
 - runs/pipeline.jsonl — detect/fix/verify/gate/merge events
 - runs/tirion/ — Tirion JSONL streams + session exports (redacted)

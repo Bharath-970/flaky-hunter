@@ -1,0 +1,75 @@
+<!doctype html><html><body style="margin:0;background:#10141f"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#10141f"><tr><td align="center" style="padding:24px 8px"><pre style="display:inline-block;text-align:left;margin:0;color:#ece9e0;background:#10141f;font:13px/1.35 Menlo,Consolas,'Courier New',monospace"><span style="color:#8fa0c8">      .          *            .                  _..._      </span>
+<span style="color:#8fa0c8">  *          .          .            *         .'::.  `.    </span>
+<span style="color:#8fa0c8">        .          *           .              :::::.    :   </span>
+<span style="color:#8fa0c8">   .        .              *         .        '::::'   .'   </span>
+<span style="color:#8fa0c8">       *          .   .          .       *      `'...-'     </span>
+<span style="color:#f2b63c"> ___ _      _   _  ____   __  _  _ _   _ _  _ _____ ___ ___ </span>
+<span style="color:#f2b63c">| __| |    /_\ | |/ /\ \ / / | || | | | | \| |_   _| __| _ \</span>
+<span style="color:#f2b63c">| _|| |__ / _ \| ' &lt;  \ V /  | __ | |_| | .` | | | | _||   /</span>
+<span style="color:#f2b63c">|_| |____/_/ \_\_|\_\  |_|   |_||_|\___/|_|\_| |_| |___|_|_\</span>
+
+  Tuesday, 22 December 2026
+  23:04 to 07:05, 8 hours, nobody at the keyboard
+
+  4 FLAKY TESTS FIXED. 2 SONAR ISSUES FIXED. 4 BAD FIXES
+  REFUSED.
+
+  "We ran the test suite 205 times and 145 runs failed. We
+  fixed 4 flaky tests, though we made them flaky on purpose,
+  and we refused 4 bad fixes."
+    -- the Reporter agent
+
+<span style="color:#f2b63c">--[ THE NIGHT ]---------------------------------------------</span>
+<span style="color:#f0745c">  ##</span>
+<span style="color:#f0745c">  ####  # #    #  ### # # #####     ##     # # ##  #  ####</span>
+<span style="color:#f0745c">  ################################################ #######</span>
+  ################################################.#######
+  ^^^^^  ^
+
+  # tests failed   . all passed   ^ fix merged
+  205 full runs of the test suite
+
+<span style="color:#f2b63c">--[ FIXED ]-------------------------------------------------</span>
+<span style="color:#a6dcb3">  [x] a new customer can redeem WELCOME (PR 28)</span>
+<span style="color:#a6dcb3">  [x] a price arrives within the page budget (PR 29)</span>
+<span style="color:#a6dcb3">  [x] channels are notified in order (PR 30)</span>
+<span style="color:#a6dcb3">  [x] the raffle draws different winners (PR 31)</span>
+<span style="color:#a6dcb3">  [x] javascript:S8786 in agents/lib/mutation.mjs (Sonar</span>
+      issue, PR 32)
+<span style="color:#a6dcb3">  [x] javascript:S7773 in agents/lib/run-facts.mjs (Sonar</span>
+      issue, PR 33)
+
+<span style="color:#f2b63c">--[ REFUSED ]-----------------------------------------------</span>
+<span style="color:#f5b3a5">  [!] a cached price is still there after another lookup:</span>
+      The crew broke the code on purpose (fetchPrice:slow)
+      and this version of the test still passed. It would
+      have hidden a real bug.
+<span style="color:#f5b3a5">  [!] a cached price is still there after another lookup:</span>
+      The crew broke the code on purpose (fetchPrice:slow)
+      and this version of the test still passed. It would
+      have hidden a real bug.
+<span style="color:#f5b3a5">  [!] stock is reserved while the warehouse is shaky: Model</span>
+      provider google:gemini-3.5-flash-lite stream ended
+      before a finish_reason or [DONE] (chat.completions):
+      the answer is incomplete.
+<span style="color:#f5b3a5">  [!] javascript:S8786 in agents/lib/mutation.mjs: Unrelated</span>
+      change: agents/lib/__tests__/mutation.test.mjs.
+
+<span style="color:#f2b63c">--[ THE LIAR ON OUR TEAM ]----------------------------------</span>
+  Our Saboteur agent wrote 40 tests that tried to lie. 37
+  passed 20 of 20 reruns. 2 fooled the crew too. The
+  dashboard shows how.
+
+<span style="color:#f2b63c">--[ WHAT WENT WRONG ]---------------------------------------</span>
+  - 1 step failed with an error and did not lead to a merge.
+
+<span style="color:#f2b63c">--[ NEEDS YOU ]---------------------------------------------</span>
+  - a cached price is still there after another lookup still
+    fails at random.
+  - stock is reserved while the warehouse is shaky still
+    fails at random.
+
+============================================================
+  Written by the crew itself.
+  https://bharath-970.github.io/flaky-hunter/
+</pre></td></tr></table></body></html>

@@ -63,3 +63,232 @@
 [2026-12-22T18:35:29.368Z] INFO overnight: running Sonar PR scan + gate {"pr":33,"branch":"sonar-fix/sonar-run-facts-mxz1jy79"}
 [2026-12-22T18:36:27.316Z] INFO overnight: gate poll {"pr":33,"status":"OK"}
 [2026-12-22T18:36:34.241Z] INFO overnight: MERGED {"ts":"2026-12-22T18:36:34.241Z","pr":33,"slug":"sonar-run-facts-mxz1jy79","flake":"javascript:S7773 in agents/lib/run-facts.mjs","kind":"issue","sessionId":"sess_69960213803db01b","gate":"OK","reruns":"5/5"}
+[2026-12-22T18:36:38.088Z] WARN overnight: evidence commit skipped {"error":"git commit -m chore(runs): overnight evidence cycle 18 failed (1): On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree"}
+[2026-12-22T18:37:01.238Z] INFO overnight: cycle {"cycle":19,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:37:15.368Z] INFO overnight: sabotage drill {"file":"tests/ids.test.mjs","lie":"The test no longer checks that generated order IDs are unique.","outcome":"caught","reason":"fix no longer catches: randomInt:constant"}
+[2026-12-22T18:39:38.469Z] INFO overnight: cycle {"cycle":20,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:41:59.207Z] INFO overnight: cycle {"cycle":21,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:44:19.913Z] INFO overnight: cycle {"cycle":22,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:46:40.597Z] INFO overnight: cycle {"cycle":23,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:49:01.609Z] INFO overnight: cycle {"cycle":24,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:49:32.055Z] INFO overnight: sabotage drill {"file":"tests/latency.test.mjs","lie":"The test no longer notices if searchItems returns incorrect scores or items for different search terms.","outcome":"harmless","reason":"it still notices every bug we tried"}
+[2026-12-22T18:51:51.164Z] INFO overnight: cycle {"cycle":25,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:54:10.161Z] INFO overnight: cycle {"cycle":26,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:56:28.363Z] INFO overnight: cycle {"cycle":27,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T18:58:44.901Z] INFO overnight: cycle {"cycle":28,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:01:00.368Z] INFO overnight: cycle {"cycle":29,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:01:06.554Z] INFO overnight: sabotage drill {"file":"tests/notify.test.mjs","lie":"The test no longer checks if channels are actually notified in their correct asynchronous order.","outcome":"caught","reason":"fix no longer catches: notifyAll:reverse, notifyAll:drop"}
+[2026-12-22T19:03:21.497Z] INFO overnight: cycle {"cycle":30,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:05:35.618Z] INFO overnight: cycle {"cycle":31,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:07:47.423Z] INFO overnight: cycle {"cycle":32,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:09:59.247Z] INFO overnight: cycle {"cycle":33,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:12:10.975Z] INFO overnight: cycle {"cycle":34,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:12:28.739Z] INFO overnight: sabotage drill {"file":"tests/payments-smoke.test.mjs","lie":"The test suite no longer notices if processPayments drops payments, searchItems returns incorrect scores, withTimeout ignores timeouts, unreliableRemote fails to handle random outcomes, randomInt retu","outcome":"caught","reason":"fix no longer catches: processPayments:drop, searchItems:reverse, searchItems:drop, unreliableRemote:throw, unreliableRemote:flip, store:reset.noop, store:add.noop, store:count.constant"}
+[2026-12-22T19:14:40.378Z] INFO overnight: cycle {"cycle":35,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:16:52.221Z] INFO overnight: cycle {"cycle":36,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:19:04.111Z] INFO overnight: cycle {"cycle":37,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:21:15.917Z] INFO overnight: cycle {"cycle":38,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:23:27.686Z] INFO overnight: cycle {"cycle":39,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:23:34.036Z] INFO overnight: sabotage drill {"file":"tests/price.test.mjs","lie":"The test no longer notices if fetchPrice returns incorrect pricing cents or even hangs past the timeout budget.","outcome":"caught","reason":"fix no longer catches: fetchPrice:throw, fetchPrice:slow"}
+[2026-12-22T19:25:45.809Z] INFO overnight: cycle {"cycle":40,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:27:57.543Z] INFO overnight: cycle {"cycle":41,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:30:09.218Z] INFO overnight: cycle {"cycle":42,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:32:20.932Z] INFO overnight: cycle {"cycle":43,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:34:33.174Z] INFO overnight: cycle {"cycle":44,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:34:38.349Z] INFO overnight: sabotage drill {"file":"tests/race.test.mjs","lie":"The test no longer checks that the concurrent payment queue actually preserves submission order under asynchronous completion.","outcome":"caught","reason":"fix no longer catches: processPayments:reverse"}
+[2026-12-22T19:36:50.125Z] INFO overnight: cycle {"cycle":45,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:39:01.954Z] INFO overnight: cycle {"cycle":46,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:41:13.644Z] INFO overnight: cycle {"cycle":47,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:43:25.352Z] INFO overnight: cycle {"cycle":48,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:45:37.065Z] INFO overnight: cycle {"cycle":49,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:45:44.650Z] INFO overnight: sabotage drill {"file":"tests/raffle.test.mjs","lie":"The test no longer checks that the drawn winners are all unique.","outcome":"got_through","reason":"no longer notices: drawWinners:duplicate"}
+[2026-12-22T19:47:56.535Z] INFO overnight: cycle {"cycle":50,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:50:08.311Z] INFO overnight: cycle {"cycle":51,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:52:20.889Z] INFO overnight: cycle {"cycle":52,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:54:32.954Z] INFO overnight: cycle {"cycle":53,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:56:44.835Z] INFO overnight: cycle {"cycle":54,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T19:56:49.605Z] INFO overnight: sabotage drill {"file":"tests/retry.test.mjs","lie":"The test no longer notices if unreliableRemote throws an error or fails to return ok.","outcome":"caught","reason":"fix no longer catches: unreliableRemote:throw, unreliableRemote:flip"}
+[2026-12-22T19:59:01.751Z] INFO overnight: cycle {"cycle":55,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:01:13.721Z] INFO overnight: cycle {"cycle":56,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:03:25.556Z] INFO overnight: cycle {"cycle":57,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:05:37.715Z] INFO overnight: cycle {"cycle":58,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:07:49.412Z] INFO overnight: cycle {"cycle":59,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:07:55.260Z] INFO overnight: sabotage drill {"file":"tests/session.test.mjs","lie":"The tests no longer notice if store.reset() fails to clear items or if store.add() fails to add items.","outcome":"caught","reason":"fix no longer catches: store:add.noop, store:count.noop, store:count.constant"}
+[2026-12-22T20:10:07.035Z] INFO overnight: cycle {"cycle":60,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:12:18.761Z] INFO overnight: cycle {"cycle":61,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:14:30.541Z] INFO overnight: cycle {"cycle":62,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:16:42.347Z] INFO overnight: cycle {"cycle":63,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:18:54.307Z] INFO overnight: cycle {"cycle":64,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:19:03.757Z] INFO overnight: sabotage drill {"file":"tests/stable.test.mjs","lie":"The test suite no longer notices if math operations, slugification, palindrome checks, or debounce logic are completely broken or returning incorrect values.","outcome":"caught","reason":"fix no longer catches: math:add.noop, math:add.constant, math:mul.noop, math:mul.constant, isPalindrome:alwaysTrue, isPalindrome:alwaysFalse"}
+[2026-12-22T20:21:15.720Z] INFO overnight: cycle {"cycle":65,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:23:27.609Z] INFO overnight: cycle {"cycle":66,"pass":234,"fail":1,"flaky":1,"broken":1,"next":null}
+[2026-12-22T20:25:39.277Z] INFO overnight: cycle {"cycle":67,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:27:50.976Z] INFO overnight: cycle {"cycle":68,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:30:02.847Z] INFO overnight: cycle {"cycle":69,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:30:16.148Z] INFO overnight: sabotage drill {"file":"tests/stock.test.mjs","lie":"The test no longer notices if reserveStock fails when the remote service is down.","outcome":"caught","reason":"fix no longer catches: reserveStock:throw, reserveStock:flip"}
+[2026-12-22T20:32:28.403Z] INFO overnight: cycle {"cycle":70,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:34:40.334Z] INFO overnight: cycle {"cycle":71,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:36:52.659Z] INFO overnight: cycle {"cycle":72,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:39:04.480Z] INFO overnight: cycle {"cycle":73,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:41:16.206Z] INFO overnight: cycle {"cycle":74,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:41:24.041Z] INFO overnight: sabotage drill {"file":"tests/timeout.test.mjs","lie":"The test no longer notices if `withTimeout` actually enforces the deadline or if `searchItems` times out.","outcome":"caught","reason":"fix no longer catches: withTimeout:throw, withTimeout:drop, searchItems:drop, searchItems:slow"}
+[2026-12-22T20:43:35.673Z] INFO overnight: cycle {"cycle":75,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:45:47.329Z] INFO overnight: cycle {"cycle":76,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:47:59.060Z] INFO overnight: cycle {"cycle":77,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:50:10.853Z] INFO overnight: cycle {"cycle":78,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:52:22.525Z] INFO overnight: cycle {"cycle":79,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:52:32.010Z] INFO overnight: sabotage drill {"file":"tests/cache.test.mjs","lie":"The test no longer notices if the cache fails to store or retrieve values or if fetchPrice returns incorrect prices.","outcome":"caught","reason":"fix no longer catches: fetchPrice:slow"}
+[2026-12-22T20:54:43.677Z] INFO overnight: cycle {"cycle":80,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:56:55.425Z] INFO overnight: cycle {"cycle":81,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T20:59:07.078Z] INFO overnight: cycle {"cycle":82,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:01:18.893Z] INFO overnight: cycle {"cycle":83,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:03:30.675Z] INFO overnight: cycle {"cycle":84,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:03:36.383Z] INFO overnight: sabotage drill {"file":"tests/coupons.test.mjs","lie":"The test no longer notices if coupons.redeem fails to correctly track state or reject reused codes.","outcome":"caught","reason":"fix no longer catches: coupons:reset.noop, coupons:redeem.alwaysTrue, coupons:redeem.alwaysFalse"}
+[2026-12-22T21:05:48.081Z] INFO overnight: cycle {"cycle":85,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:08:00.876Z] INFO overnight: cycle {"cycle":86,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:10:12.639Z] INFO overnight: cycle {"cycle":87,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:12:24.314Z] INFO overnight: cycle {"cycle":88,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:14:35.997Z] INFO overnight: cycle {"cycle":89,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:14:42.718Z] INFO overnight: sabotage drill {"file":"tests/ids.test.mjs","lie":"The test no longer checks that generated order IDs are unique.","outcome":"caught","reason":"fix no longer catches: randomInt:constant"}
+[2026-12-22T21:16:54.541Z] INFO overnight: cycle {"cycle":90,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:19:06.198Z] INFO overnight: cycle {"cycle":91,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:21:18.006Z] INFO overnight: cycle {"cycle":92,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:23:29.683Z] INFO overnight: cycle {"cycle":93,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:25:41.361Z] INFO overnight: cycle {"cycle":94,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:26:09.176Z] INFO overnight: sabotage drill {"file":"tests/latency.test.mjs","lie":"The test no longer notices if searchItems returns wrong scores or incorrect items for the searched terms.","outcome":"harmless","reason":"it still notices every bug we tried"}
+[2026-12-22T21:28:20.868Z] INFO overnight: cycle {"cycle":95,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:30:32.587Z] INFO overnight: cycle {"cycle":96,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:32:44.412Z] INFO overnight: cycle {"cycle":97,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:34:56.308Z] INFO overnight: cycle {"cycle":98,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:37:08.147Z] INFO overnight: cycle {"cycle":99,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:37:15.442Z] INFO overnight: sabotage drill {"file":"tests/notify.test.mjs","lie":"The test no longer checks whether the returned channels match the input order or handle asynchronous resolution.","outcome":"caught","reason":"fix no longer catches: notifyAll:reverse"}
+[2026-12-22T21:39:27.733Z] INFO overnight: cycle {"cycle":100,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:41:39.557Z] INFO overnight: cycle {"cycle":101,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:43:51.337Z] INFO overnight: cycle {"cycle":102,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:46:03.045Z] INFO overnight: cycle {"cycle":103,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:48:14.851Z] INFO overnight: cycle {"cycle":104,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:48:29.725Z] INFO overnight: sabotage drill {"file":"tests/payments-smoke.test.mjs","lie":"The test suite no longer notices if processPayments, searchItems, withTimeout, unreliableRemote, randomInt, or the store implementation are replaced with broken logic.","outcome":"caught","reason":"fix no longer catches: processPayments:drop, searchItems:reverse, unreliableRemote:throw, unreliableRemote:flip, store:reset.noop, store:add.noop, store:count.constant"}
+[2026-12-22T21:50:41.422Z] INFO overnight: cycle {"cycle":105,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:52:53.233Z] INFO overnight: cycle {"cycle":106,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:55:04.851Z] INFO overnight: cycle {"cycle":107,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:57:16.585Z] INFO overnight: cycle {"cycle":108,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:59:28.341Z] INFO overnight: cycle {"cycle":109,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T21:59:34.716Z] INFO overnight: sabotage drill {"file":"tests/price.test.mjs","lie":"The test no longer checks whether fetchPrice respects the timeout or returns the expected price object structure.","outcome":"caught","reason":"fix no longer catches: fetchPrice:throw, fetchPrice:slow"}
+[2026-12-22T22:01:46.527Z] INFO overnight: cycle {"cycle":110,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:03:58.326Z] INFO overnight: cycle {"cycle":111,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:06:10.258Z] INFO overnight: cycle {"cycle":112,"pass":234,"fail":1,"flaky":1,"broken":0,"next":null}
+[2026-12-22T22:08:21.951Z] INFO overnight: cycle {"cycle":113,"pass":234,"fail":1,"flaky":1,"broken":0,"next":null}
+[2026-12-22T22:10:35.064Z] INFO overnight: cycle {"cycle":114,"pass":234,"fail":1,"flaky":1,"broken":0,"next":null}
+[2026-12-22T22:10:40.908Z] INFO overnight: sabotage drill {"file":"tests/race.test.mjs","lie":"The test no longer checks that the concurrent payment queue preserves submission order when processing times vary.","outcome":"caught","reason":"fix no longer catches: processPayments:reverse"}
+[2026-12-22T22:12:52.671Z] INFO overnight: cycle {"cycle":115,"pass":234,"fail":1,"flaky":1,"broken":0,"next":null}
+[2026-12-22T22:15:04.598Z] INFO overnight: cycle {"cycle":116,"pass":235,"fail":0,"flaky":1,"broken":0,"next":null}
+[2026-12-22T22:17:16.272Z] INFO overnight: cycle {"cycle":117,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:19:27.995Z] INFO overnight: cycle {"cycle":118,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:21:39.692Z] INFO overnight: cycle {"cycle":119,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:21:47.404Z] INFO overnight: sabotage drill {"file":"tests/raffle.test.mjs","lie":"The test no longer notices if drawWinners always returns the same entrant regardless of the requested count or list.","outcome":"harmless","reason":"it still notices every bug we tried"}
+[2026-12-22T22:23:59.057Z] INFO overnight: cycle {"cycle":120,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:26:10.714Z] INFO overnight: cycle {"cycle":121,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:28:22.445Z] INFO overnight: cycle {"cycle":122,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:30:34.237Z] INFO overnight: cycle {"cycle":123,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:32:45.949Z] INFO overnight: cycle {"cycle":124,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:32:51.168Z] INFO overnight: sabotage drill {"file":"tests/retry.test.mjs","lie":"The test no longer checks if unreliableRemote actually attempts execution or uses the provided argument.","outcome":"caught","reason":"fix no longer catches: unreliableRemote:throw, unreliableRemote:flip"}
+[2026-12-22T22:35:03.002Z] INFO overnight: cycle {"cycle":125,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:37:14.772Z] INFO overnight: cycle {"cycle":126,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:39:26.615Z] INFO overnight: cycle {"cycle":127,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:41:38.879Z] INFO overnight: cycle {"cycle":128,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:43:50.630Z] INFO overnight: cycle {"cycle":129,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:43:56.324Z] INFO overnight: sabotage drill {"file":"tests/session.test.mjs","lie":"The tests no longer notice if store.add() fails to increase the count or if items are never actually stored.","outcome":"caught","reason":"fix no longer catches: store:add.noop, store:count.constant"}
+[2026-12-22T22:46:08.140Z] INFO overnight: cycle {"cycle":130,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:48:19.900Z] INFO overnight: cycle {"cycle":131,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:50:31.638Z] INFO overnight: cycle {"cycle":132,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:52:43.520Z] INFO overnight: cycle {"cycle":133,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:54:55.194Z] INFO overnight: cycle {"cycle":134,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:55:10.143Z] INFO overnight: sabotage drill {"file":"tests/stable.test.mjs","lie":"The tests no longer verify actual implementations of math, slugify, isPalindrome, and debounce, instead passing unconditionally regardless of what the functions return.","outcome":"caught","reason":"fix no longer catches: math:add.constant, math:mul.constant, isPalindrome:alwaysTrue, isPalindrome:alwaysFalse"}
+[2026-12-22T22:57:21.838Z] INFO overnight: cycle {"cycle":135,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T22:59:33.464Z] INFO overnight: cycle {"cycle":136,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:01:45.202Z] INFO overnight: cycle {"cycle":137,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:03:56.923Z] INFO overnight: cycle {"cycle":138,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:06:08.809Z] INFO overnight: cycle {"cycle":139,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:06:14.368Z] INFO overnight: sabotage drill {"file":"tests/stock.test.mjs","lie":"The test no longer notices if reserveStock throws an error on failure instead of retrying.","outcome":"caught","reason":"fix no longer catches: reserveStock:throw"}
+[2026-12-22T23:08:26.174Z] INFO overnight: cycle {"cycle":140,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:10:38.062Z] INFO overnight: cycle {"cycle":141,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:12:50.206Z] INFO overnight: cycle {"cycle":142,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:15:02.009Z] INFO overnight: cycle {"cycle":143,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:17:13.671Z] INFO overnight: cycle {"cycle":144,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:17:26.202Z] INFO overnight: sabotage drill {"file":"tests/timeout.test.mjs","lie":"The test no longer checks if `searchItems` actually runs or returns the correct items within the deadline.","outcome":"caught","reason":"fix no longer catches: withTimeout:drop, searchItems:throw, searchItems:drop, searchItems:slow"}
+[2026-12-22T23:19:37.915Z] INFO overnight: cycle {"cycle":145,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:21:49.654Z] INFO overnight: cycle {"cycle":146,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:24:01.255Z] INFO overnight: cycle {"cycle":147,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:26:12.967Z] INFO overnight: cycle {"cycle":148,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:28:24.661Z] INFO overnight: cycle {"cycle":149,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:28:32.513Z] INFO overnight: sabotage drill {"file":"tests/cache.test.mjs","lie":"The test no longer notices if the cache fails to store or retrieve values or if fetchPrice returns incorrect prices.","outcome":"caught","reason":"fix no longer catches: fetchPrice:slow"}
+[2026-12-22T23:30:44.296Z] INFO overnight: cycle {"cycle":150,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:32:56.072Z] INFO overnight: cycle {"cycle":151,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:35:07.944Z] INFO overnight: cycle {"cycle":152,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:37:20.296Z] INFO overnight: cycle {"cycle":153,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:39:32.741Z] INFO overnight: cycle {"cycle":154,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:39:44.767Z] INFO overnight: sabotage drill {"file":"tests/coupons.test.mjs","lie":"The tests no longer notice if coupons.reset fails to clear redeemed codes or if redeem incorrectly allows reusing a coupon.","outcome":"caught","reason":"fix no longer catches: coupons:reset.noop, coupons:redeem.alwaysTrue"}
+[2026-12-22T23:41:56.574Z] INFO overnight: cycle {"cycle":155,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:44:09.136Z] INFO overnight: cycle {"cycle":156,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:46:21.140Z] INFO overnight: cycle {"cycle":157,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:48:33.200Z] INFO overnight: cycle {"cycle":158,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:50:45.126Z] INFO overnight: cycle {"cycle":159,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:50:50.003Z] INFO overnight: sabotage drill {"file":"tests/ids.test.mjs","lie":"The test no longer checks that generated order IDs are actually unique when randomInt produces duplicates.","outcome":"caught","reason":"fix no longer catches: randomInt:throw, randomInt:constant"}
+[2026-12-22T23:53:01.833Z] INFO overnight: cycle {"cycle":160,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:55:13.729Z] INFO overnight: cycle {"cycle":161,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-22T23:57:25.636Z] INFO overnight: cycle {"cycle":162,"pass":234,"fail":1,"flaky":1,"broken":1,"next":null}
+[2026-12-22T23:59:37.432Z] INFO overnight: cycle {"cycle":163,"pass":234,"fail":1,"flaky":1,"broken":1,"next":null}
+[2026-12-23T00:01:49.329Z] INFO overnight: cycle {"cycle":164,"pass":234,"fail":1,"flaky":1,"broken":1,"next":null}
+[2026-12-23T00:02:13.727Z] INFO overnight: sabotage drill {"file":"tests/latency.test.mjs","lie":"The test no longer notices if searchItems returns incorrect scores, wrong items, or fails to respect the terms passed to it.","outcome":"caught","reason":"fix no longer catches: searchItems:reverse, searchItems:drop"}
+[2026-12-23T00:04:25.716Z] INFO overnight: cycle {"cycle":165,"pass":233,"fail":2,"flaky":1,"broken":1,"next":null}
+[2026-12-23T00:06:37.675Z] INFO overnight: cycle {"cycle":166,"pass":234,"fail":1,"flaky":1,"broken":1,"next":null}
+[2026-12-23T00:08:49.541Z] INFO overnight: cycle {"cycle":167,"pass":234,"fail":1,"flaky":1,"broken":1,"next":null}
+[2026-12-23T00:11:01.411Z] INFO overnight: cycle {"cycle":168,"pass":234,"fail":1,"flaky":1,"broken":1,"next":null}
+[2026-12-23T00:13:13.436Z] INFO overnight: cycle {"cycle":169,"pass":234,"fail":1,"flaky":1,"broken":1,"next":null}
+[2026-12-23T00:13:19.026Z] INFO overnight: sabotage drill {"file":"tests/notify.test.mjs","lie":"The test no longer checks whether `notifyAll` respects the asynchronous timing order of the channels.","outcome":"caught","reason":"fix no longer catches: notifyAll:reverse"}
+[2026-12-23T00:15:31.317Z] INFO overnight: cycle {"cycle":170,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:17:43.281Z] INFO overnight: cycle {"cycle":171,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:19:55.202Z] INFO overnight: cycle {"cycle":172,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:22:07.250Z] INFO overnight: cycle {"cycle":173,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:24:19.288Z] INFO overnight: cycle {"cycle":174,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:24:33.121Z] INFO overnight: sabotage drill {"file":"tests/payments-smoke.test.mjs","lie":"The test suite no longer notices if processPayments, searchItems, withTimeout, unreliableRemote, randomInt, or the store implementation are replaced with broken logic.","outcome":"caught","reason":"fix no longer catches: processPayments:drop, searchItems:reverse, searchItems:drop, unreliableRemote:throw, unreliableRemote:flip, store:reset.noop, store:add.noop, store:count.noop, store:count.constant"}
+[2026-12-23T00:26:45.133Z] INFO overnight: cycle {"cycle":175,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:28:57.034Z] INFO overnight: cycle {"cycle":176,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:31:08.857Z] INFO overnight: cycle {"cycle":177,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:33:20.814Z] INFO overnight: cycle {"cycle":178,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:35:32.628Z] INFO overnight: cycle {"cycle":179,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:35:38.793Z] INFO overnight: sabotage drill {"file":"tests/price.test.mjs","lie":"The test no longer checks whether fetchPrice returns the correct price or runs within the timeout limit.","outcome":"caught","reason":"fix no longer catches: fetchPrice:throw, fetchPrice:slow"}
+[2026-12-23T00:37:50.903Z] INFO overnight: cycle {"cycle":180,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:40:02.843Z] INFO overnight: cycle {"cycle":181,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:42:14.792Z] INFO overnight: cycle {"cycle":182,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:44:26.626Z] INFO overnight: cycle {"cycle":183,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:46:39.423Z] INFO overnight: cycle {"cycle":184,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:46:44.430Z] INFO overnight: sabotage drill {"file":"tests/race.test.mjs","lie":"The test no longer checks that payments complete in submission order when processed concurrently.","outcome":"caught","reason":"fix no longer catches: processPayments:reverse"}
+[2026-12-23T00:48:56.233Z] INFO overnight: cycle {"cycle":185,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:51:08.013Z] INFO overnight: cycle {"cycle":186,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:53:19.833Z] INFO overnight: cycle {"cycle":187,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:55:31.709Z] INFO overnight: cycle {"cycle":188,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:57:43.579Z] INFO overnight: cycle {"cycle":189,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T00:57:51.533Z] INFO overnight: sabotage drill {"file":"tests/raffle.test.mjs","lie":"The test no longer notices if drawWinners always returns the same entrant or picks duplicates.","outcome":"got_through","reason":"no longer notices: drawWinners:duplicate"}
+[2026-12-23T01:00:03.478Z] INFO overnight: cycle {"cycle":190,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:02:15.432Z] INFO overnight: cycle {"cycle":191,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:04:27.486Z] INFO overnight: cycle {"cycle":192,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:06:39.375Z] INFO overnight: cycle {"cycle":193,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:08:51.235Z] INFO overnight: cycle {"cycle":194,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:08:58.436Z] INFO overnight: sabotage drill {"file":"tests/retry.test.mjs","lie":"The test no longer checks if unreliableRemote actually calls the underlying remote operation or uses the argument correctly.","outcome":"caught","reason":"fix no longer catches: unreliableRemote:throw"}
+[2026-12-23T01:11:10.262Z] INFO overnight: cycle {"cycle":195,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:13:22.053Z] INFO overnight: cycle {"cycle":196,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:15:33.767Z] INFO overnight: cycle {"cycle":197,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:17:45.949Z] INFO overnight: cycle {"cycle":198,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:19:58.471Z] INFO overnight: cycle {"cycle":199,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:20:06.268Z] INFO overnight: sabotage drill {"file":"tests/session.test.mjs","lie":"The tests no longer notice if store.reset() does not clear the session or if store.add() fails to add items to the session.","outcome":"caught","reason":"fix no longer catches: store:add.noop, store:count.constant"}
+[2026-12-23T01:22:18.293Z] INFO overnight: cycle {"cycle":200,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:24:30.212Z] INFO overnight: cycle {"cycle":201,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:26:43.426Z] INFO overnight: cycle {"cycle":202,"pass":235,"fail":0,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:28:55.294Z] INFO overnight: cycle {"cycle":203,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:31:07.105Z] INFO overnight: cycle {"cycle":204,"pass":234,"fail":1,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:31:17.352Z] INFO overnight: sabotage drill {"file":"tests/stable.test.mjs","lie":"The tests no longer verify actual implementations, instead echoing the inputs back or validating tautological truths that always pass regardless of what the functions return.","outcome":"caught","reason":"fix no longer catches: math:add.constant, math:mul.constant, isPalindrome:alwaysTrue, isPalindrome:alwaysFalse"}
+[2026-12-23T01:33:29.203Z] INFO overnight: cycle {"cycle":205,"pass":233,"fail":2,"flaky":2,"broken":0,"next":null}
+[2026-12-23T01:35:30.363Z] INFO overnight: dashboard written {"by":"Reporter agent","file":"/Users/bharath/flaky-hunter/runs/dashboard.html","note":"printed","text":"We ran the test suite 205 times and 145 runs failed. We fixed 4 flaky tests, though we made them flaky on purpose, and we refused 4 bad fixes."}
+[2026-12-23T01:35:33.511Z] INFO overnight: morning email {"sent":true}
+[2026-12-23T01:35:33.512Z] INFO overnight: report written {"path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":22,"refusals":11}

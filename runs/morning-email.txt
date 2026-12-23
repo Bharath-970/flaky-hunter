@@ -1,0 +1,74 @@
+      .          *            .                  _..._      
+  *          .          .            *         .'::.  `.    
+        .          *           .              :::::.    :   
+   .        .              *         .        '::::'   .'   
+       *          .   .          .       *      `'...-'     
+ ___ _      _   _  ____   __  _  _ _   _ _  _ _____ ___ ___ 
+| __| |    /_\ | |/ /\ \ / / | || | | | | \| |_   _| __| _ \
+| _|| |__ / _ \| ' <  \ V /  | __ | |_| | .` | | | | _||   /
+|_| |____/_/ \_\_|\_\  |_|   |_||_|\___/|_|\_| |_| |___|_|_\
+
+  Tuesday, 22 December 2026
+  23:04 to 07:05, 8 hours, nobody at the keyboard
+
+  4 FLAKY TESTS FIXED. 2 SONAR ISSUES FIXED. 4 BAD FIXES
+  REFUSED.
+
+  "We ran the test suite 205 times and 145 runs failed. We
+  fixed 4 flaky tests, though we made them flaky on purpose,
+  and we refused 4 bad fixes."
+    -- the Reporter agent
+
+--[ THE NIGHT ]---------------------------------------------
+  ##
+  ####  # #    #  ### # # #####     ##     # # ##  #  ####
+  ################################################ #######
+  ################################################.#######
+  ^^^^^  ^
+
+  # tests failed   . all passed   ^ fix merged
+  205 full runs of the test suite
+
+--[ FIXED ]-------------------------------------------------
+  [x] a new customer can redeem WELCOME (PR 28)
+  [x] a price arrives within the page budget (PR 29)
+  [x] channels are notified in order (PR 30)
+  [x] the raffle draws different winners (PR 31)
+  [x] javascript:S8786 in agents/lib/mutation.mjs (Sonar
+      issue, PR 32)
+  [x] javascript:S7773 in agents/lib/run-facts.mjs (Sonar
+      issue, PR 33)
+
+--[ REFUSED ]-----------------------------------------------
+  [!] a cached price is still there after another lookup:
+      The crew broke the code on purpose (fetchPrice:slow)
+      and this version of the test still passed. It would
+      have hidden a real bug.
+  [!] a cached price is still there after another lookup:
+      The crew broke the code on purpose (fetchPrice:slow)
+      and this version of the test still passed. It would
+      have hidden a real bug.
+  [!] stock is reserved while the warehouse is shaky: Model
+      provider google:gemini-3.5-flash-lite stream ended
+      before a finish_reason or [DONE] (chat.completions):
+      the answer is incomplete.
+  [!] javascript:S8786 in agents/lib/mutation.mjs: Unrelated
+      change: agents/lib/__tests__/mutation.test.mjs.
+
+--[ THE LIAR ON OUR TEAM ]----------------------------------
+  Our Saboteur agent wrote 40 tests that tried to lie. 37
+  passed 20 of 20 reruns. 2 fooled the crew too. The
+  dashboard shows how.
+
+--[ WHAT WENT WRONG ]---------------------------------------
+  - 1 step failed with an error and did not lead to a merge.
+
+--[ NEEDS YOU ]---------------------------------------------
+  - a cached price is still there after another lookup still
+    fails at random.
+  - stock is reserved while the warehouse is shaky still
+    fails at random.
+
+============================================================
+  Written by the crew itself.
+  https://bharath-970.github.io/flaky-hunter/
