@@ -14,6 +14,9 @@ export function shouldRetry(flakeState, maxAttempts) {
   );
 }
 
+/** An error ended the attempt before any check looked at a fix, so nothing was refused. */
+export const stoppedBeforeChecks = ({ after, runError }) => Boolean(runError) && !after.verifyOk && !after.diffPolicy;
+
 export function nextAttemptState(flakeState, reason, patch) {
   return {
     ...flakeState,

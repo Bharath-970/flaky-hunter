@@ -1,5 +1,7 @@
 import { classifyCycles } from './vitest.mjs';
 import { morningSummary } from './morning.mjs';
+import { errorText } from './dashboard-text.mjs';
+import { neverChecked, unfinishedFacts } from './run-facts.mjs';
 
 export function verifyFailureReason(state) {
   if (!state?.diffPolicy) {
@@ -46,7 +48,7 @@ export function initialOrResumedState(saved, nowIso) {
   return saved;
 }
 
-export function buildReport({ state, cycles, merges, refusals, events, ledgerEntries, mainGate, now }) {
+export function buildReport({ state, cycles, merges, refusals, events, ledgerEntries, mainGate, corrections = [], now }) {
   const startedAt = state?.startedAt || cycles?.[0]?.ts || now;
   const startMs = Date.parse(startedAt);
 
@@ -61,11 +63,12 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
   });
   const earlierMergesCount = (merges || []).length - inWindowMerges.length;
 
-  const inWindowRefusals = (refusals || []).filter((r) => {
+  const refusalRows = (refusals || []).filter((r) => {
     const ts = r?.ts;
     return ts && Date.parse(ts) >= startMs;
   });
-  const earlierRefusalsCount = (refusals || []).length - inWindowRefusals.length;
+  const earlierRefusalsCount = (refusals || []).length - refusalRows.length;
+  const inWindowRefusals = refusalRows.filter((r) => !neverChecked(r));
 
   const inWindowEvents = (events || []).filter((e) => {
     const ts = e?.ts;
@@ -79,6 +82,8 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
     : (lastCycleTs || lastEventTs || now);
   const endMs = Date.parse(endIso);
   const hours = Number(((Math.max(0, endMs - startMs)) / 36e5).toFixed(1));
+
+  const unfinished = unfinishedFacts(refusalRows, inWindowEvents);
 
   const inWindowLedger = (ledgerEntries || []).filter((l) => {
     const ts = l?.recordedAt || l?.ts;
@@ -104,7 +109,8 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
   const mergedFlakes = new Set(inWindowMerges.map((m) => m.flake));
   const distinctFlakesHandled = new Set([
     ...inWindowMerges.map((m) => m.flake),
-    ...inWindowRefusals.map((r) => r.flake)
+    ...inWindowRefusals.map((r) => r.flake),
+    ...unfinished.map((r) => r.flake)
   ]).size;
 
   const lastWindow = inWindowCycles.slice(-12).map((c) => ({ ts: c.ts, tests: c.tests || [] }));
@@ -131,6 +137,8 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
     events: inWindowEvents
   });
   lines.push(...summaryLines);
+  unfinished.forEach(({ flake, reason }) => lines.push(`- Not finished: the fix for "${flake}": ${errorText(reason)}.`));
+  corrections.filter(({ run }) => run === startedAt).forEach(({ text }) => lines.push(`- Corrected later: ${text}`));
   lines.push('');
   lines.push('## Details');
   lines.push('');
@@ -138,7 +146,7 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
   lines.push(`Suite cycles: ${inWindowCycles.length} (${cyclesWithFailures} with failures). Restarts: ${restarts}. Longest gap between cycles: ${longestGapMinutes}min.`);
   lines.push('');
   lines.push('## Flakes handled in this run');
-  if (!inWindowMerges.length && !inWindowRefusals.length) {
+  if (!inWindowMerges.length && !inWindowRefusals.length && !unfinished.length) {
     lines.push(
       deferred
         ? "- None finished. Fixes were paused by the model's usage limit."
@@ -150,6 +158,9 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
     });
     inWindowRefusals.forEach((r) => {
       lines.push(`- ${r.flake}: REFUSED at ${r.stage || 'stage'}${r.attempt ? ` (attempt ${r.attempt})` : ''}: ${r.reason}`);
+    });
+    unfinished.forEach((r) => {
+      lines.push(`- ${r.flake}: NOT FINISHED: ${r.reason}`);
     });
   }
 
@@ -206,6 +217,7 @@ export function buildReport({ state, cycles, merges, refusals, events, ledgerEnt
     flakesHandled: distinctFlakesHandled,
     merges: inWindowMerges,
     refusals: inWindowRefusals,
+    unfinished,
     earlier: {
       merges: earlierMergesCount,
       refusals: earlierRefusalsCount

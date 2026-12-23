@@ -17,6 +17,8 @@ const FUNCTION_OPERATORS = {
   // Added after the Saboteur's second attack got through: see runs/build/sabotage-trials.jsonl.
   alwaysTrue: onValue(`(typeof v === 'boolean' ? true : v)`),
   alwaysFalse: onValue(`(typeof v === 'boolean' ? false : v)`),
+  // Added after the Saboteur got through twice in the night of Dec 22: see runs/sabotage.jsonl.
+  duplicate: onValue('(Array.isArray(v) && v.length > 1 ? [...v.slice(0, -1), v[0]] : v)'),
   slow: `(r && typeof r.then === 'function' ? r.then((v) => new Promise((done) => setTimeout(() => done(v), 25))) : r)`
 };
 const METHOD_OPERATORS = {
@@ -35,7 +37,8 @@ const EXAM = {
     stuck: STUCK,
     missing: onValue('undefined'),
     empty: onValue(`(Array.isArray(v) ? [] : v && typeof v === 'object' ? {} : typeof v === 'string' ? '' : v)`),
-    duplicate: onValue('(Array.isArray(v) && v.length > 1 ? [...v.slice(0, -1), v[0]] : v)'),
+    allTheSame: onValue('(Array.isArray(v) ? v.map(() => v[0]) : v)'),
+    swapEnds: onValue('(Array.isArray(v) && v.length > 1 ? [v.at(-1), ...v.slice(1, -1), v[0]] : v)'),
     negate: onValue(`(typeof v === 'boolean' ? !v : v)`),
     offByOne: onValue(
       `(typeof v === 'number' ? v + 1 : v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typeof x === 'number' ? x + 1 : x])) : v)`

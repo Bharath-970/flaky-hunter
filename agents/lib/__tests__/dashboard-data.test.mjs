@@ -19,6 +19,7 @@ describe('dashboardFacts', () => {
     });
     writeFileSync(join(runsDir, 'cycles.jsonl'), rows([cycle('05:00', 'failed', 'failed'), cycle('06:10', 'failed', 'passed'), cycle('07:00', 'passed', 'failed'), cycle('08:00', 'passed', 'passed')]));
     writeFileSync(join(runsDir, 'merges.jsonl'), rows([{ ts: at('06:30'), pr: 7, slug: 'a-1', flake: 'a', gate: 'OK', reruns: '20/20' }]));
+    writeFileSync(join(runsDir, 'corrections.jsonl'), rows([{ run: at('06:00'), text: 'one' }, { run: at('05:00'), text: 'two' }]));
     writeFileSync(join(runsDir, 'state', 'a-1.json'), JSON.stringify({ flake: { id: 'a' }, sonarRounds: 1, sonarFindings: ['x: y'] }));
     writeFileSync(join(runsDir, 'tirion', 'a-1-events.jsonl'), usage(20000));
     writeFileSync(join(runsDir, 'tirion', 'a-1-a2-events.jsonl'), usage(30000));
@@ -29,6 +30,7 @@ describe('dashboardFacts', () => {
     const facts = dashboardFacts({ runsDir, startedAt: at('06:00'), now: at('08:00') });
     expect(facts.cycles).toHaveLength(3);
     expect(facts.testRuns).toBe(6);
+    expect(facts.corrections).toEqual(['one']);
     expect(facts.fixes[0]).toMatchObject({ pr: 7, kind: 'flake', usd: 0.05, sentBack: ['x: y'], held: { runs: 2, failures: 0 } });
     expect(facts.stillFlaky.map((test) => test.id)).toEqual(['b']);
   });

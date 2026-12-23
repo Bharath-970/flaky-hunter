@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+// Fake mail server: the drill never sends a real mail. It only counts them.
+import fs from 'node:fs';
+
+const settings = fs.readFileSync(0, 'utf8');
+const toTheDrill = settings.includes('mail-rcpt = "drill@example.invalid"');
+fs.appendFileSync(`${process.env.SC}/calls.log`, toTheDrill ? 'mail\n' : 'mail to a real address\n');
+process.exit(toTheDrill ? 0 : 1);

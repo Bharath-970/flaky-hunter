@@ -93,10 +93,12 @@ function modelReply(body) {
     die('diagnosing');
   }
   const content = isReporter ? 'The crew was killed and finished the job anyway.' : DIAGNOSIS;
+  const drop = !isReporter && SCENARIO === 'dropped' && readFileSync(calls, 'utf8').split('\n').filter((l) => l === 'agent').length === 1;
   const base = { id: 'x', created: 1, model: 'fake', usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } };
   if (!body.includes('"stream":true')) {
     return json({ ...base, object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }] });
   }
+  if (drop) return new Response(': the connection drops here\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
   const chunk = { ...base, object: 'chat.completion.chunk', choices: [{ index: 0, delta: { role: 'assistant', content }, finish_reason: 'stop' }] };
   return new Response(`data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`, { status: 200, headers: { 'content-type': 'text/event-stream' } });
 }

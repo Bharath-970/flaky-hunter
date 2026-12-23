@@ -163,6 +163,20 @@ describe('buildReport', () => {
     expect(json.cyclesWithFailures).toBe(2);
   });
 
+  it('lists a fix that died on an error as not finished, and shows corrections of this run only', () => {
+    const startedAt = '2026-03-08T10:00:00.000Z';
+    const { markdown, json } = buildReport({
+      state: { startedAt }, cycles: [], merges: [], events: [], ledgerEntries: [], mainGate: 'OK', now: startedAt,
+      refusals: [{ ts: startedAt, flake: 'stock', stage: 'verify', attempt: 1, reason: 'Model provider x stream ended', sessionId: null }],
+      corrections: [{ run: startedAt, text: 'counted wrong.' }, { run: 'another', text: 'not this one.' }]
+    });
+    expect(markdown).toContain('- Not finished: the fix for "stock": the connection to the AI model dropped.');
+    expect(markdown).toContain('- stock: NOT FINISHED: Model provider x stream ended');
+    expect(markdown).toContain('- Corrected later: counted wrong.');
+    expect(markdown).not.toMatch(/REFUSED|refused before|not this one/);
+    expect(json.refusals).toEqual([]);
+  });
+
   it('separates paused fixes, second tries and attempts', () => {
     const at = (m) => `2026-03-08T10:${m}:00.000Z`;
     const base = { state: { startedAt: at('00') }, cycles: [], merges: [], ledgerEntries: [], mainGate: 'OK', now: at('30') };

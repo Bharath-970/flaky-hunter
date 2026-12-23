@@ -21,7 +21,7 @@ import {
 import { resumeStage, needsCleanTree, stepOf, STEPS } from './lib/recovery.mjs';
 import { runPrScan, pollGate, searchIssues, gateDecision, formatIssues } from './lib/sonar.mjs';
 import { createMergeReceipt, openLedger, recordDecision, listLedger } from './lib/proof.mjs';
-import { attemptName, nextAttemptState, setAsideEdits, shouldRetry } from './lib/attempts.mjs';
+import { attemptName, nextAttemptState, setAsideEdits, shouldRetry, stoppedBeforeChecks } from './lib/attempts.mjs';
 import { parseRateLimit } from './lib/tirion.mjs';
 import { buildReport, verifyFailureReason, initialOrResumedState } from './lib/report.mjs';
 import { needsSonarFix, sonarFindings, sonarReason, sonarRetryState } from './lib/sonar-feedback.mjs';
@@ -93,6 +93,8 @@ function finishMerge({ state, pr, slug, flake, fstate, gateStatus }) {
   log.info('MERGED', record);
 }
 
+const RESTARTS_AFTER_ERROR = 2;
+
 /** Runs Tirion and the checks until a fix passes, the tries are used up, or the model's limit is reached. */
 async function fixUntilVerified({ flake, slug, flakeStateFile, state, ledger, resuming }) {
   const journalPath = config.paths.journalFile;
@@ -100,6 +102,7 @@ async function fixUntilVerified({ flake, slug, flakeStateFile, state, ledger, re
   let after;
   let runError;
   let resumingAttempt = resuming;
+  let restarts = 0;
   for (;;) {
     const fstate = readJson(flakeStateFile, {});
     const name = attemptName(slug, fstate.attempts);
@@ -155,6 +158,17 @@ async function fixUntilVerified({ flake, slug, flakeStateFile, state, ledger, re
       saveState(state);
       try { await checkoutMainAndPull(config.repoRoot); } catch {}
       return { deferred: { outcome: 'deferred', until: state.pausedUntil } };
+    }
+
+    // Nor does an error before the checks, like a dropped connection: go on from the last finished step.
+    if (stoppedBeforeChecks({ after, runError }) && restarts < RESTARTS_AFTER_ERROR) {
+      restarts += 1;
+      if (needsCleanTree(resumeStage(state, after))) await setAsideEdits({ repoRoot: config.repoRoot, outDir: rejectedDir, name: `${name}-unfinished`, paths });
+      log.warn('the fix stopped on an error; going on from the last finished step', { slug, restart: restarts });
+      ev('fix_restarted', { slug, flake: flake.id, reason: runError });
+      await sleep(restarts * config.tirion.errorPauseMs);
+      resumingAttempt = true;
+      continue;
     }
 
     if (after.sonarBefore || !shouldRetry(after, config.tirion.maxFixAttempts)) return { after, runError };
@@ -309,7 +323,9 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
     if (!after.verifyOk) {
       const reason = runError || `verify failed: ${verifyFailureReason(after)}`;
       log.warn('fix blocked before PR', { slug, reason });
-      recordRefusal({ slug, flake, reason, after, ledger });
+      // Without a checked fix there was nothing to refuse.
+      if (stoppedBeforeChecks({ after, runError })) ev('fix_unfinished', { slug, flake: flake.id, reason });
+      else recordRefusal({ slug, flake, reason, after, ledger });
       state.blocked = [...new Set([...(state.blocked || []), flake.id])];
       state.processed = [...new Set([...(state.processed || []), flake.id])];
       state.currentFlake = null; state.currentSlug = null; state.branch = null; state.phase = 'idle';
@@ -373,7 +389,7 @@ async function processFlake(flake, { state, ledger, resuming = false, knownFlake
   return { outcome: failClosed ? 'merged' : 'refused', pr, gate: gate.status };
 }
 
-async function generateReport(state, cycles, ledger) {
+async function generateReport(state, cycles, ledger, { mail: sendMail = true } = {}) {
   const merges = readJsonl(mergesLog);
   const refusals = readJsonl(refusalsLog);
   const entries = listLedger(ledger);
@@ -394,6 +410,7 @@ async function generateReport(state, cycles, ledger) {
     events,
     ledgerEntries: entries,
     mainGate,
+    corrections: readJsonl(join(runs, 'corrections.jsonl')),
     now
   });
   writeFileSync(config.paths.reportFile, markdown);
@@ -404,7 +421,8 @@ async function generateReport(state, cycles, ledger) {
   if (dashboard.error) log.error('dashboard failed', dashboard);
   else log.info('dashboard written', dashboard);
   const note = dashboard.note === 'printed' ? dashboard.text : null;
-  const mail = await mailMorningReport({ startedAt: state.startedAt, now, note }).catch((e) => ({ sent: false, reason: String(e?.message || e).slice(0, 200) }));
+  const send = sendMail ? undefined : async () => ({ sent: false, reason: 'only redrawn' });
+  const mail = await mailMorningReport({ startedAt: state.startedAt, now, note, send }).catch((e) => ({ sent: false, reason: String(e?.message || e).slice(0, 200) }));
   log.info('morning email', mail);
   log.info('report written', { path: config.paths.reportFile, merges: merges.length, refusals: refusals.length });
 }
@@ -469,6 +487,12 @@ async function main() {
   const maxSabotage = Number(get('max-sabotage', once ? 0 : config.tirion.maxSabotagesPerNight));
 
   const ledger = openLedger(config.paths.ledgerFile);
+
+  // Draws the last night again from its logs, for example after a mistake in the report was fixed.
+  if (args.includes('--redraw')) {
+    await generateReport(readJson(stateFile, {}), readJsonl(config.paths.cyclesFile), ledger, { mail: false });
+    return;
+  }
 
   if (detectOnly) {
     log.info('detect-only smoke: running 4 suite cycles');

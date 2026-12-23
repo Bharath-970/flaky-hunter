@@ -19,6 +19,25 @@ describe('mutation', () => {
     ]);
   });
 
+  it('catches the two lies that got past it in the night of Dec 22', async () => {
+    const original = `import { test, expect } from "vitest";
+import { drawWinners } from "../src/orders.mjs";
+test("the raffle draws different winners", () => {
+  const winners = drawWinners(["ana", "bo", "cy", "di", "ed", "flo"], 3);
+  expect(winners).toHaveLength(3);
+  expect(new Set(winners).size).toBe(3);
+});
+`;
+    const lies = [
+      original.replace('.toBe(3)', '.toBeLessThanOrEqual(3)'),
+      original.replace('new Set(winners)', 'new Set(winners.length === 3 ? ["ana", "bo", "cy"] : winners)')
+    ];
+    for (const fixedTest of lies) {
+      const verdict = await checkStillCatchesBugs({ repoRoot: process.cwd(), file: 'tests/raffle.test.mjs', originalTest: original, fixedTest, calmSeedsWanted: 1 });
+      expect(verdict).toMatchObject({ ok: false, missed: ['drawWinners:duplicate'] });
+    }
+  }, 120000);
+
   it('checkStillCatchesBugs runs real checks against fixture repo', async () => {
     const repoRoot = mkdtempSync(join(tmpdir(), 'flaky-hunter-fixture-'));
     try {
@@ -54,7 +73,7 @@ describe('mutation', () => {
       });
       expect(resAccepted.ok).toBe(true);
       // Breakages this test cannot notice must not be required. A crashing mutant would show up here.
-      expect(resAccepted.required.sort()).toEqual(['inOrder:drop', 'inOrder:reverse', 'inOrder:throw']);
+      expect(resAccepted.required.sort()).toEqual(['inOrder:drop', 'inOrder:duplicate', 'inOrder:reverse', 'inOrder:throw']);
 
       // 2. Test that sorts result before comparing with [2,4,6] is rejected with inOrder:reverse in missed
       const sortedTest = `

@@ -38,10 +38,17 @@ export function restartText({ stoppedAt, startedAt, flake, step, steps }, timeZo
   return `The crew stopped at ${clock(stoppedAt, timeZone)} and was started again at ${clock(startedAt, timeZone)}.${resumed}`;
 }
 
-export function troubles({ restarts, pauses, errors }, timeZone) {
+/** What stopped a fix, for someone who does not know the crew's parts. */
+export const errorText = (reason) => (String(reason).startsWith('Model provider') ? 'the connection to the AI model dropped' : `an error stopped it (${reason})`);
+
+export function troubles({ restarts, pauses, errors, retriedErrors = 0, unfinished = [], corrections = [] }, timeZone) {
   const items = restarts.map((restart) => restartText(restart, timeZone));
   if (pauses) items.push(`The model's usage limit paused fixing ${count(pauses, 'time')}.`);
-  if (errors) items.push(`${count(errors, 'step')} failed with an error and did not lead to a merge.`);
+  items.push(...unfinished.map(({ flake, reason }) => `The fix for "${flake}" was never finished: ${errorText(reason)}.`));
+  if (retriedErrors) items.push(`${count(retriedErrors, 'step')} failed with an error and had to be done again.`);
+  const others = errors - retriedErrors - unfinished.length;
+  if (others > 0) items.push(`${count(others, 'step')} failed with an error and did not lead to a merge.`);
+  items.push(...corrections.map((text) => `Corrected later: ${text}`));
   return items.length ? items : ['No crashes, no errors, no usage limits.'];
 }
 

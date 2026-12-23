@@ -23,6 +23,7 @@ export function dashboardFacts({ runsDir, startedAt, now, until }) {
   const read = (name) => readJsonl(join(runsDir, name)).filter((row) => row.ts >= startedAt && (!until || row.ts <= until));
   const [cycles, merges, refusals, events] = ['cycles.jsonl', 'merges.jsonl', 'refusals.jsonl', 'pipeline.jsonl'].map(read);
   const attacks = read('sabotage.jsonl');
+  const corrections = readJsonl(join(runsDir, 'corrections.jsonl')).filter((row) => row.run === startedAt).map((row) => row.text);
 
   const flakeStates = {};
   const costs = {};
@@ -45,5 +46,5 @@ export function dashboardFacts({ runsDir, startedAt, now, until }) {
   });
   const fixed = new Set(merges.map((merge) => merge.flake));
   const stillFlaky = classifyCycles(recent(cycles)).flaky.filter((test) => !fixed.has(test.id));
-  return { ...facts, stillFlaky, attacks, sabotage: tally(attacks), testRuns: cycles.reduce((sum, c) => sum + (c.tests || []).length, 0) };
+  return { ...facts, stillFlaky, attacks, corrections, sabotage: tally(attacks), testRuns: cycles.reduce((sum, c) => sum + (c.tests || []).length, 0) };
 }

@@ -26,7 +26,7 @@ export function parseCredsContent(content) {
   return out;
 }
 
-const credsFile = join(homedir(), '.nightshift', 'creds.env');
+const credsFile = process.env.NIGHTSHIFT_CREDS || join(homedir(), '.nightshift', 'creds.env');
 
 /**
  * The owner's mail account, read when the mail goes out. It stays out of the environment, because Tirion and
@@ -93,6 +93,7 @@ const tirion = Object.freeze({
   maxFixAttempts: 2,
   rerunTimes: 20,
   suiteRerunTimes: 5,
+  errorPauseMs: 20000,
   maxFlakesPerNight: 10,
   maxIssuesPerNight: 3,
   maxSabotagesPerNight: 40,
