@@ -948,3 +948,4 @@
 {"ts":"2026-12-23T03:25:54.632Z","level":"info","name":"overnight","msg":"running Sonar PR scan + gate","pr":35,"branch":"flaky-fix/cache-mxzkj5j9"}
 {"ts":"2026-12-23T03:26:17.124Z","level":"info","name":"overnight","msg":"gate poll","pr":35,"status":"OK"}
 {"ts":"2026-12-23T03:26:24.088Z","level":"info","name":"overnight","msg":"MERGED","pr":35,"slug":"cache-mxzkj5j9","flake":"a cached price is still there after another lookup","kind":"flake","sessionId":"sess_00a08c034e89399d","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-23T03:26:27.702Z","level":"info","name":"overnight","msg":"--once: resumed flake handled; stopping"}

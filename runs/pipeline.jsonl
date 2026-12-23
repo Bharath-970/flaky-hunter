@@ -891,3 +891,5 @@
 {"ts":"2026-12-23T03:25:48.285Z","event":"verified","slug":"cache-mxzkj5j9","verifyOk":true,"reruns":"20/20","target":"tests/cache.test.mjs","siblingFailures":[],"unexpectedFailures":[],"diffPolicy":"tests-only diff, no skips/deletions","bugCheck":{"ok":true,"reason":"caught 3/3 deliberate breakages","calmSeeds":[7,8,9],"checked":18,"required":["createCache:throw","fetchPrice:throw","fetchPrice:slow"],"missed":[]}}
 {"ts":"2026-12-23T03:26:16.925Z","event":"sonar_scan","slug":"cache-mxzkj5j9","pr":35,"code":0,"timedOut":false,"analysed":true}
 {"ts":"2026-12-23T03:26:24.088Z","event":"merged","pr":35,"slug":"cache-mxzkj5j9","flake":"a cached price is still there after another lookup","kind":"flake","sessionId":"sess_00a08c034e89399d","gate":"OK","reruns":"20/20"}
+{"ts":"2026-12-23T03:26:27.703Z","event":"once_done","resumed":true}
+{"ts":"2026-12-23T03:26:27.703Z","event":"overnight_done","cycles":3,"merged":1,"blocked":0}
