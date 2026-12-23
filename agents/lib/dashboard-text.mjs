@@ -29,6 +29,8 @@ const sentence = (text) => `${text.charAt(0).toUpperCase()}${text.slice(1)}${tex
 /** Why a fix was refused, in words someone who never saw the crew can follow. */
 export function refusalText(reason) {
   const missed = /^fix no longer catches: (.+)$/.exec(reason);
+  const strayed = /^unrelated change: (.+)$/.exec(reason);
+  if (strayed) return `It also changed a file that has nothing to do with the job (${strayed[1]}).`;
   if (!missed) return sentence(reason);
   return `The crew broke the code on purpose (${missed[1]}) and this version of the test still passed. It would have hidden a real bug.`;
 }
@@ -38,10 +40,17 @@ export function restartText({ stoppedAt, startedAt, flake, step, steps }, timeZo
   return `The crew stopped at ${clock(stoppedAt, timeZone)} and was started again at ${clock(startedAt, timeZone)}.${resumed}`;
 }
 
-export function troubles({ restarts, pauses, errors }, timeZone) {
+/** What stopped a fix, for someone who does not know the crew's parts. */
+export const errorText = (reason) => (String(reason).startsWith('Model provider') ? 'the connection to the AI model dropped' : `an error stopped it (${reason})`);
+
+export function troubles({ restarts, pauses, errors, retriedErrors = 0, unfinished = [], corrections = [] }, timeZone) {
   const items = restarts.map((restart) => restartText(restart, timeZone));
   if (pauses) items.push(`The model's usage limit paused fixing ${count(pauses, 'time')}.`);
-  if (errors) items.push(`${count(errors, 'step')} failed with an error and did not lead to a merge.`);
+  items.push(...unfinished.map(({ flake, reason }) => `The fix for "${flake}" was never finished: ${errorText(reason)}.`));
+  if (retriedErrors) items.push(`${count(retriedErrors, 'step')} failed with an error and had to be done again.`);
+  const others = errors - retriedErrors - unfinished.length;
+  if (others > 0) items.push(`${count(others, 'step')} failed with an error and did not lead to a merge.`);
+  items.push(...corrections.map((text) => `Corrected later: ${text}`));
   return items.length ? items : ['No crashes, no errors, no usage limits.'];
 }
 
@@ -71,12 +80,12 @@ export function dashboardBrief(facts, { timeZone = localZone(), planted = [] } =
   return [
     `The crew worked alone from ${clock(start, timeZone)} to ${clock(end, timeZone)}, ${hours} hours.`,
     `Summary: ${headline(facts)}`,
+    planted.length ? `Before the run, ${count(planted.length, 'test')} had been made flaky on purpose to test the crew. The crew fixed ${onPurpose} of those ${planted.length}.` : '',
     `It ran the whole test suite ${count(cycles.length, 'time')}, and ${failing} of those runs had failures.${greenAtEnd > 1 ? ` The last ${greenAtEnd} in a row were clean.` : ''}`,
     ...fixes.map(fixLine),
     ...refused.map(refusalLine),
     sabotageLine(facts.sabotage),
     ...troubles(facts, timeZone),
-    onPurpose ? `${onPurpose} of the fixed tests were made flaky on purpose to test the crew.` : '',
     stillFlaky.length
       ? `A person should look at ${count(stillFlaky.length, 'test')} that still sometimes passes and sometimes fails. Test names: ${stillFlaky.map((test) => `"${test.id}"`).join(', ')}.`
       : 'Nothing is waiting for a person.'

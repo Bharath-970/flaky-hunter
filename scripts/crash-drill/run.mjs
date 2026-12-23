@@ -4,9 +4,9 @@
 //   node scripts/crash-drill/run.mjs committed        one kill point
 //   node scripts/crash-drill/run.mjs sendback:scanned one kill point of another kind of job
 //   npm run demo                                      the same, told step by step
-// Three kinds of job are covered: a flaky test, a flaky test whose first fix SonarQube sends back,
-// and an open SonarQube issue in the crew's own code.
-// The crew, git and Vitest are real. Tirion, GitHub, Sonar and the model are local fakes in bin/ and
+// Four kinds of job are covered: a flaky test, a flaky test whose first fix SonarQube sends back,
+// a flaky test during which the connection to the model drops, and an open SonarQube issue in the crew's own code.
+// The crew, git and Vitest are real. Tirion, GitHub, Sonar, the model and the mail server are local fakes in bin/ and
 // hook.mjs, and everything runs in a temporary clone, so no account or quota is touched.
 // It tests the committed code (HEAD). A failed point keeps its folder and prints the path.
 import { execFileSync, spawn } from 'node:child_process';
@@ -18,6 +18,7 @@ import { narrate } from './narrate.mjs';
 const POINTS = {
   flake: ['detected', 'diagnosing', 'request_ready', 'tirion_running', 'tirion_done', 'verifying', 'verified', 'committed', 'pushed', 'pr_created', 'scanned', 'merged', 'merge_recorded'],
   sendback: ['sonar_retry', 'diagnosing', 'tirion_running', 'tirion_done', 'verified', 'committed', 'scanned', 'merged'],
+  dropped: ['verified'],
   issue: ['detected', 'diagnosing', 'tirion_running', 'tirion_done', 'verified', 'committed', 'merged']
 };
 const nameOf = (kind, point) => (kind === 'flake' ? point : `${kind}:${point}`);
@@ -77,6 +78,7 @@ function prepare(kind, point) {
   git('commit', '-qm', 'setup');
   git('push', '-q', 'origin', 'main');
   const before = { merges: lines(path.join(runs, 'merges.jsonl')).length, refusals: lines(path.join(runs, 'refusals.jsonl')).length };
+  fs.writeFileSync(path.join(home, 'creds.env'), 'MAIL_USER=drill@example.invalid\nMAIL_APP_PASSWORD=fake\n');
   return { home, repo, runs, git, before };
 }
 
@@ -86,6 +88,7 @@ function startCrew({ home, repo }, { kind, point, run }) {
     SC: home, SCENARIO: kind, KILL_AT: point, ISSUE_FILE,
     PATH: `${path.join(here, 'bin')}:${process.env.PATH}`,
     VITEST_MAX_WORKERS: process.env.VITEST_MAX_WORKERS || '2',
+    NIGHTSHIFT_CREDS: path.join(home, 'creds.env'),
     SONAR_TOKEN: 'fake', GOOGLE_API_KEY: 'fake', GEMINI_API_KEY: 'fake'
   };
   const args = ['--import', path.join(here, 'hook.mjs'), 'agents/overnight.mjs', '--once', '--interval-ms=300', `--max-issues=${kind === 'issue' ? 1 : 0}`];
@@ -103,6 +106,7 @@ function startCrew({ home, repo }, { kind, point, run }) {
 /** What must be true of the merged file for each kind of job. */
 const MERGED_OK = {
   flake: (text) => text.includes('mockReturnValue(0)') && text.split('vi.spyOn').length === 2,
+  dropped: (text) => MERGED_OK.flake(text),
   sendback: (text) => text.includes('mockReturnValue(0)') && text.split('// repaired').length === 2,
   issue: (text) => text.split('// simplified').length === 2
 };
@@ -118,7 +122,7 @@ function problems({ home, repo, runs, git, before }, { kind, point, first, secon
   const merged = git('show', `origin/main:${kind === 'issue' ? ISSUE_FILE : FLAKY.file}`);
   const rounds = kind === 'sendback' ? 2 : 1;
   const tirionLimit = rounds + (point === 'tirion_running' ? 1 : 0);
-  const agentLimit = rounds + (point === 'diagnosing' ? 1 : 0);
+  const agentLimit = rounds + (point === 'diagnosing' || kind === 'dropped' ? 1 : 0);
   const checks = [
     [first === 'SIGKILL' && second !== 'not killed', 'kill did not happen'],
     [second === 0, `restart exit ${second}`],
@@ -132,6 +136,8 @@ function problems({ home, repo, runs, git, before }, { kind, point, first, secon
     [!state.currentFlake, 'job still open'],
     [fs.existsSync(path.join(repo, 'runs/dashboard.html')), 'no dashboard'],
     [called('tirion') <= tirionLimit, `Tirion ran ${called('tirion')}x`],
+    [kind !== 'dropped' || lines(path.join(runs, 'pipeline.jsonl')).some((line) => line.includes('"fix_restarted"')), 'the connection never dropped'],
+    [called('mail') === 1, `morning mails ${called('mail')}`],
     [called('agent') <= agentLimit, `agent ran ${called('agent')}x`]
   ];
   return checks.filter(([ok]) => !ok).map(([, message]) => message);

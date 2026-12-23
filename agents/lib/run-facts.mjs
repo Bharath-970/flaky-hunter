@@ -75,6 +75,13 @@ export function fixFacts(keptMerges, flakeStates, costs) {
   });
 }
 
+/** Older logs list a fix that died on an error among the refusals. No session and no failed check means there was no fix. */
+export const neverChecked = ({ sessionId, reason }) => sessionId === null && !String(reason).startsWith('verify failed');
+
+export function unfinishedFacts(refusals, events) {
+  return [...refusals.filter(neverChecked), ...events.filter((e) => e.event === 'fix_unfinished')].map(({ ts, flake, reason }) => ({ at: ts, flake, reason }));
+}
+
 export function refusalFacts(keptRefusals, keptMerges, flakeStates) {
   return keptRefusals.map(r => {
     const slug = r.slug;
@@ -176,14 +183,17 @@ export function collectFacts({ startedAt, cycles = [], merges = [], refusals = [
   }));
 
   const fixes = fixFacts(keptMerges, flakeStates, costs);
-  const refused = refusalFacts(keptRefusals, keptMerges, flakeStates);
+  const refused = refusalFacts(keptRefusals.filter((r) => !neverChecked(r)), keptMerges, flakeStates);
+  const unfinished = unfinishedFacts(keptRefusals, keptEvents);
   const restarts = restartFacts(keptEvents);
   const greenAtEnd = greenStreak(cycleList);
 
   let pauses = 0;
   let errors = 0;
+  let retriedErrors = 0;
   for (const ev of keptEvents) {
     if (ev.event === 'fix_deferred') pauses++;
+    if (ev.event === 'fix_restarted') retriedErrors++;
     if (ev.event === 'workflow_error' || ev.event === 'process_error') errors++;
   }
 
@@ -207,9 +217,11 @@ export function collectFacts({ startedAt, cycles = [], merges = [], refusals = [
     greenAtEnd,
     fixes,
     refused,
+    unfinished,
     restarts,
     pauses,
     errors,
+    retriedErrors,
     usd
   };
 }

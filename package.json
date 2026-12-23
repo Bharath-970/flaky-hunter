@@ -8,6 +8,7 @@
   "scripts": {
     "test": "vitest run",
     "overnight": "node agents/overnight.mjs",
+    "redraw": "node agents/overnight.mjs --redraw",
     "crash-drill": "node scripts/crash-drill/run.mjs",
     "demo": "node scripts/crash-drill/run.mjs sendback:committed --show"
   },

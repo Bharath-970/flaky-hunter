@@ -10,6 +10,7 @@ const TELL = {
   sonar_scan: (e) => `SonarQube scanned pull request ${e.pr}`,
   sonar_feedback: (e) => `${e.reason} Back to Tirion.`,
   merged: (e) => `merged pull request ${e.pr}, gate ${e.gate}`,
+  fix_restarted: () => 'the connection to the model dropped; going on from the last finished step',
   resumed: (e) => `RESUMED at step ${e.step} of ${e.steps}; the earlier steps are not repeated`,
   overnight_done: () => 'the crew is done and has drawn its dashboard'
 };

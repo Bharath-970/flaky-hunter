@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { attemptName, nextAttemptState, setAsideEdits, shouldRetry } from '../attempts.mjs';
+import { attemptName, nextAttemptState, setAsideEdits, shouldRetry, stoppedBeforeChecks } from '../attempts.mjs';
 
 const rejected = { attempts: 1, verifyOk: false, diffPolicy: { ok: true }, rateLimit: null };
 
@@ -18,6 +18,14 @@ describe('attempts', () => {
     expect(shouldRetry({ ...rejected, verifyOk: true }, 2)).toBe(false);
     expect(shouldRetry({ ...rejected, diffPolicy: null }, 2)).toBe(false);
     expect(shouldRetry({ ...rejected, rateLimit: { daily: true } }, 2)).toBe(false);
+  });
+
+  it('knows an error before the checks from a refused fix', () => {
+    const runError = 'Model provider x stream ended';
+    expect(stoppedBeforeChecks({ after: { verifyOk: false }, runError })).toBe(true);
+    expect(stoppedBeforeChecks({ after: rejected, runError })).toBe(false);
+    expect(stoppedBeforeChecks({ after: { verifyOk: true }, runError })).toBe(false);
+    expect(stoppedBeforeChecks({ after: { verifyOk: false }, runError: null })).toBe(false);
   });
 
   it('builds a clean next attempt without changing the old state', () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { renderDashboard } from '../dashboard.mjs';
-import { dashboardBrief } from '../dashboard-text.mjs';
+import { dashboardBrief, refusalText } from '../dashboard-text.mjs';
 
 const fix = (over = {}) => ({
   kind: 'flake', flake: 'queue keeps order', pr: 18, gate: 'OK', reruns: '20/20', passes: 1, failures: 11, cause: 'race-ordering',
@@ -63,12 +63,24 @@ describe('dashboard', () => {
     expect(rough).toContain('stopped at 07:01 and was started again at 07:03');
     expect(rough).toContain('at step 4 of 6');
     expect(rough).toContain('2 of the last 5 runs');
+    expect(rough).toContain('1 step failed with an error and did not lead to a merge.');
+    const unfinished = [{ flake: 'stock', reason: 'Model provider x stream ended' }, { flake: 'ids', reason: 'boom' }];
+    const dropped = page({ errors: 4, retriedErrors: 2, unfinished, corrections: ['the first version was wrong.'] });
+    expect(dropped).toContain('never finished: the connection to the AI model dropped.');
+    expect(dropped).toContain('an error stopped it (boom).');
+    expect(dropped).toContain('2 steps failed with an error and had to be done again.');
+    expect(dropped).toContain('Corrected later: the first version was wrong.');
+    expect(dropped).not.toContain('did not lead to a merge');
+  });
+
+  it('says in plain words that a fix touched the wrong file', () => {
+    expect(refusalText('unrelated change: a.mjs')).toBe('It also changed a file that has nothing to do with the job (a.mjs).');
   });
 
   it('gives the Reporter agent the refusal and the planted tests in its brief', () => {
     const brief = dashboardBrief(night(), { timeZone: 'UTC', planted: ['queue keeps order'] });
     expect(brief).toContain('from 06:00 to 12:00, 6 hours');
     expect(brief).toContain('A later version was good and was merged.');
-    expect(brief).toContain('1 of the fixed tests were made flaky on purpose');
+    expect(brief).toContain('1 test had been made flaky on purpose to test the crew. The crew fixed 1 of those 1.');
   });
 });

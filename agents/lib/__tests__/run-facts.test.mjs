@@ -145,3 +145,20 @@ test('reads a diagnosis that is wrapped in a code fence or stray words, and surv
   expect(cause('{"cause":')).toBeNull();
   expect(cause(undefined)).toBeNull();
 });
+
+test('collectFacts does not call a fix that died on an error a refused fix', () => {
+  const ts = '2026-12-22T18:00:00.000Z';
+  const refusals = [
+    { ts, slug: 'stock-1', flake: 'stock', reason: 'Model provider x stream ended', sessionId: null },
+    { ts, slug: 'cache-1', flake: 'cache', reason: 'verify failed: weak', sessionId: 'sess_a' },
+    { ts, slug: 'ids-1', flake: 'ids', reason: 'verify failed: weak', sessionId: null }
+  ];
+  const events = [
+    { ts, event: 'workflow_error' }, { ts, event: 'fix_restarted' }, { ts, event: 'workflow_error' },
+    { ts, event: 'fix_unfinished', flake: 'price', reason: 'boom' }
+  ];
+  const facts = collectFacts({ startedAt: ts, refusals, events, now: ts });
+  expect(facts.refused.map((r) => r.flake)).toEqual(['cache', 'ids']);
+  expect(facts.unfinished.map((r) => r.flake)).toEqual(['stock', 'price']);
+  expect(facts).toMatchObject({ errors: 2, retriedErrors: 1 });
+});

@@ -4,14 +4,15 @@ Good morning. Here is what happened while you were away (23:04 to 07:05, 8h).
 
 - 4 flaky tests fixed and merged: a new customer can redeem WELCOME (#28), a price arrives within the page budget (#29), channels are notified in order (#30), the raffle draws different winners (#31).
 - 2 SonarQube issues in the crew's own code fixed and merged: javascript:S8786 in agents/lib/mutation.mjs (#32), javascript:S7773 in agents/lib/run-facts.mjs (#33).
-- 4 bad fixes refused before merging:
+- 3 bad fixes refused before merging:
   - a cached price is still there after another lookup: fix no longer catches: fetchPrice:slow.
   - a cached price is still there after another lookup: fix no longer catches: fetchPrice:slow.
-  - stock is reserved while the warehouse is shaky: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.
   - javascript:S8786 in agents/lib/mutation.mjs: unrelated change: agents/lib/__tests__/mutation.test.mjs. A later try was merged.
 - SonarQube quality gate: passed on all 6 merged PRs.
 - Test suite checked 205 times.
 - Needs you: 2 tests still flaky: a cached price is still there after another lookup, stock is reserved while the warehouse is shaky.
+- Not finished: the fix for "stock is reserved while the warehouse is shaky": the connection to the AI model dropped.
+- Corrected later: the first version of this report, mailed at 07:05, counted that dropped connection as a bad fix refused. It said 4, and the right number is 3. The page was drawn again from the same logs.
 
 ## Details
 
@@ -27,8 +28,8 @@ Suite cycles: 205 (145 with failures). Restarts: 0. Longest gap between cycles: 
 - javascript:S7773 in agents/lib/run-facts.mjs: MERGED in PR #33 (reruns 5/5, gate OK, Tirion session sess_69960213803db01b)
 - a cached price is still there after another lookup: REFUSED at verify (attempt 1): verify failed: fix no longer catches: fetchPrice:slow
 - a cached price is still there after another lookup: REFUSED at verify (attempt 2): verify failed: fix no longer catches: fetchPrice:slow
-- stock is reserved while the warehouse is shaky: REFUSED at verify (attempt 1): Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.
 - javascript:S8786 in agents/lib/mutation.mjs: REFUSED at verify (attempt 1): verify failed: unrelated change: agents/lib/__tests__/mutation.test.mjs
+- stock is reserved while the warehouse is shaky: NOT FINISHED: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.
 
 ## Before this run
 Earlier merges: 16, earlier refusals: 7. These are not results of this run.
