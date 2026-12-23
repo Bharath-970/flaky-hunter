@@ -935,3 +935,4 @@
 {"ts":"2026-12-23T01:35:30.363Z","level":"info","name":"overnight","msg":"dashboard written","by":"Reporter agent","file":"/Users/bharath/flaky-hunter/runs/dashboard.html","note":"printed","text":"We ran the test suite 205 times and 145 runs failed. We fixed 4 flaky tests, though we made them flaky on purpose, and we refused 4 bad fixes."}
 {"ts":"2026-12-23T01:35:33.511Z","level":"info","name":"overnight","msg":"morning email","sent":true}
 {"ts":"2026-12-23T01:35:33.512Z","level":"info","name":"overnight","msg":"report written","path":"/Users/bharath/flaky-hunter/runs/REPORT.md","merges":22,"refusals":11}
+{"ts":"2026-12-23T01:35:37.530Z","level":"info","name":"overnight","msg":"overnight window complete"}
